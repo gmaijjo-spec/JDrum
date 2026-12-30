@@ -234,12 +234,12 @@ def main():
         r4 = search_all("무당 멈추지")
         check("검색 '무당 멈추지'(낱말 AND) → 98AsWOh-Nug 1건", len(r4) == 1 and r4[0]["id"] == "98AsWOh-Nug", r4)
 
-        # 3-2b) 채보 완료한 98AsWOh-Nug 초록 PDF ✓ → 악보 뷰어 (scores/98AsWOh-Nug.webp · 4쪽)
+        # 3-2b) 채보 완료한 98AsWOh-Nug 초록 PDF ✓ → 악보 뷰어 (scores/98AsWOh-Nug.webp · 3쪽)
         search_all("멈추지말아요")
         pg.evaluate("document.querySelector('#pageList .row[data-id=\"98AsWOh-Nug\"] .chip.pdf.on').click()")
         pg.wait_for_timeout(500)
         svm = pg.evaluate("""() => { const sv=document.getElementById('scoreViewer'); const img=sv.querySelector('img'); return {open: !sv.hidden, imgs: sv.querySelectorAll('img').length, src: img?img.getAttribute('src'):'', page: document.getElementById('svPage').textContent}; }""")
-        check("멈추지 말아요 PDF ✓ 악보 뷰어 열림 (4쪽)", svm["open"] and svm["imgs"] == 4 and svm["src"] == "scores/98AsWOh-Nug.webp" and svm["page"].startswith("1 / 4"), svm)
+        check("멈추지 말아요 PDF ✓ 악보 뷰어 열림 (3쪽)", svm["open"] and svm["imgs"] == 3 and svm["src"] == "scores/98AsWOh-Nug.webp" and svm["page"].startswith("1 / 3"), svm)
         pg.evaluate("document.getElementById('svClose').click()")
         pg.wait_for_timeout(200)
 
