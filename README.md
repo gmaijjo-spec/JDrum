@@ -2,7 +2,7 @@
 
 **JDrum · 존스뮤직라이브카페 (리로디세)**
 
-- 라이브: https://gmaijjo-spec.github.io/jdrum/
+- 라이브: https://gmaijjo-spec.github.io/JDrum/ (저장소 이름이 `JDrum`이라 주소의 경로도 대소문자를 가립니다 — 소문자 `/jdrum/`은 404)
 - GitHub Pages 무료 정적 호스팅 · 서버 없음 · 계정 로그인 없음
 - 홈 화면에 추가(설치)하면 오프라인에서도 연습실이 열립니다.
 
@@ -45,7 +45,7 @@
 
 ```bash
 python3 build_pwa.py      # index.html · *_data.js · scores 복사 · 검증
-python3 test_pwa.py http://127.0.0.1:8765/jdrum/ pwa   # 로컬 http 서버 포함 자동 검증
+python3 test_pwa.py https://gmaijjo-spec.github.io/JDrum/ pwa   # 라이브 검증 (인자 없으면 로컬 /jdrum/ 서버 자동 기동)
 git add -A && git commit -m "..." && git push         # main 브랜치 → GitHub Pages 자동 배포
 ```
 
