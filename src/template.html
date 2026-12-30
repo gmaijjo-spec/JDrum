@@ -148,7 +148,7 @@
         <ul class="vlist pvlist" id="pvList" aria-label="패드 연습 유튜브 영상 목록"></ul>
         <p class="empty" id="pvEmpty" hidden>조건에 맞는 패드 연습 영상이 없어요. 칩이나 검색어를 바꿔 보세요.</p>
         <button class="btn morebtn" id="pvMore" type="button" hidden>30편 더 보기</button>
-        <p class="legend">배지 · <b>악보</b> 화면에 악보 · <b>R/L</b> 스티킹 · <b>BPM</b> 템포 표시가 썸네일·자동 프레임 표본에서 확인된 영상이에요. ♩ 는 제목·설명에서 확인한 BPM 단서예요. 확인된 항목만 배지로 보여 줘요(표본에서 안 보였을 뿐 영상에 있을 수도 있어요). ‘연습 중’·‘완곡’ 표시는 이 기기에 저장돼요.</p>
+        <p class="legend">배지 · <b>악보</b> 화면에 악보 · <b>R/L</b> 스티킹 · <b>BPM</b> 템포 표시가 썸네일·자동 프레임 표본에서 확인된 영상이에요. ♩ 는 제목·설명에서 확인한 BPM 단서예요. 확인된 항목만 배지로 보여 줘요(표본에서 안 보였을 뿐 영상에 있을 수도 있어요). ‘연습 중’·‘완곡’ 표시는 이 기기에 저장되고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
       </section>
     </section>
 
@@ -289,7 +289,7 @@
 {{ARCHIVE_CARDS}}
       </div>
       <p class="empty" id="arcEmpty" hidden>조건에 맞는 곡이 없어요. 검색어나 필터를 바꿔 보세요.</p>
-      <p class="legend">제목을 한 번 누르면 유튜브 영상이 바로 열리고, 리듬 배지를 누르면 리듬 연습 탭의 해당 5선 패턴으로 이동합니다. 초록 ‘PDF ✓’를 누르면 앱 안에서 바로 드럼악보가 열려요.</p>
+      <p class="legend">제목을 한 번 누르면 유튜브 영상이 바로 열리고, 리듬 배지를 누르면 리듬 연습 탭의 해당 5선 패턴으로 이동합니다. 초록 ‘PDF ✓’를 누르면 앱 안에서 바로 드럼악보가 열려요. 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
     </section>
 
     <!-- ───────── 연습실 탭 5: 연습 기록 ───────── -->
@@ -401,7 +401,7 @@
       <ul class="vlist" id="pageList" data-total="{{CH_ALL_TOTAL}}" aria-label="곡 목록"></ul>
       <button class="btn morebtn" id="moreBtn" type="button" hidden>50곡 더 보기</button>
       <p class="empty" id="allEmpty" hidden>찾는 곡이 없어요. 검색어나 채널·상태 필터를 바꿔 보세요.</p>
-      <p class="legend" id="allLegend">제목을 한 번 누르면 유튜브 앱이나 브라우저로 바로 열려요. ‘연습 중’·‘완곡’ 표시는 이 기기에 자동 저장되고, 초록 ‘PDF ✓’를 누르면 앱 안에서 바로 드럼악보가 열려요.</p>
+      <p class="legend" id="allLegend">제목을 한 번 누르면 유튜브 앱이나 브라우저로 바로 열려요. ‘연습 중’·‘완곡’ 표시는 이 기기에 자동 저장되고, 초록 ‘PDF ✓’를 누르면 앱 안에서 바로 드럼악보가 열려요. 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
       <div class="links" id="allLinks">
         <a class="linkbtn" href="https://www.youtube.com/playlist?list=PLXX48_TkfOZejqgEbCJer538LZaZ1jQQ1" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>JDrum 재생목록 전체</a>
       </div>
@@ -483,6 +483,23 @@
     <p class="svcredit">JDrum · 존스뮤직라이브카페 (리로디세) — PAS 표준 드럼악보</p>
   </footer>
 </div>
+
+<!-- ───────── 미채보 곡 PDF 요청(복사) 하단 시트 (회색 PDF 버튼 → 요청 문구 복사) ───────── -->
+<div class="scrim" id="pdfScrim" hidden></div>
+<section class="sheet" id="pdfSheet" role="dialog" aria-modal="true" aria-labelledby="pdfSheetTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <p class="sheetkicker">드럼악보 PDF 채보 요청</p>
+  <h2 id="pdfSheetTitle"></h2>
+  <p class="sheetmeta" id="pdfSheetMeta"></p>
+  <p class="sheetmsg" id="pdfSheetMsg" role="button" tabindex="0" aria-label="요청 문구 다시 복사하기"></p>
+  <p class="hint" id="pdfSheetStat" aria-live="polite"></p>
+  <div class="sheetacts">
+    <button class="btn primary" id="pdfCopy" type="button">복사하기</button>
+    <a class="btn" id="pdfYt" href="https://youtu.be/" target="_blank" rel="noopener">유튜브에서 열기</a>
+  </div>
+  <p class="hint">곡명·채널·유튜브 주소가 복사됩니다. 채팅이나 메모에 붙여 넣어 채보를 요청하세요.</p>
+  <button class="btn close" id="pdfClose" type="button">닫기</button>
+</section>
 
 <script>
 if ('serviceWorker' in navigator) {

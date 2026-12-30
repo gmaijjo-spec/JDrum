@@ -709,13 +709,16 @@ def vol_chips_html(vols):
     return "\n".join(out)
 
 
-def pdf_btn_html(video_id, aria_title):
-    """채보 완료 곡(TRANSCRIBED)에만 초록 'PDF ✓' 악보 보기 버튼을 둔다. 미채보 곡은 버튼 없음."""
-    tr = TRANSCRIBED.get(video_id)
-    if tr is None:
-        return ""
-    aria = f"{aria_title} 드럼악보 PDF 바로 보기"
-    return f'<button class="chip pdf on" type="button" data-pdf="done" aria-label="{esc(aria)}">PDF ✓</button>'
+def pdf_btn_html(video_id, aria_title, artist):
+    """채보 완료 곡(TRANSCRIBED)은 초록 'PDF ✓' 악보 보기 버튼, 미채보 곡은 회색 'PDF' 채보 요청(복사) 버튼."""
+    if video_id in TRANSCRIBED:
+        aria = f"{aria_title} 드럼악보 PDF 바로 보기"
+        return f'<button class="chip pdf on" type="button" data-pdf="done" aria-label="{esc(aria)}">PDF ✓</button>'
+    aria = f"{aria_title} 드럼악보 PDF 채보 요청 — 요청 문구 복사"
+    return (
+        f'<button class="chip pdf req" type="button" data-pdf="req" data-vid="{esc(video_id)}" '
+        f'data-t="{esc(aria_title)}" data-a="{esc(artist)}" aria-label="{esc(aria)}">PDF</button>'
+    )
 
 
 def archive_card(s, idx):
@@ -731,7 +734,7 @@ def archive_card(s, idx):
         bpm_attr = f' data-bpm="{s["bpm_est"]}"' if s.get("bpm_est") else ""
         rb_html = (f'<button class="rb" type="button" data-rk="{esc(rk)}"{bpm_attr}>리듬 · {esc(rname)}'
                    f'<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>')
-    pdf_btn = pdf_btn_html(s["id"], s["title"])
+    pdf_btn = pdf_btn_html(s["id"], s["title"], s["artist"])
     return (
         f'        <article class="song card" data-id="{esc(s["id"])}" data-title="{esc(s["title"])}" data-artist="{esc(s["artist"])}" '
         f'data-genre="{esc(g)}" data-added="{esc(s["added_date"])}" data-rk="{esc(rk)}" data-search="{esc(search)}">\n'
@@ -779,7 +782,7 @@ def browse_row(s, archived, vol_no):
         f'      </a>\n'
         f'      <button class="chip st" type="button" data-st="doing" aria-pressed="false" aria-label="{esc(s["title"])} 연습 중으로 표시">연습 중</button>\n'
         f'      <button class="chip st" type="button" data-st="done" aria-pressed="false" aria-label="{esc(s["title"])} 완곡으로 표시">완곡</button>\n'
-        f'      {pdf_btn_html(s["id"], s["title"])}\n'
+        f'      {pdf_btn_html(s["id"], s["title"], s["artist"])}\n'
         f'    </li>'
     )
 
@@ -881,8 +884,8 @@ def main():
     print(f"[build] 정적 <a href=youtu.be>: 행 {len(song_a)}개 + 카드 {len(card_a)}개 · 인기 채널 {ch_js_payload['total']:,}편 · 패드 {pad_total}편 → 총 {ALL_TOTAL:,}곡/편")
     print(f"[build] PDF ✓ 채보 완료 {len(TRANSCRIBED)}곡 · scores/ {len(list(SCORES_DIR.glob('*.webp')))}개 파일")
 
-    assert len(song_a) == 643 and len(set(song_a)) == 643 and set(song_a) == all_ids, "ABC 643곡 전부가 <a href> 가 아닙니다"
-    assert len(row_ids) == 643 and set(row_ids) == all_ids
+    assert len(song_a) == len(all_songs) and len(set(song_a)) == len(all_songs) and set(song_a) == all_ids, f"ABC {len(all_songs)}곡 전부가 <a href> 가 아닙니다"
+    assert len(row_ids) == len(all_songs) and set(row_ids) == all_ids
     assert len(card_ids) == len(archive) and set(card_ids) == arch_ids
     assert len(card_a) == len(archive), f"오늘의 아카이브 카드 링크 {len(card_a)} != {len(archive)}"
     assert "data-open=" not in html_out and 'class="hit" type="button"' not in html_out, "시트로 여는 버튼이 남아 있습니다"
@@ -909,7 +912,16 @@ def main():
     # 채보 완료 곡 PDF ✓ 버튼 수 = ABC 행(643 안) + 오늘의 아카이브 카드
     exp_done = sum(1 for s in all_songs if s["id"] in TRANSCRIBED) + sum(1 for a in archive if a["id"] in TRANSCRIBED)
     assert html_out.count('class="chip pdf on"') == exp_done, f"PDF ✓ 버튼 수 {html_out.count('class="chip pdf on"')} != {exp_done}"
-    assert 'class="chip pdf"' not in html_out, "미채보 회색 PDF 버튼이 남아 있습니다"
+    # 미채보 곡 회색 'PDF' 요청(복사) 버튼 — ABC 행(643 안) + 오늘의 아카이브 카드
+    exp_req = sum(1 for s in all_songs if s["id"] not in TRANSCRIBED) + sum(1 for a in archive if a["id"] not in TRANSCRIBED)
+    assert html_out.count('class="chip pdf req"') == exp_req + 1, f"PDF 요청 버튼 수(정적 {exp_req} + JS 템플릿 1) {html_out.count('class=\"chip pdf req\"')} != {exp_req + 1}"
+    assert 'class="chip pdf"' not in html_out, "채보 완료·요청 어느 쪽도 아닌 PDF 버튼이 남아 있습니다"
+    req_btns = re.findall(r'<button class="chip pdf req" type="button" data-pdf="req" data-vid="([A-Za-z0-9_-]{11})" data-t="([^"]*)" data-a="([^"]*)"', html_out)
+    assert len(req_btns) == exp_req, f"PDF 요청 버튼 속성 누락: {len(req_btns)} != {exp_req}"
+    assert not [vid for vid, _t, a in req_btns if not a.strip()], "PDF 요청 버튼에 아티스트/채널명이 비어 있습니다"
+    req_ids = [vid for vid, _t, _a in req_btns]
+    assert req_ids.count("98AsWOh-Nug") == 1, f"미채보 곡 98AsWOh-Nug 요청 버튼 수 {req_ids.count('98AsWOh-Nug')} != 1"
+    assert all(vid not in TRANSCRIBED for vid in req_ids), "채보 완료 곡에 요청 버튼이 남아 있습니다"
     for vid in archive[0:3]:
         pass
 

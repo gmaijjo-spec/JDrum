@@ -550,7 +550,7 @@ button.hit:active{opacity:.65}
 .vlist .chip.st{min-height:44px;padding:0 8px;font-size:12.5px;line-height:1;flex:none}
 .chip.pdf{
   min-height:44px;min-width:44px;padding:0 8px;font-size:12.5px;line-height:1;flex:none;font-weight:700;
-  background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line);
+  background:var(--fill);color:var(--text);box-shadow:inset 0 0 0 1px var(--line);
 }
 .chip.pdf:active{transform:scale(.97)}
 .chip.pdf.on{background:var(--green);color:var(--on-green);box-shadow:none}
@@ -573,7 +573,8 @@ button.hit:active{opacity:.65}
 
 /* ── PDF 하단 시트 ── */
 .sheetkicker{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--quiet)}
-.sheetmsg{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--fill);font-size:13.5px;line-height:1.5;color:var(--text)}
+.sheetmsg{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--fill);font-size:13.5px;line-height:1.5;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}
+.sheetmsg:active{opacity:.7}
 .pdfgo{width:100%;margin-top:12px}
 .pdfgo.ready{background:var(--green);color:var(--on-green)}
 body.sheetopen{overflow:hidden}
@@ -726,6 +727,13 @@ body.svopen{overflow:hidden}
 .pvst .chip.st{min-height:44px;padding:0 10px;font-size:12.5px;line-height:1}
 
 /* ── wide ── */
+/* 2026-12-31: 아주 좁은 화면(320px) — 행 오른쪽 '연습 중 · 완곡 · PDF' 3칸을 조금 조여 제목 자리를 넓힌다 */
+@media (max-width:360px){
+  .vlist .chip.st{padding:0 6px;font-size:11.5px;letter-spacing:-.02em}
+  .vlist .chip.pdf{padding:0 6px;font-size:11.5px}
+  .vlist .pvst{gap:3px}
+  .vlist .pvst .chip.st{padding:0 7px}
+}
 @media (min-width:700px){
   .pats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}

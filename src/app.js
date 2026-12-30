@@ -38,6 +38,25 @@
   function fmtDur(sec) { if (!sec) return ''; return Math.floor(sec / 60) + ':' + pad2(sec % 60); }
   function genreClass(g) { return g === '트로트' ? 'g-trot' : (g === '팝·록' ? 'g-pop' : 'g-kayo'); }
 
+  /* ─────────── 검색 도우미: 대소문자·띄어쓰기 무시 ───────────
+     예) '멈추지말아요' 로도 '408 멈추지 말아요'(무당) 가 걸리고, '멈추지 말아요' 로도 똑같이 걸린다.
+     낱말을 공백으로 여러 개 치면('무당 멈추지') 그 낱말이 모두 들어간 곡(AND)도 찾는다. */
+  function squashSpace(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ''); }
+  function searchMatch(hay, q) {
+    var nq = squashSpace(q);
+    if (!nq) return true;
+    var nh = squashSpace(hay);
+    if (nh.indexOf(nq) !== -1) return true;
+    var toks = String(q == null ? '' : q).split(/\s+/), n = 0;
+    for (var i = 0; i < toks.length; i++) {
+      var tk = squashSpace(toks[i]);
+      if (!tk) continue;
+      n++;
+      if (nh.indexOf(tk) === -1) return false;
+    }
+    return n > 1;
+  }
+
   /* ─────────── 드럼 리듬 패턴 10종 ─────────── */
   var L8 = ['1', '&', '2', '&', '3', '&', '4', '&'];
   var L16 = ['1', 'e', '&', 'a', '2', 'e', '&', 'a', '3', 'e', '&', 'a', '4', 'e', '&', 'a'];
@@ -1179,16 +1198,21 @@
   function padVidById(vid) { return PV_BY_ID[vid] || null; }
 
   function padVideosFiltered() {
-    var q = fPv.q.trim().toLowerCase(), out = [];
+    var q = fPv.q, out = [];
     for (var i = 0; i < PV_ALL.length; i++) {
       var v = PV_ALL[i];
       if (fPv.grade !== 'all' && v.grade !== fPv.grade) continue;
       if (fPv.lang !== 'all' && v.grp !== fPv.lang) continue;
       if (fPv.cat !== 'all' && v.cat !== fPv.cat) continue;
-      if (q && v.hay.indexOf(q) === -1) continue;
+      if (q.trim() && !searchMatch(v.hay, q)) continue;
       out.push(v);
     }
     return out;
+  }
+
+  function pdfReqBtnHTML(vid, title, artist) {
+    var aria = title + ' 드럼악보 PDF 채보 요청 — 요청 문구 복사';
+    return '<button class="chip pdf req" type="button" data-pdf="req" data-vid="' + esc(vid) + '" data-t="' + esc(title) + '" data-a="' + esc(artist) + '" aria-label="' + esc(aria) + '">PDF</button>';
   }
 
   function padRowHTML(v) {
@@ -1211,6 +1235,7 @@
       '<span class="pvst">' +
       '<button class="chip st" type="button" data-st="doing" aria-pressed="' + (st === 'doing' ? 'true' : 'false') + '" aria-label="' + esc(v.title + ' 연습 중으로 표시') + '">연습 중</button>' +
       '<button class="chip st" type="button" data-st="done" aria-pressed="' + (st === 'done' ? 'true' : 'false') + '" aria-label="' + esc(v.title + ' 완곡으로 표시') + '">완곡</button>' +
+      pdfReqBtnHTML(v.id, v.title, v.channel) +
       '</span></div></li>';
   }
 
@@ -1367,7 +1392,7 @@
 
   function applyArc() {
     var cards = document.querySelectorAll('#arcList .song');
-    var q = fArc.q.trim().toLowerCase();
+    var q = fArc.q;
     var shown = 0;
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i], id = c.getAttribute('data-id');
@@ -1375,7 +1400,7 @@
       if (fArc.date === 'latest' && c.getAttribute('data-added') !== ARC_LATEST) ok = false;
       if (ok && fArc.g !== 'all' && c.getAttribute('data-genre') !== fArc.g) ok = false;
       if (ok && fArc.st !== 'all' && getStatus(id) !== fArc.st) ok = false;
-      if (ok && q && (c.getAttribute('data-search') || '').indexOf(q) === -1) ok = false;
+      if (ok && q.trim() && !searchMatch(c.getAttribute('data-search') || '', q)) ok = false;
       c.hidden = !ok;
       if (ok) shown++;
     }
@@ -1500,7 +1525,7 @@
     else if (cat === 'cover') keys = COVER_CHANNELS;
     else if (cat === 'ccm') keys = ['rladudaks'];
     else keys = ALL_CHANNELS;
-    var q = fAll.q.trim().toLowerCase();
+    var q = fAll.q;
     var out = [];
     for (var k = 0; k < keys.length; k++) {
       var key = keys[k];
@@ -1511,7 +1536,7 @@
           if (fAll.vol !== 'all' && it.vol !== fAll.vol) continue;
           if (fAll.g !== 'all' && it.g !== fAll.g) continue;
         }
-        if (q && it.q.indexOf(q) === -1) continue;
+        if (q.trim() && !searchMatch(it.q, q)) continue;
         out.push(it);
       }
     }
@@ -1529,6 +1554,7 @@
       '<span class="stitle">' + esc(it.title) + '</span><span class="smeta">' + meta + '</span></a>' +
       '<button class="chip st" type="button" data-st="doing" aria-pressed="' + (st === 'doing' ? 'true' : 'false') + '" aria-label="' + esc(it.title + ' 연습 중으로 표시') + '">연습 중</button>' +
       '<button class="chip st" type="button" data-st="done" aria-pressed="' + (st === 'done' ? 'true' : 'false') + '" aria-label="' + esc(it.title + ' 완곡으로 표시') + '">완곡</button>' +
+      pdfReqBtnHTML(it.vid, it.title, def.name || def.short || it.ch) +
       '</li>';
   }
 
@@ -1930,14 +1956,14 @@
   function renderYt() {
     var host = $('ytList');
     var all = loadYtItems();
-    var q = ytFilter.q.trim().toLowerCase();
+    var q = ytFilter.q;
     var html = '', shown = 0;
     for (var i = 0; i < all.length; i++) {
       var e = all[i];
       var rn = ytRkName(e.rk);
       var hay = [e.title || '', e.channel || '', e.cat || '', rn, e.memo || '', e.vid || ''].join(' ').toLowerCase();
       if (ytFilter.cat !== 'all' && e.cat !== ytFilter.cat) continue;
-      if (q && hay.indexOf(q) === -1) continue;
+      if (q.trim() && !searchMatch(hay, q)) continue;
       shown++;
       var meta = '<span class="ytcat">' + esc(e.cat || '기타') + '</span>';
       if (e.channel) meta += ' · ' + esc(e.channel);
@@ -2019,6 +2045,18 @@
     if (!text) return;
     if (fallbackCopy(text)) { ok(); return; }
     if (fail) fail();
+  }
+
+  // 비동기 복사: navigator.clipboard.writeText → 안 되면 textarea fallback
+  function copyTextAsync(text, ok, fail) {
+    if (!text) return;
+    var settled = false;
+    function okOnce() { if (settled) return; settled = true; if (ok) ok(); }
+    function fb() { if (settled) return; if (fallbackCopy(text)) okOnce(); else { settled = true; if (fail) fail(); } }
+    if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try { navigator.clipboard.writeText(text).then(okOnce, fb); return; } catch (e) {}
+    }
+    fb();
   }
 
   function ytDelete(key) {
@@ -2141,6 +2179,47 @@
     document.body.classList.remove('svopen');
     $('svPages').innerHTML = '';
     svId = null;
+  }
+
+  /* ─────────── 미채보 곡 PDF 요청(복사) 시트 ───────────
+     회색 'PDF' 버튼 → 요청 문구를 클립보드에 바로 복사하고 하단 시트를 연다.
+     문구: JDrum 드럼악보 PDF 채보 요청: {곡 제목} — {아티스트 또는 채널명} (https://youtu.be/{videoId}) */
+  var pdfReqText = '';
+  function pdfReqStatus(msg) { var el = $('pdfSheetStat'); if (el) el.textContent = msg; }
+  function pdfReqCopy() {
+    if (!pdfReqText) return;
+    copyTextAsync(pdfReqText, function () { pdfReqStatus('복사됨'); },
+      function () { pdfReqStatus('아래 문구를 눌러 복사하세요'); });
+  }
+  function openPdfReqSheet(btn) {
+    var vid = btn.getAttribute('data-vid') || '';
+    var title = btn.getAttribute('data-t') || '';
+    var artist = btn.getAttribute('data-a') || '';
+    if (!vid) return;
+    pdfReqText = 'JDrum 드럼악보 PDF 채보 요청: ' + title + ' — ' + artist + ' (https://youtu.be/' + vid + ')';
+    $('pdfSheetTitle').textContent = title || '제목 없음';
+    $('pdfSheetMeta').textContent = artist ? (artist + ' · PDF 채보 요청') : 'PDF 채보 요청';
+    $('pdfSheetMsg').textContent = pdfReqText;
+    var yt = $('pdfYt');
+    yt.setAttribute('href', 'https://youtu.be/' + vid);
+    yt.setAttribute('target', '_blank');
+    yt.setAttribute('rel', 'noopener');
+    yt.setAttribute('aria-label', (title || '곡') + ' 유튜브에서 열기');
+    $('pdfSheetStat').textContent = '';
+    $('pdfScrim').hidden = false;
+    $('pdfSheet').hidden = false;
+    document.body.classList.add('sheetopen');
+    try { $('pdfCopy').focus({ preventScroll: true }); } catch (e) {}
+    // 버튼을 누른 그 자리에서 바로 복사 시도
+    pdfReqCopy();
+  }
+  function closePdfReqSheet() {
+    var sh = $('pdfSheet');
+    if (!sh || sh.hidden) return;
+    sh.hidden = true;
+    $('pdfScrim').hidden = true;
+    document.body.classList.remove('sheetopen');
+    pdfReqText = '';
   }
 
   /* ─────────── 드럼 튜너: 프리셋 · 러그 밸런스 링(SVG) · 마이크 Hz 감지 · 기준음 재생기 ─────────── */
@@ -2578,6 +2657,10 @@
     if (pvQ) pvQ.addEventListener('input', function () {
       fPv.q = this.value; $('pvQClear').hidden = !this.value; fPv.limit = PV_PAGE; renderPadVideos();
     });
+    if (pvQ) pvQ.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault(); fPv.q = this.value; fPv.limit = PV_PAGE; renderPadVideos();
+    });
     var pvQC = $('pvQClear');
     if (pvQC) pvQC.addEventListener('click', function () {
       pvQ.value = ''; fPv.q = ''; this.hidden = true; fPv.limit = PV_PAGE; renderPadVideos(); pvQ.focus();
@@ -2604,12 +2687,20 @@
     qArc.addEventListener('input', function () {
       fArc.q = this.value; $('qArcClear').hidden = !this.value; applyArc();
     });
+    qArc.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault(); fArc.q = this.value; applyArc();
+    });
     $('qArcClear').addEventListener('click', function () { qArc.value = ''; fArc.q = ''; this.hidden = true; applyArc(); qArc.focus(); });
 
     // 통합 검색: 현재 범위(전체 3,348곡 / 채널 / 카테고리)에서 즉시 AND 필터
     var qAll = $('qAll');
     qAll.addEventListener('input', function () {
       fAll.q = this.value; $('qAllClear').hidden = !this.value; applyAll();
+    });
+    qAll.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault(); fAll.q = this.value; applyAll();
     });
     $('qAllClear').addEventListener('click', function () { qAll.value = ''; fAll.q = ''; this.hidden = true; applyAll(); qAll.focus(); });
 
@@ -2695,8 +2786,16 @@
     $('sumDone').addEventListener('click', function () { myFilter = 'done'; refreshSummary(); });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !$('scoreViewer').hidden) closeScoreViewer();
+      if (e.key !== 'Escape') return;
+      if ($('pdfSheet') && !$('pdfSheet').hidden) { closePdfReqSheet(); return; }
+      if (!$('scoreViewer').hidden) closeScoreViewer();
     });
+
+    // PDF 요청(복사) 하단 시트
+    $('pdfClose').addEventListener('click', closePdfReqSheet);
+    $('pdfScrim').addEventListener('click', closePdfReqSheet);
+    $('pdfCopy').addEventListener('click', pdfReqCopy);
+    $('pdfSheetMsg').addEventListener('click', pdfReqCopy);
 
     // 풀스크린 악보 뷰어 모달
     $('svClose').addEventListener('click', closeScoreViewer);
@@ -2782,6 +2881,7 @@
       if (so) { openScoreViewer(so.getAttribute('data-score-open')); return; }
       var pdfBtn = t.closest('.pdf');
       if (pdfBtn) {
+        if (pdfBtn.classList.contains('req')) { openPdfReqSheet(pdfBtn); return; }
         var host = pdfBtn.closest('[data-id]');
         if (host) openScoreViewer(host.getAttribute('data-id'));
         return;

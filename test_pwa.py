@@ -42,7 +42,7 @@ def main():
         threading.Thread(target=srv.serve_forever, daemon=True).start()
     with sync_playwright() as p:
         browser = p.chromium.launch(env={**os.environ, "LD_LIBRARY_PATH": "/workspace/.cache/sysroot/usr/lib/x86_64-linux-gnu"})
-        ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, locale="ko-KR")
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, locale="ko-KR", permissions=["clipboard-read", "clipboard-write"])
         pg = ctx.new_page()
         pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         pg.on("pageerror", lambda e: errors.append(str(e)))
@@ -82,12 +82,34 @@ def main():
         pv_all = pg.evaluate("Array.from(document.querySelectorAll('#pvList .pvrow a.hit')).map(a=>a.getAttribute('href'))")
         check("패드 196편 전부 직링크", len(pv_all) == 196 and len(set(pv_all)) == 196 and all(x.startswith("https://youtu.be/") for x in pv_all), len(pv_all))
         check("패드 상태 칩 존재", pg.evaluate("document.querySelectorAll('#pvList .pvrow .st').length") == 392, pg.evaluate("document.querySelectorAll('#pvList .pvrow .st').length"))
-        # 검색·칩 필터 동작
+        # 패드 196편 전부 미채보 → 회색 PDF 요청 버튼 1개씩
+        pv_pdf = pg.evaluate("() => ({req: document.querySelectorAll('#pvList .pvrow .chip.pdf.req').length, on: document.querySelectorAll('#pvList .pvrow .chip.pdf.on').length, perRow: Array.from(document.querySelectorAll('#pvList .pvrow')).filter(r=>r.querySelectorAll('.chip.pdf').length!==1).length})")
+        check("패드 196편 PDF 요청 버튼 196개", pv_pdf["req"] == 196 and pv_pdf["on"] == 0 and pv_pdf["perRow"] == 0, pv_pdf)
+        # 검색·칩 필터 동작 + 띄어쓰기 무시 검색
         pg.fill("#pvQ", "rudiment")
         pg.wait_for_timeout(200)
         check("패드 검색 동작", pg.evaluate("document.getElementById('pvCount').textContent").startswith("조건에 맞는"), pg.inner_text("#pvCount"))
         pg.fill("#pvQ", "")
+        pg.wait_for_timeout(200)
+        pv_t = pg.evaluate("document.querySelector('#pvList .pvtitle').textContent")
+        pv_tq = re.sub(r"\s+", "", " ".join(pv_t.split()[:2]))
+        pg.fill("#pvQ", pv_tq)
+        pg.wait_for_timeout(250)
+        pv_hit = pg.evaluate("() => { const r=document.querySelector('#pvList .pvtitle'); return r ? r.textContent : ''; }")
+        check("패드 띄어쓰기 무시 검색", pv_hit == pv_t, {"q": pv_tq, "hit": pv_hit})
+        pg.fill("#pvQ", "")
+        pg.wait_for_timeout(200)
+        # 패드 행 회색 PDF 버튼 → 요청 시트
+        pv_req = pg.evaluate("() => { const b=document.querySelector('#pvList .pvrow .chip.pdf.req'); b.click(); return {vid:b.getAttribute('data-vid'), t:b.getAttribute('data-t'), a:b.getAttribute('data-a')}; }")
+        pg.wait_for_timeout(500)
+        pv_sheet = pg.evaluate("() => ({open: !document.getElementById('pdfSheet').hidden, msg: document.getElementById('pdfSheetMsg').textContent, yt: document.getElementById('pdfYt').getAttribute('href')})")
+        pv_exp = f"JDrum 드럼악보 PDF 채보 요청: {pv_req['t']} — {pv_req['a']} (https://youtu.be/{pv_req['vid']})"
+        check("패드 행 PDF 요청 시트", pv_sheet["open"] and pv_sheet["msg"] == pv_exp and pv_sheet["yt"] == "https://youtu.be/" + pv_req["vid"], pv_sheet)
+        pg.evaluate("document.getElementById('pdfClose').click()")
+        pg.wait_for_timeout(200)
         pg.evaluate("document.querySelector('#pvGradeChips [data-pvgrade=\"all\"]').click()")
+        pg.wait_for_timeout(200)
+        pg.evaluate("document.getElementById('pvList').scrollIntoView({block:'start'})")
         pg.wait_for_timeout(200)
         pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_pad_videos.png"), full_page=False)
 
@@ -111,6 +133,21 @@ def main():
           return { n: rows.length, href: a ? a.getAttribute('href') : '', tgt: a ? a.target : '', count: document.getElementById('allCount').textContent };
         }""")
         check("부기드럼 616곡 · 첫 페이지 50행 직링크", boogie["n"] == 50 and re.match(r"^https://youtu\.be/[A-Za-z0-9_-]{11}$", boogie["href"]) and "616곡" in boogie["count"], boogie)
+        # 인기 채널 행(PDF 요청 버튼) — 첫 페이지 50행
+        ch_req = pg.evaluate("() => { const rows=Array.from(document.querySelectorAll('#pageList .row.chrow')); return {rows:rows.length, req:document.querySelectorAll('#pageList .row.chrow .chip.pdf.req').length, on:document.querySelectorAll('#pageList .row.chrow .chip.pdf.on').length, perRow:rows.filter(r=>r.querySelectorAll('.chip.pdf').length!==1).length}; }")
+        check("인기 채널 행 PDF 요청 버튼 50개", ch_req["rows"] == 50 and ch_req["req"] == 50 and ch_req["on"] == 0 and ch_req["perRow"] == 0, ch_req)
+        # 인기 채널 행 PDF 버튼 → 요청 시트(채널명이 아티스트 자리에)
+        pg.evaluate("document.querySelector('#pageList').scrollIntoView({block:'start'})")
+        pg.evaluate("window.scrollBy(0, -195)")
+        pg.wait_for_timeout(250)
+        pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_channel.png"), full_page=False)
+        ch_btn = pg.evaluate("() => { const b=document.querySelector('#pageList .row.chrow .chip.pdf.req'); b.click(); return {vid:b.getAttribute('data-vid'), t:b.getAttribute('data-t'), a:b.getAttribute('data-a')}; }")
+        pg.wait_for_timeout(500)
+        ch_sheet = pg.evaluate("() => ({open: !document.getElementById('pdfSheet').hidden, msg: document.getElementById('pdfSheetMsg').textContent, yt: document.getElementById('pdfYt').getAttribute('href'), stat: document.getElementById('pdfSheetStat').textContent})")
+        ch_exp = f"JDrum 드럼악보 PDF 채보 요청: {ch_btn['t']} — {ch_btn['a']} (https://youtu.be/{ch_btn['vid']})"
+        check("인기 채널 행 PDF 요청 시트", ch_sheet["open"] and ch_sheet["msg"] == ch_exp and ch_sheet["yt"] == "https://youtu.be/" + ch_btn["vid"] and ch_sheet["stat"] == "복사됨", ch_sheet)
+        pg.evaluate("document.getElementById('pdfClose').click()")
+        pg.wait_for_timeout(200)
         # 더 보기로 616행 전체 확인
         for _ in range(20):
             if pg.evaluate("document.getElementById('moreBtn').hidden"):
@@ -118,6 +155,8 @@ def main():
             pg.evaluate("document.getElementById('moreBtn').click()")
         b_all = pg.evaluate("Array.from(document.querySelectorAll('#pageList .row a.hit')).map(a=>a.getAttribute('href'))")
         check("부기드럼 616편 전부 직링크", len(b_all) == 616 and len(set(b_all)) == 616 and all(x.startswith("https://youtu.be/") for x in b_all), len(b_all))
+        ch_req_all = pg.evaluate("() => ({req:document.querySelectorAll('#pageList .row.chrow .chip.pdf.req').length, on:document.querySelectorAll('#pageList .row.chrow .chip.pdf.on').length})")
+        check("부기드럼 616편 PDF 요청 버튼 616개", ch_req_all["req"] == 616 and ch_req_all["on"] == 0, ch_req_all)
 
         # 다른 3채널 편수
         for key, name, n in [("atthedrum", "앳더드럼채널", 876), ("seyougdrum", "세영드럼채널", 466), ("rladudaks", "CCM·드럼을부탁해", 747)]:
@@ -165,14 +204,96 @@ def main():
         pg.fill("#qAll", "")
         pg.wait_for_timeout(200)
 
+        # 3-2) 통합 검색: 띄어쓰기 무시 · 부분 입력(멈추) · 낱말 AND · 전체 채널 3,348곡
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"all\"]').click()")
+        pg.wait_for_timeout(300)
+
+        def search_all(q, enter=False):
+            pg.fill("#qAll", q)
+            if enter:
+                pg.press("#qAll", "Enter")
+            pg.wait_for_timeout(300)
+            return pg.evaluate("""() => Array.from(document.querySelectorAll('#pageList .row')).map(r => ({id: r.getAttribute('data-id'), title: r.querySelector('.stitle') ? r.querySelector('.stitle').textContent : '', pdf: r.querySelector('.chip.pdf') ? r.querySelector('.chip.pdf').textContent.trim() : '', on: !!r.querySelector('.chip.pdf.on'), req: !!r.querySelector('.chip.pdf.req')}))""")
+
+        r1 = search_all("멈추지말아요")
+        check("검색 '멈추지말아요'(띄어쓰기 없음) → 98AsWOh-Nug 1건", len(r1) == 1 and r1[0]["id"] == "98AsWOh-Nug" and "멈추지 말아요" in r1[0]["title"], r1)
+        cnt1 = pg.inner_text("#allCount")
+        check("검색 결과 수 표시 3,348곡 중 1곡", "3,348곡 중 1곡 보기" in cnt1 and "멈추지말아요" in cnt1, cnt1)
+        check("미채보 98AsWOh-Nug 행에 회색 PDF 버튼", r1 and r1[0]["req"] and not r1[0]["on"] and r1[0]["pdf"] == "PDF", r1)
+        pg.evaluate("document.querySelector('#pageList .row').scrollIntoView({block:'center'})")
+        pg.wait_for_timeout(250)
+        pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_search.png"), full_page=False)
+
+        r1e = search_all("멈추지말아요", enter=True)
+        check("검색 Enter 조회도 같이 98AsWOh-Nug 1건", len(r1e) == 1 and r1e[0]["id"] == "98AsWOh-Nug", r1e)
+        r2 = search_all("멈추지 말아요")
+        check("검색 '멈추지 말아요'(공백 있음) → 98AsWOh-Nug 1건", len(r2) == 1 and r2[0]["id"] == "98AsWOh-Nug", r2)
+        r3 = search_all("멈추")
+        check("검색 '멈추' → 멈추로 시작하는 곡 둘 다", len(r3) == 2 and {x["id"] for x in r3} == {"98AsWOh-Nug", "8pxr-qce13U"}, r3)
+        cnt3 = pg.inner_text("#allCount")
+        check("검색 '멈추' 결과 수 3,348곡 중 2곡", "3,348곡 중 2곡 보기" in cnt3, cnt3)
+        r4 = search_all("무당 멈추지")
+        check("검색 '무당 멈추지'(낱말 AND) → 98AsWOh-Nug 1건", len(r4) == 1 and r4[0]["id"] == "98AsWOh-Nug", r4)
+
+        # 3-3) 회색 PDF 버튼 → 요청 문구 즉시 복사 + 하단 시트
+        search_all("멈추지말아요")
+        REQ_EXP = "JDrum 드럼악보 PDF 채보 요청: 멈추지 말아요 — 무당 (https://youtu.be/98AsWOh-Nug)"
+        pg.evaluate("document.querySelector('#pageList .row[data-id=\"98AsWOh-Nug\"] .chip.pdf.req').click()")
+        pg.wait_for_timeout(600)
+        sheet = pg.evaluate("""() => ({open: !document.getElementById('pdfSheet').hidden, scrim: !document.getElementById('pdfScrim').hidden, title: document.getElementById('pdfSheetTitle').textContent, msg: document.getElementById('pdfSheetMsg').textContent, stat: document.getElementById('pdfSheetStat').textContent, yt: document.getElementById('pdfYt').getAttribute('href'), tgt: document.getElementById('pdfYt').getAttribute('target'), rel: document.getElementById('pdfYt').getAttribute('rel'), copyBtn: document.getElementById('pdfCopy').textContent.trim(), closeBtn: document.getElementById('pdfClose').textContent.trim()})""")
+        check("PDF 요청 시트 열림 · 문구 정확", sheet["open"] and sheet["scrim"] and sheet["title"] == "멈추지 말아요" and sheet["msg"] == REQ_EXP, sheet)
+        check("PDF 요청 시트 직링크 https://youtu.be/98AsWOh-Nug", sheet["yt"] == "https://youtu.be/98AsWOh-Nug" and sheet["tgt"] == "_blank" and sheet["rel"] == "noopener", sheet)
+        check("PDF 요청 시트 버튼(복사하기 · 닫기)과 상태 '복사됨'", sheet["copyBtn"] == "복사하기" and sheet["closeBtn"] == "닫기" and sheet["stat"] == "복사됨", sheet)
+        clip1 = pg.evaluate("navigator.clipboard.readText().catch(e => 'ERR:' + e)")
+        check("클릭 즉시 클립보드에 요청 문구 복사", clip1 == REQ_EXP, clip1)
+        pg.evaluate("document.getElementById('pdfSheet').scrollIntoView({block:'end'})")
+        pg.wait_for_timeout(200)
+        pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_sheet.png"), full_page=False)
+        # 복사하기 버튼으로 다시 복사
+        pg.evaluate("navigator.clipboard.writeText('other-text')")
+        pg.evaluate("document.getElementById('pdfCopy').click()")
+        pg.wait_for_timeout(400)
+        clip2 = pg.evaluate("navigator.clipboard.readText().catch(e => 'ERR:' + e)")
+        stat2 = pg.inner_text("#pdfSheetStat")
+        check("복사하기 버튼 재복사", clip2 == REQ_EXP and stat2 == "복사됨", {"clip": clip2, "stat": stat2})
+        pg.evaluate("document.getElementById('pdfClose').click()")
+        pg.wait_for_timeout(200)
+        closed = pg.evaluate("() => ({sheet: document.getElementById('pdfSheet').hidden, scrim: document.getElementById('pdfScrim').hidden})")
+        check("PDF 요청 시트 닫기", closed["sheet"] and closed["scrim"], closed)
+        # Esc로도 닫히는지
+        pg.evaluate("document.querySelector('#pageList .row .chip.pdf.req').click()")
+        pg.wait_for_timeout(300)
+        pg.keyboard.press("Escape")
+        pg.wait_for_timeout(200)
+        check("PDF 요청 시트 Esc 닫기", pg.evaluate("document.getElementById('pdfSheet').hidden") is True)
+        pg.fill("#qAll", "")
+        pg.wait_for_timeout(300)
+
         # 4) 오늘의 아카이브 카드 / 내 유튜브
         pg.evaluate("document.querySelector('.area[data-area=\"practice\"]').click()")
         pg.wait_for_timeout(200)
         pg.evaluate("document.querySelector('.tab[data-tab=\"tab2\"]').click()")
         pg.wait_for_timeout(300)
-        cards = pg.evaluate("""() => { const cs=Array.from(document.querySelectorAll('#arcList .song')); const bad=cs.filter(c=>{const a=c.querySelector('a.stitle');return !a||!/^https:\\/\\/youtu\\.be\\/[A-Za-z0-9_-]{11}$/.test(a.getAttribute('href'))||a.target!=='_blank';}); return {n:cs.length,bad:bad.length, pdfOn:document.querySelectorAll('#arcList .chip.pdf.on').length, pdfOff:document.querySelectorAll('#arcList .chip.pdf:not(.on)').length}; }""")
-        check("오늘의 아카이브 카드 전부 직링크", cards["n"] == 50 and cards["bad"] == 0 and cards["pdfOff"] == 0, cards)
+        cards = pg.evaluate("""() => { const cs=Array.from(document.querySelectorAll('#arcList .song')); const bad=cs.filter(c=>{const a=c.querySelector('a.stitle');return !a||!/^https:\\/\\/youtu\\.be\\/[A-Za-z0-9_-]{11}$/.test(a.getAttribute('href'))||a.target!=='_blank';}); return {n:cs.length,bad:bad.length, pdfOn:cs.filter(c=>c.querySelectorAll('.chip.pdf.on').length===1).length, pdfReq:cs.filter(c=>c.querySelectorAll('.chip.pdf.req').length===1).length, perCard:cs.filter(c=>c.querySelectorAll('.chip.pdf').length!==1).length}; }""")
+        check("오늘의 아카이브 카드 전부 직링크 · 카드마다 PDF 버튼 1개", cards["n"] >= 50 and cards["bad"] == 0 and cards["perCard"] == 0 and cards["pdfOn"] == 31 and cards["pdfReq"] == cards["n"] - 31, cards)
         pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_today.png"), full_page=False)
+        # 오늘의 아카이브 검색: 띄어쓰기 무시
+        arc_t = pg.evaluate("() => { const c=document.querySelector('#arcList .song:not([hidden])'); return c ? {id:c.getAttribute('data-id'), title:c.getAttribute('data-title')} : null; }")
+        arc_q = re.sub(r"\s+", "", " ".join(arc_t["title"].split()[:2]))
+        pg.fill("#qArc", arc_q)
+        pg.wait_for_timeout(300)
+        arc_hits = pg.evaluate("() => Array.from(document.querySelectorAll('#arcList .song')).filter(c=>!c.hidden).map(c=>c.getAttribute('data-id'))")
+        check("오늘의 아카이브 띄어쓰기 무시 검색", arc_t["id"] in arc_hits, {"q": arc_q, "n": len(arc_hits), "id": arc_t["id"]})
+        pg.fill("#qArc", "")
+        pg.wait_for_timeout(250)
+        # 오늘의 아카이브 회색 PDF 버튼 → 요청 시트
+        a_req = pg.evaluate("() => { const b=document.querySelector('#arcList .chip.pdf.req'); b.click(); return {vid:b.getAttribute('data-vid'), t:b.getAttribute('data-t'), a:b.getAttribute('data-a')}; }")
+        pg.wait_for_timeout(500)
+        a_sheet = pg.evaluate("() => ({open: !document.getElementById('pdfSheet').hidden, msg: document.getElementById('pdfSheetMsg').textContent, yt: document.getElementById('pdfYt').getAttribute('href')})")
+        a_exp = f"JDrum 드럼악보 PDF 채보 요청: {a_req['t']} — {a_req['a']} (https://youtu.be/{a_req['vid']})"
+        check("오늘의 아카이브 회색 PDF 버튼 → 요청 시트", a_sheet["open"] and a_sheet["msg"] == a_exp and a_sheet["yt"] == "https://youtu.be/" + a_req["vid"], a_sheet)
+        pg.evaluate("document.getElementById('pdfClose').click()")
+        pg.wait_for_timeout(200)
 
         # 상태 토글 저장
         pg.evaluate("document.querySelector('#arcList .song .chip.st[data-st=\"doing\"]').click()")
@@ -210,9 +331,53 @@ def main():
         # 9) 콘솔 에러
         check("콘솔 에러 0", len(errors) == 0, errors[:5])
 
-        # 10) 320px / 390px 가로 넘침
-        for w in (320, 390):
-            pg.set_viewport_size({"width": w, "height": 800})
+        # 10) 320×568 / 390×844 레이아웃: 가로 넘침 0 · 행 버튼(연습 중·완곡·PDF) 잘림·겹침·화면 이탈 0
+        LAYOUT_JS = """() => {
+          const root = document.documentElement;
+          const ov = root.scrollWidth - root.clientWidth;
+          const vw = root.clientWidth;
+          const rows = Array.from(document.querySelectorAll('#pageList .row')).slice(0, 12);
+          const chips = rows.flatMap(r => Array.from(r.querySelectorAll('.chip')));
+          let clipped = 0, small = 0, overlap = 0, offscreen = 0;
+          for (const c of chips) {
+            const r = c.getBoundingClientRect();
+            if (c.scrollWidth > c.clientWidth + 1) clipped++;
+            if (r.height < 43.5) small++;
+            if (r.left < -0.5 || r.right > vw + 0.5) offscreen++;
+          }
+          for (const row of rows) {
+            const cs = Array.from(row.querySelectorAll('.chip')).map(c => c.getBoundingClientRect());
+            for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
+              const a = cs[i], b = cs[j];
+              if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) overlap++;
+            }
+          }
+          const titles = rows.map(r => r.querySelector('.stitle'));
+          const titleTiny = titles.filter(t => { const r = t.getBoundingClientRect(); return r.width < 60; }).length;
+          return {ov, vw, rows: rows.length, chips: chips.length, clipped, small, overlap, offscreen, titleTiny};
+        }"""
+        CARD_JS = """() => {
+          const root = document.documentElement;
+          const vw = root.clientWidth;
+          const cards = Array.from(document.querySelectorAll('#arcList .song:not([hidden])'));
+          const chips = cards.flatMap(c => Array.from(c.querySelectorAll('.chip')));
+          let clipped = 0, overlap = 0, offscreen = 0;
+          for (const c of chips) {
+            const r = c.getBoundingClientRect();
+            if (c.scrollWidth > c.clientWidth + 1) clipped++;
+            if (r.left < -0.5 || r.right > vw + 0.5) offscreen++;
+          }
+          for (const card of cards) {
+            const cs = Array.from(card.querySelectorAll('.chip')).map(c => c.getBoundingClientRect());
+            for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) {
+              const a = cs[i], b = cs[j];
+              if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) overlap++;
+            }
+          }
+          return {n: cards.length, chips: chips.length, clipped, overlap, offscreen};
+        }"""
+        for w, h in ((320, 568), (390, 844)):
+            pg.set_viewport_size({"width": w, "height": h})
             for area, tab in [("practice", "tabPad"), ("archive", None)]:
                 pg.evaluate(f"document.querySelector('.area[data-area=\"{area}\"]').click()")
                 pg.wait_for_timeout(200)
@@ -221,7 +386,25 @@ def main():
                 pg.wait_for_timeout(250)
                 ov = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 check(f"{w}px {area} 가로 넘침 0", ov <= 0, ov)
+            lay = pg.evaluate(LAYOUT_JS)
+            check(f"{w}px 목록 행 버튼(연습 중·완곡·PDF) 잘림 0·겹침 0·이탈 0", lay["rows"] >= 12 and lay["chips"] >= 36 and lay["clipped"] == 0 and lay["small"] == 0 and lay["overlap"] == 0 and lay["offscreen"] == 0, lay)
+            pg.evaluate("document.querySelector('#pageList').scrollIntoView({block:'start'})")
+            pg.wait_for_timeout(200)
+            pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_{w}_rows.png"), full_page=False)
+            # 오늘의 아카이브 카드 버튼 배치
+            pg.evaluate("document.querySelector('.area[data-area=\"practice\"]').click()")
+            pg.wait_for_timeout(150)
+            pg.evaluate("document.querySelector('.tab[data-tab=\"tab2\"]').click()")
+            pg.wait_for_timeout(250)
+            cl = pg.evaluate(CARD_JS)
+            check(f"{w}px 아카이브 카드 버튼 잘림 0·겹침 0·이탈 0", cl["n"] >= 10 and cl["chips"] >= 30 and cl["clipped"] == 0 and cl["overlap"] == 0 and cl["offscreen"] == 0, cl)
+            pg.evaluate("document.querySelector('#arcList').scrollIntoView({block:'start'})")
+            pg.wait_for_timeout(200)
+            pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_{w}_cards.png"), full_page=False)
             pg.set_viewport_size({"width": 390, "height": 844})
+            pg.evaluate("document.querySelector('.area[data-area=\"archive\"]').click()")
+            pg.wait_for_timeout(200)
+        check("레이아웃 검증 후에도 콘솔 에러 0", len(errors) == 0, errors[:5])
 
         browser.close()
 
