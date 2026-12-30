@@ -1,0 +1,752 @@
+/* JDrum 연습실 — house look */
+:root{
+  --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
+  --text:#111214; --quiet:#6B7078; --faint:#9AA0A8;
+  --key:#000000; --on-key:#FFFFFF;
+  --red:#C2352B; --amber:#8A5A00; --green:#1B7F4B; --on-green:#FFFFFF; --line:#D5D8DE;
+  --c-kayo:#2F6FDE; --c-trot:#B96A00; --c-pop:#7A3DB8;
+  --tune-low:#2F6FDE; --tune-ok:#1B7F4B; --tune-high:#C2352B; --on-tune:#FFFFFF;
+  --hl:rgba(0,0,0,.075);
+  --shadow:0 8px 28px rgb(0 0 0 / .14);
+  --areah:68px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+    --key:#F4F5F7; --on-key:#111214;
+    --red:#F08A80; --amber:#F2C078; --green:#6FD3A8; --on-green:#101114; --line:rgb(255 255 255 / .22);
+    --c-kayo:#8EA6FF; --c-trot:#E8B07A; --c-pop:#C79BF0;
+    --tune-low:#8EA6FF; --tune-ok:#6FD3A8; --tune-high:#F08A80; --on-tune:#111214;
+    --hl:rgba(255,255,255,.11);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--ground)}
+body{
+  margin:0;background:var(--ground);color:var(--text);
+  font-family:Pretendard,system-ui,sans-serif;font-size:15px;line-height:1.45;
+  font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+[hidden]{display:none !important}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.glyph{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle}
+.app{max-width:760px;margin:0 auto;padding:0 14px}
+
+/* ── header ── */
+.top{padding:20px 4px 4px}
+h1{margin:0;font-size:clamp(22px,5.6vw,30px);font-weight:800;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.sub{margin:6px 0 0;font-size:13px;color:var(--quiet)}
+
+/* ── 2개 메인 영역: JDrum 연습실 / JDrum 아카이브 ── */
+.areanav{
+  position:sticky;top:0;z-index:36;background:var(--ground);margin:0 -14px;padding:6px 14px 8px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+}
+.area{
+  appearance:none;-webkit-appearance:none;border:0;border-radius:16px;background:var(--card);color:var(--text);
+  min-height:58px;min-width:0;padding:7px 11px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+  text-align:left;font:inherit;transition:transform 120ms ease-out,background 150ms ease-out;
+}
+.area:active{transform:scale(.98)}
+.area[aria-selected="true"]{background:var(--key);color:var(--on-key)}
+.area .aname{font-size:15.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
+.area .adesc{font-size:11.5px;font-weight:500;line-height:1.35;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.area[aria-selected="true"] .adesc{color:inherit;opacity:.82}
+.area:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+
+/* ── sticky tabs + player ── */
+.stick{position:sticky;top:var(--areah,68px);z-index:30;background:var(--ground);margin:0 -14px;padding:6px 14px 8px}
+/* 2026-12-30: 연습실 6탭 (패드 연습 · 리듬 연습 · 필인 연습 · 드럼 튜너 · 오늘의 아카이브 · 연습 기록) — 3칸 × 2줄 컴팩트 칩 */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0}
+.tab{
+  appearance:none;-webkit-appearance:none;border:0;min-height:44px;min-width:0;border-radius:14px;
+  background:var(--card);color:var(--text);font:700 clamp(11.5px,3.25vw,14px)/1.2 Pretendard,system-ui,sans-serif;
+  padding:3px 2px;display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  white-space:normal;word-break:keep-all;
+  transition:transform 120ms ease-out,background 150ms ease-out;
+}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected="true"]{background:var(--key);color:var(--on-key)}
+.tab:focus-visible,.btn:focus-visible,.chip:focus-visible,.pat:focus-visible,.rb:focus-visible,.sumitem:focus-visible,.tg:focus-visible,.stepbtn:focus-visible,.playbtn:focus-visible,.tab:focus-visible,a:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+
+.player{background:var(--card);border-radius:20px;padding:12px 14px 10px;margin-top:4px}
+.prow1{display:flex;align-items:stretch;gap:8px}
+.playbtn{
+  flex:1;min-height:52px;border:0;border-radius:14px;background:var(--key);color:var(--on-key);
+  font:700 16px/1 Pretendard,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform 120ms ease-out;
+}
+.playbtn:active{transform:scale(.97)}
+.bpmbox{display:flex;align-items:center;gap:4px}
+.stepbtn{
+  width:44px;height:44px;flex:none;border:0;border-radius:12px;background:var(--fill);color:var(--text);
+  font:700 14px/1 Pretendard,system-ui,sans-serif;transition:transform 120ms ease-out;
+}
+.stepbtn:active{transform:scale(.94)}
+.bpmnum{min-width:62px;text-align:center;line-height:1}
+.bpmnum b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.bpmnum small{display:block;font-size:11px;color:var(--quiet);margin-top:2px}
+#bpmRange{
+  -webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:2px 0 0;
+  background:transparent;padding:0;
+}
+#bpmRange::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:var(--fill)}
+#bpmRange::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;
+  background:var(--key);border:0;margin-top:-10px;
+}
+#bpmRange::-moz-range-track{height:6px;border-radius:999px;background:var(--fill)}
+#bpmRange::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--key);border:0}
+#bpmRange:focus-visible{outline:2px solid var(--key);outline-offset:0;border-radius:12px}
+.prow2{display:flex;align-items:center;gap:6px;margin-top:2px;min-width:0}
+.tg{
+  appearance:none;-webkit-appearance:none;border:0;min-height:44px;padding:0 13px;border-radius:999px;
+  background:var(--fill);color:var(--text);font:600 13.5px/1 Pretendard,system-ui,sans-serif;
+  white-space:nowrap;transition:transform 120ms ease-out,background 150ms ease-out;
+}
+.tg:active{transform:scale(.97)}
+.tg[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.nowpat{margin-left:auto;font-size:12.5px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nowpat.count{color:var(--text);font-weight:700}
+
+/* ── rhythm pattern cards ── */
+.pats{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.pat{
+  appearance:none;-webkit-appearance:none;display:block;width:100%;min-width:0;
+  border:0;border-radius:20px;background:var(--card);color:var(--text);text-align:left;
+  padding:12px 14px 10px;min-height:44px;font:inherit;scroll-margin-top:252px;
+  transition:transform 120ms ease-out,box-shadow 120ms ease-out;
+}
+.pat:active{transform:scale(.985)}
+.pat[aria-pressed="true"]{box-shadow:0 0 0 2px var(--key)}
+.phead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pno{font-size:12.5px;color:var(--quiet);flex:none}
+.pname{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.psub{font-size:12.5px;color:var(--quiet)}
+.tag-playing{
+  margin-left:auto;font-size:12px;font-weight:700;color:var(--on-key);background:var(--key);
+  border-radius:999px;padding:3px 9px;white-space:nowrap;
+}
+.score{margin:6px 0 2px;min-width:0}
+.score svg{display:block;width:100%;height:auto;color:var(--text)}
+.score .hl{fill:var(--hl)}
+.score .gh{opacity:.4}
+.score .lb{fill:var(--quiet);font-size:10px;font-weight:500;font-family:Pretendard,system-ui,sans-serif}
+.score .lb.beat{fill:var(--text);font-weight:700}
+.score .mno{fill:var(--quiet);font-size:8.5px;font-family:Pretendard,system-ui,sans-serif}
+.score .stf{stroke:var(--faint);stroke-width:.8;fill:none}
+.score .bar{stroke:var(--text);stroke-width:1.1;fill:none}
+.score .nt{fill:currentColor}
+.score .nxs{stroke:currentColor;stroke-width:1.5;stroke-linecap:round;fill:none}
+.score .lgr{stroke:currentColor;stroke-width:1;fill:none}
+.score .oh{stroke:currentColor;stroke-width:1.2;fill:none}
+/* 2026-12-30: 음표 기둥·빔·깃발·쉼표·잇단음표 숫자·박자표 (다크모드는 currentColor) */
+.score .stm{stroke:currentColor;stroke-width:1.3;fill:none;stroke-linecap:butt}
+.score .bm{fill:currentColor}
+.score .flg{stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.score .rst{stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.score .rstd{fill:currentColor}
+.score .brk{stroke:currentColor;stroke-width:1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.score .tup{fill:currentColor;font-size:9.5px;font-weight:800;font-style:italic;font-family:Pretendard,system-ui,sans-serif}
+.score .tsig{fill:currentColor;font-size:12.5px;font-weight:800;font-family:Pretendard,system-ui,sans-serif}
+/* 2026-12-30: 패드 연습 — 악센트(>) · R/L 스티킹 · 플램·드래그 작은 앞타 */
+.score .acc{stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.score .stk{fill:var(--text);font-size:10.5px;font-weight:800;font-family:Pretendard,system-ui,sans-serif}
+.score .stk.low{fill:var(--quiet);font-weight:600}
+.score .gr{opacity:.72}
+.pdesc{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--quiet)}
+.fillbook{margin-top:12px}
+.fbk{margin:0;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--quiet)}
+.fbtitle{margin:3px 0 0;font-size:16.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.fbmeta{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+.fblink{width:100%;margin-top:10px;gap:6px}
+.fblink .glyph{width:18px;height:18px}
+.fbnote{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--quiet)}
+/* ── 필인 연습: 난이도 칩 · 난이도 배지 · 스티킹 ── */
+.filllab{margin:12px 4px 0;font-size:12px;color:var(--quiet)}
+.chips.fillchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;margin-top:4px;padding:0}
+.fillchips .chip{justify-content:center;padding:0 4px;font-size:clamp(12.5px,3.4vw,14px)}
+.flv{font-size:11.5px;font-weight:800;line-height:1.2;border-radius:999px;padding:3px 8px;white-space:nowrap;flex:none}
+.flv.basic{background:var(--green);color:var(--on-green)}
+.flv.mid{background:var(--key);color:var(--on-key)}
+.flv.adv{background:var(--red);color:var(--on-green)}
+.fpat .phead{gap:6px}
+.pstk{margin:6px 0 0;font-size:13px;line-height:1.45;font-weight:600;color:var(--text);letter-spacing:.01em}
+.pstk b{margin-right:4px;font-size:12px;font-weight:700;color:var(--quiet)}
+/* ── 패드 연습: 참고 영상 카드 · 분류 칩 · 분류 배지 ── */
+.padref{margin-top:12px}
+.padrefacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.padrefacts .btn{gap:6px;padding:0 8px}
+.padrefacts .btn .glyph{width:18px;height:18px}
+.chips.padchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;margin-top:4px;padding:0}
+.padchips .chip{justify-content:center;padding:0 2px;font-size:clamp(10.5px,3vw,13.5px);letter-spacing:-.01em;min-width:0}
+.flv.p16{background:var(--fill);color:var(--text)}
+.flv.rud{background:var(--key);color:var(--on-key)}
+.flv.acc{background:var(--red);color:var(--on-green)}
+.ppat .phead{gap:6px}
+.footnote{margin:14px 4px 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+.legend{margin:4px 4px 0;font-size:12.5px;color:var(--quiet);line-height:1.55}
+
+/* ── section heading (오늘의 아카이브) ── */
+.sechead{margin:14px 4px 0;font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:baseline;gap:6px}
+.sechead-c{font-size:13px;font-weight:600;color:var(--quiet)}
+.secsub{margin:3px 4px 0;font-size:12.5px;color:var(--quiet);line-height:1.5}
+.secsub b{font-weight:700;color:var(--text)}
+
+/* ── links, segmented, filters ── */
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.linkbtn{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;
+  background:var(--fill);color:var(--text);text-decoration:none;font-size:13.5px;font-weight:600;
+  transition:transform 120ms ease-out;
+}
+.linkbtn:active{transform:scale(.97)}
+.linkbtn .glyph{width:16px;height:16px;color:var(--quiet)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.segbtn{
+  appearance:none;-webkit-appearance:none;border:0;min-height:46px;border-radius:999px;background:var(--card);
+  color:var(--text);font:600 14.5px/1 Pretendard,system-ui,sans-serif;padding:0 8px;
+  transition:transform 120ms ease-out;
+}
+.segbtn:active{transform:scale(.97)}
+.segbtn[aria-selected="true"]{background:var(--key);color:var(--on-key)}
+.search{
+  display:flex;align-items:center;gap:8px;min-height:48px;margin-top:10px;padding:0 4px 0 14px;
+  background:var(--card);border-radius:14px;
+}
+.search:focus-within{box-shadow:0 0 0 2px var(--key)}
+.search .glyph{color:var(--quiet)}
+.search input{
+  flex:1;min-width:0;min-height:46px;border:0;outline:0;background:transparent;color:var(--text);
+  font:16px/1.3 Pretendard,system-ui,sans-serif;padding:0;-webkit-appearance:none;appearance:none;
+}
+.search input::placeholder{color:var(--faint);opacity:1}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.qclear{width:44px;height:44px;flex:none;border:0;background:transparent;color:var(--quiet);display:inline-flex;align-items:center;justify-content:center}
+.filters{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+#songFilterRows{display:flex;flex-direction:column;gap:2px}
+.frow{display:flex;align-items:center;gap:6px;min-width:0}
+.flab{font-size:12px;color:var(--quiet);width:32px;flex:none}
+.chips{display:flex;gap:6px;overflow-x:auto;min-width:0;flex:1;padding:2px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;appearance:none;-webkit-appearance:none;min-height:44px;padding:0 14px;border:0;border-radius:999px;
+  background:var(--fill);color:var(--text);font:600 14px/1 Pretendard,system-ui,sans-serif;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:transform 120ms ease-out,background 150ms ease-out;
+}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;vertical-align:middle;margin-right:4px}
+.g-kayo{background:var(--c-kayo)}
+.g-trot{background:var(--c-trot)}
+.g-pop{background:var(--c-pop)}
+.countline{margin:8px 4px 0;font-size:12.5px;color:var(--quiet)}
+
+/* ── archive cards ── */
+.alist{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.card{background:var(--card);border-radius:20px;padding:14px 16px}
+.shead{display:flex;gap:8px;align-items:baseline}
+.rank{font-size:13px;color:var(--quiet);flex:none;width:22px}
+.sname{min-width:0;flex:1}
+.stitle{
+  font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--text);text-decoration:none;
+  display:inline;text-wrap:balance;
+}
+a.stitle{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.smeta{margin:3px 0 0;font-size:13px;color:var(--quiet)}
+.srow{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px}
+.rb{
+  appearance:none;-webkit-appearance:none;border:0;min-height:44px;padding:0 10px 0 12px;border-radius:999px;
+  background:var(--fill);color:var(--text);font:600 13.5px/1 Pretendard,system-ui,sans-serif;
+  display:inline-flex;align-items:center;gap:2px;transition:transform 120ms ease-out;
+}
+.rb:active{transform:scale(.97)}
+.rb .glyph{width:16px;height:16px;color:var(--quiet)}
+.bpmest,.added{font-size:12.5px;color:var(--quiet)}
+.tip{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--quiet)}
+.sctl{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.goalbox{
+  margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:12px;
+  padding:0 10px 0 12px;min-height:44px;
+}
+.goalbox:focus-within{box-shadow:0 0 0 2px var(--key)}
+.goalbox span{font-size:12.5px;color:var(--quiet);white-space:nowrap}
+.goalbox input{
+  width:52px;border:0;outline:0;background:transparent;color:var(--text);font:700 15px/1 Pretendard,system-ui,sans-serif;
+  text-align:right;padding:0;-webkit-appearance:none;appearance:none;
+}
+.goalbox input::placeholder{color:var(--faint);font-weight:500;opacity:1}
+.memo{
+  display:block;width:100%;min-height:44px;margin-top:8px;border:0;border-radius:12px;background:var(--fill);
+  color:var(--text);font:15px/1.4 Pretendard,system-ui,sans-serif;padding:0 12px;outline:0;
+  -webkit-appearance:none;appearance:none;
+}
+.memo::placeholder{color:var(--faint);opacity:1}
+.memo:focus{box-shadow:0 0 0 2px var(--key)}
+
+/* ── browse list (전체 643곡) ── */
+.blist{list-style:none;margin:6px 0 0;padding:0}
+.brow{display:flex;align-items:center;gap:8px;min-height:54px;padding:5px 2px;min-width:0}
+.brank{width:30px;flex:none;font-size:12.5px;color:var(--quiet);text-align:right}
+.bbody{flex:1;min-width:0}
+.bt{
+  appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;margin:0;
+  font:600 15px/1.35 Pretendard,system-ui,sans-serif;color:var(--text);text-align:left;text-decoration:none;
+  display:inline;word-break:keep-all;overflow-wrap:break-word;
+}
+a.bt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--faint)}
+button.bt:active{opacity:.6}
+.bmeta{margin:2px 0 0;font-size:12.5px;color:var(--quiet)}
+.btag{flex:none;font-size:12px;font-weight:600;color:var(--quiet);background:var(--fill);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.btag.st-doing{color:var(--amber)}
+.btag.st-done{color:var(--green)}
+.brow .arr{width:16px;height:16px;color:var(--faint);flex:none}
+.empty{padding:26px 12px;text-align:center;font-size:14px;color:var(--quiet)}
+
+/* ── bottom sheet ── */
+.scrim{position:fixed;inset:0;background:rgb(0 0 0 / .42);z-index:50}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--card);
+  border-radius:24px 24px 0 0;box-shadow:var(--shadow);max-width:760px;margin:0 auto;
+  padding:10px 18px calc(18px + env(safe-area-inset-bottom));
+  max-height:86vh;overflow-y:auto;
+}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--faint);margin:0 auto 12px}
+.sheet h2{margin:0;font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.sheetmeta{margin:4px 0 0;font-size:13px;color:var(--quiet)}
+.urlbox{
+  margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--fill);font-size:13px;
+  font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;
+  user-select:all;-webkit-user-select:all;
+}
+.sheetacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sheetacts .btn{gap:6px}
+.sheetacts .btn .glyph{width:18px;height:18px}
+.sheetprompt{width:100%;margin-top:8px}
+.btn{
+  appearance:none;-webkit-appearance:none;border:0;min-height:48px;padding:0 12px;border-radius:12px;
+  background:var(--fill);color:var(--text);font:700 14px/1.25 Pretendard,system-ui,sans-serif;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;
+  transition:transform 120ms ease-out;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--key);color:var(--on-key)}
+.hint{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+.sheetst{display:flex;gap:6px;margin-top:12px;align-items:center}
+.sheetst .lab{font-size:12px;color:var(--quiet);margin-right:2px}
+.sheet .close{width:100%;margin-top:10px}
+
+/* ── tab 3 ── */
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sumitem{
+  appearance:none;-webkit-appearance:none;border:0;border-radius:20px;background:var(--card);color:var(--text);
+  padding:14px 16px 12px;text-align:left;min-height:44px;transition:transform 120ms ease-out,box-shadow 120ms ease-out;
+}
+.sumitem:active{transform:scale(.98)}
+.sumitem[aria-pressed="true"]{box-shadow:0 0 0 2px var(--key)}
+.sumitem .num{font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.sumitem .unit{font-size:14px;font-weight:600;color:var(--quiet);margin-left:3px}
+.sumitem .lab{display:block;margin-top:2px;font-size:13px;color:var(--quiet);font-weight:600}
+.sumitem[aria-pressed="true"] .lab{color:var(--text)}
+.sumitem .sd{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.sumitem .sd.doing{background:var(--amber)}
+.sumitem .sd.done{background:var(--green)}
+
+.myhead{display:flex;align-items:baseline;gap:8px;margin:18px 4px 0}
+.myhead h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.myhead .c{font-size:13px;color:var(--quiet)}
+.mylist{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.mitem{background:var(--card);border-radius:20px;padding:12px 14px 10px}
+.mtitle{
+  appearance:none;-webkit-appearance:none;border:0;background:none;padding:0;margin:0;text-align:left;
+  font:700 16px/1.3 Pretendard,system-ui,sans-serif;color:var(--text);
+}
+.mmeta{margin:2px 0 0;font-size:12.5px;color:var(--quiet)}
+.mnotes{margin:6px 0 0;font-size:13px;color:var(--quiet);line-height:1.5}
+.mnotes b{color:var(--text);font-weight:600}
+.mrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+.jform{margin-top:18px}
+.jform h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.jform .jgrid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.jfield{display:flex;flex-direction:column;gap:4px;min-width:0}
+.jfield.wide{grid-column:1 / -1}
+.jfield .jl{font-size:12.5px;color:var(--quiet)}
+.jinput{
+  width:100%;min-height:44px;border:0;border-radius:12px;background:var(--fill);color:var(--text);
+  font:15px/1.3 Pretendard,system-ui,sans-serif;padding:0 12px;outline:0;
+  -webkit-appearance:none;appearance:none;
+}
+.jinput::placeholder{color:var(--faint);opacity:1}
+.jinput:focus{box-shadow:0 0 0 2px var(--key)}
+select.jinput{padding-right:34px}
+@media (prefers-color-scheme: dark){
+  .jinput[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1)}
+}
+.selwrap{position:relative;min-width:0}
+.selwrap .glyph{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--quiet);width:18px;height:18px}
+.jadd{width:100%;margin-top:2px}
+
+.jday{margin:16px 4px 6px;font-size:13px;font-weight:700;color:var(--quiet)}
+.jday:first-child{margin-top:14px}
+.jgroup{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.jitem{display:flex;align-items:flex-start;gap:2px;background:var(--card);border-radius:18px;padding:6px 4px 6px 2px}
+.jchk{
+  width:44px;height:44px;flex:none;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;
+  padding:0;margin-top:2px;
+}
+.jchk .box{
+  width:22px;height:22px;border-radius:7px;border:1.5px solid var(--quiet);display:inline-flex;align-items:center;justify-content:center;
+  color:transparent;transition:background 120ms ease-out;
+}
+.jchk .glyph{width:16px;height:16px}
+.jchk[aria-pressed="true"] .box{background:var(--key);border-color:var(--key);color:var(--on-key)}
+.jbody{flex:1;min-width:0;padding:7px 0 5px}
+.jsong{font-size:15px;font-weight:600;line-height:1.35}
+.jmemo{margin:2px 0 0;font-size:13.5px;color:var(--quiet);line-height:1.45}
+.jitem.done .jsong{color:var(--quiet);text-decoration:line-through}
+.jitem.done .jmemo{color:var(--faint)}
+.jdel{
+  width:44px;height:44px;flex:none;border:0;background:transparent;color:var(--faint);
+  display:inline-flex;align-items:center;justify-content:center;padding:0;
+}
+.jdel .glyph{width:18px;height:18px}
+
+/* ── JDrum 아카이브: 1단계 큰 분류 4개 세그먼트 (한 줄) · 추천 채보 카드 ── */
+.segarc{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg4.segarc{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.seg4.segarc .segbtn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:52px;padding:4px 2px;min-width:0;border-radius:16px;
+}
+.segname{font-size:clamp(11.5px,3.15vw,14px);font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+.segcount{font-size:11px;font-weight:600;opacity:.75;margin-left:0;line-height:1.2;white-space:nowrap}
+.segbtn[aria-selected="true"] .segcount{opacity:.85}
+/* ── 2단계 채널 칩 · 채널별 곡 수 요약 ── */
+.chchipsrow{margin-top:8px;align-items:flex-start}
+.chchipsrow .flab{padding-top:14px}
+.chchipsrow .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible;padding:0}
+.chchipsrow .chips .chip{justify-content:center;padding:0 6px;font-size:clamp(11.5px,3.15vw,13.5px);min-width:0;letter-spacing:-.01em}
+.chsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.chsumitem{
+  appearance:none;-webkit-appearance:none;border:0;min-height:44px;border-radius:14px;
+  background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--text);padding:0 12px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:600 13px/1 Pretendard,system-ui,sans-serif;transition:transform 120ms ease-out;
+}
+.chsumitem:active{transform:scale(.97)}
+.chsumitem{flex-direction:column;gap:1px;padding:4px 6px;min-width:0}
+.chsumitem b{font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chsumitem span{font-size:11.5px;font-weight:600;color:var(--quiet);line-height:1.25;white-space:nowrap}
+/* ── 선택한 채널(ABC 제외) 안내 + 공식 유튜브 채널 열기 링크 ── */
+.chheads{margin-top:0}
+.chheadblock{background:var(--card);border-radius:20px;padding:14px 16px;margin-top:12px;min-width:0}
+.chheadname{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.chheadmeta{margin:3px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.45}
+.chheaddesc{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--text)}
+.chheadblock .chlink{width:100%;margin-top:12px;gap:6px}
+.chheadblock .chlink .glyph{width:18px;height:18px}
+/* ── 50곡 더 보기 ── */
+.morebtn{width:100%;margin-top:10px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.vlist:empty{display:none}
+/* ── PDF 요청 시트: 곡 제목 + 채널명 원탭 복사 ── */
+.pdfcopy{margin-top:12px;background:var(--fill);border-radius:14px;padding:12px 12px 10px}
+.pdfcopyk{margin:0;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--quiet)}
+.pdfcopytext{margin:3px 0 0;font-size:15px;font-weight:700;line-height:1.4;color:var(--text);word-break:keep-all;overflow-wrap:break-word;user-select:all;-webkit-user-select:all}
+.pdfcopybtn{width:100%;margin-top:8px;min-height:48px;gap:6px}
+.pdfcopybtn .glyph{width:18px;height:18px}
+.pdfcopyhint{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+.pdfcopyhint b{color:var(--text);font-weight:700}
+/* ── 드럼 튜너 탭 ── */
+.tunebox{background:var(--card);border-radius:20px;padding:14px 16px 12px;margin-top:12px;min-width:0}
+.tunelab{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+.tunebox > .chips{margin-top:0;margin-bottom:8px}
+.tunebox .secsub{margin:2px 0 8px}
+.tunepreset{flex-wrap:wrap;overflow:visible;padding:0;gap:6px}
+.tuneTarget{margin-top:6px;background:var(--fill);border-radius:16px;padding:12px 14px}
+.tgtrow{display:flex;align-items:baseline;gap:8px;margin:0;flex-wrap:wrap}
+.tgtk{font-size:12.5px;font-weight:600;color:var(--quiet)}
+.tgthz{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tgtnote{font-size:15px;font-weight:700;color:var(--quiet)}
+.tgtmeta{margin:4px 0 0;font-size:13px;font-weight:600;line-height:1.45;color:var(--text)}
+.tgttip{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+.tunetone{width:100%;margin-top:10px}
+.tunetonestate{margin:6px 2px 0;font-size:12.5px;color:var(--quiet);min-height:1.2em}
+.tunelugs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:0}
+.tunelugs .chip{justify-content:center;padding:0 4px}
+.tuneringwrap{display:flex;justify-content:center;margin-top:6px}
+.tunering{width:min(100%,260px);height:auto;display:block;touch-action:manipulation}
+.tr-ring{fill:var(--fill);stroke:var(--line);stroke-width:1.5}
+.tr-target{fill:var(--text);font-size:20px;font-weight:800;font-family:Pretendard,system-ui,sans-serif}
+.tr-note{fill:var(--quiet);font-size:11px;font-weight:600;font-family:Pretendard,system-ui,sans-serif}
+.tr-lug{cursor:pointer;outline:none}
+.tr-lug-c{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:fill 120ms ease-out}
+.tr-lug-n{fill:var(--text);font-size:12px;font-weight:800;font-family:Pretendard,system-ui,sans-serif;pointer-events:none}
+.tr-lug-hz{fill:var(--text);font-size:9.5px;font-weight:600;font-family:Pretendard,system-ui,sans-serif;pointer-events:none}
+.tr-lug.tr-low .tr-lug-c{fill:var(--tune-low);stroke:var(--tune-low)}
+.tr-lug.tr-ok .tr-lug-c{fill:var(--tune-ok);stroke:var(--tune-ok)}
+.tr-lug.tr-high .tr-lug-c{fill:var(--tune-high);stroke:var(--tune-high)}
+.tr-lug.tr-low .tr-lug-n,.tr-lug.tr-low .tr-lug-hz,.tr-lug.tr-ok .tr-lug-n,.tr-lug.tr-ok .tr-lug-hz,.tr-lug.tr-high .tr-lug-n,.tr-lug.tr-high .tr-lug-hz{fill:var(--on-tune)}
+.tr-lug.sel .tr-lug-c{stroke:var(--key);stroke-width:3}
+.tr-lug:focus-visible .tr-lug-c{stroke:var(--key);stroke-width:3}
+.tunelegend{display:flex;justify-content:center;gap:14px;margin-top:4px;font-size:12px;color:var(--quiet)}
+.tunelegend .tl{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.tl-low{background:var(--tune-low)}
+.tl-ok{background:var(--tune-ok)}
+.tl-high{background:var(--tune-high)}
+.tunesel{margin:10px 0 0;font-size:13.5px;font-weight:700;text-align:center;line-height:1.4}
+.tuneinputrow{display:flex;gap:8px;margin-top:8px}
+.tunehzbox{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:12px;padding:0 10px 0 12px;min-height:48px}
+.tunehzbox:focus-within{box-shadow:0 0 0 2px var(--key)}
+.tunehzbox span{font-size:12.5px;font-weight:700;color:var(--quiet)}
+.tunehzbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:700 16px/1 Pretendard,system-ui,sans-serif;padding:0;-webkit-appearance:none;appearance:none}
+.tuneapply{flex:none;padding:0 14px}
+.tuneerr{margin:6px 2px 0;font-size:13px;line-height:1.45;color:var(--red)}
+.tunesummary{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+.tunereset{width:100%;margin-top:8px}
+.tunicmsg{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--fill);font-size:13.5px;line-height:1.5;color:var(--text)}
+.tuniclive{margin:8px 0 0;font-size:13.5px;font-weight:700;line-height:1.45;min-height:1.2em}
+.tunemicbtn{width:100%}
+.tunemicapply{width:100%;margin-top:8px}
+.tunetip{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+.tunetip b{color:var(--text);font-weight:700}
+.trcard{margin-top:12px}
+.trk{margin:0;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--quiet);display:flex;align-items:center;gap:6px}
+.pdfbadge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:0;color:var(--on-green);background:var(--green);border-radius:999px;padding:2px 8px;line-height:1.3}
+.trtitle{margin:3px 0 0;font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.trtitle a{color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.trmeta{margin:4px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.5}
+.trpdf{width:100%;margin-top:10px}
+.trprompt{display:block;margin-top:8px;text-align:center;font-size:12.5px;font-weight:600;color:var(--quiet);text-decoration:underline;text-underline-offset:3px}
+.trprompt:active{opacity:.6}
+
+/* ── JDrum 아카이브: 643곡 전체 목록 ── */
+.countrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:8px 4px 0;flex-wrap:wrap}
+.vlist{
+  list-style:none;margin:6px 0 0;padding:4px 10px 4px 6px;background:var(--card);border-radius:20px;
+  display:grid;grid-template-columns:minmax(0,1fr);
+}
+.vlist .row{display:flex;align-items:center;gap:4px;padding:6px 0;min-width:0}
+.vlist .rank{width:26px;flex:none;text-align:right;padding-right:3px;font-size:12px;color:var(--quiet)}
+.vlist .hit{
+  appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;text-align:left;
+  flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  color:var(--text);text-decoration:none;padding:4px 0;border-radius:10px;
+  transition:transform 120ms ease-out;
+}
+.vlist .hit:active{transform:scale(.985)}
+button.hit:active{opacity:.65}
+.vlist .stitle{
+  font-size:16px;font-weight:700;line-height:1.3;letter-spacing:-.01em;max-width:100%;overflow-wrap:anywhere;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--faint);
+  text-wrap:balance;
+}
+.vlist .smeta{margin:2px 0 0;font-size:12px;line-height:1.4;color:var(--quiet);max-width:100%;overflow-wrap:anywhere}
+.vlist .chip.st{min-height:44px;padding:0 8px;font-size:12.5px;line-height:1;flex:none}
+.chip.pdf{
+  min-height:44px;min-width:44px;padding:0 8px;font-size:12.5px;line-height:1;flex:none;font-weight:700;
+  background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line);
+}
+.chip.pdf:active{transform:scale(.97)}
+.chip.pdf.on{background:var(--green);color:var(--on-green);box-shadow:none}
+/* 채널 롱폼 행: 아주 긴 제목은 2줄까지만 보이고 줄임 (전체 제목은 열기 시트·PDF 시트에서) */
+.vlist .chrow .stitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip.pdf:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.chip.vol{gap:3px}
+.chip.vol b{font-weight:800}
+.chip.vol small{font-size:11.5px;font-weight:600;opacity:.78}
+.chip.vol[aria-pressed="true"] small{opacity:.9}
+.chips.volgrid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;
+}
+.chips.volgrid .chip.vol{
+  flex-direction:column;align-items:center;justify-content:center;gap:0;padding:4px 4px;
+  min-height:50px;min-width:0;border-radius:14px;font-size:13.5px;line-height:1.25;
+}
+.chips.volgrid .chip.vol b{line-height:1.25}
+.chips.volgrid .chip.vol small{line-height:1.25}
+
+/* ── PDF 하단 시트 ── */
+.sheetkicker{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--quiet)}
+.sheetmsg{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--fill);font-size:13.5px;line-height:1.5;color:var(--text)}
+.pdfgo{width:100%;margin-top:12px}
+.pdfgo.ready{background:var(--green);color:var(--on-green)}
+body.sheetopen{overflow:hidden}
+
+/* ── 풀스크린 악보 뷰어 모달 (PDF ✓ → 앱 안에서 바로 보기) ── */
+.sv{position:fixed;inset:0;z-index:70;background:var(--ground);display:flex;flex-direction:column;overscroll-behavior:contain}
+.svhead{display:flex;align-items:flex-start;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;background:var(--card);border-bottom:1px solid var(--line)}
+.svheadtxt{flex:1;min-width:0}
+.svkicker{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--quiet)}
+.svhead h2{margin:1px 0 0;font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svmeta{margin:2px 0 0;font-size:12px;color:var(--quiet);line-height:1.4}
+.svclosebtn{
+  appearance:none;-webkit-appearance:none;border:0;flex:none;min-height:44px;min-width:64px;padding:0 14px;
+  border-radius:12px;background:var(--fill);color:var(--text);font:700 14px/1 Pretendard,system-ui,sans-serif;
+  transition:transform 120ms ease-out;
+}
+.svclosebtn:active{transform:scale(.97)}
+.svbar{padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.svbarrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.svzoom{display:flex;gap:4px}
+.svz{
+  appearance:none;-webkit-appearance:none;border:0;min-height:40px;min-width:58px;padding:0 10px;border-radius:999px;
+  background:var(--fill);color:var(--text);font:700 13px/1 Pretendard,system-ui,sans-serif;
+  transition:transform 120ms ease-out;
+}
+.svz:active{transform:scale(.97)}
+.svz[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.svpage{margin:0;font-size:13px;font-weight:700;color:var(--quiet);font-variant-numeric:tabular-nums}
+.svdrive{min-height:44px;font-size:13.5px}
+.svscroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--ground)}
+.svpages{display:flex;flex-direction:column;gap:12px;padding:12px 10px 20px;width:100%}
+.svfig{margin:0 auto;width:100%;max-width:860px;min-width:0}
+.svfig img{width:100%;height:auto;display:block;background:#fff;border-radius:6px;box-shadow:0 1px 8px rgb(0 0 0 / .18)}
+/* 2026-12-29: 곡당 한 장으로 이어붙인 scores/{id}.webp 를 쪽별로 잘라 보여 주는 프레임 */
+.svframe{position:relative;overflow:hidden;width:100%;background:#fff;border-radius:6px;box-shadow:0 1px 8px rgb(0 0 0 / .18)}
+.svframe::before{content:"";display:block;padding-top:141.5%}
+.svframe img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;border-radius:0;box-shadow:none;background:transparent}
+.svfig figcaption{margin:4px 0 0;text-align:center;font-size:12px;font-weight:600;color:var(--quiet)}
+.sv.zoom150 .svpages{width:150%}
+.sv.zoom150 .svfig{max-width:1240px}
+.svfoot{padding:6px 12px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.svprompt{min-height:40px;font-size:13px}
+.sv .svz:focus-visible,.sv .svclosebtn:focus-visible,.sv a:focus-visible,.svscroll:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+body.svopen{overflow:hidden}
+
+/* ── 내 유튜브 아카이브 ── */
+.yform{margin-top:12px}
+.yform h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.yintro{margin:4px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.5}
+.yform .jgrid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.yhint{margin:2px 2px 0;font-size:12.5px;color:var(--quiet);line-height:1.5}
+.yhint.bad{color:var(--red)}
+.yhint.good{color:var(--green)}
+.yerr{margin:8px 2px 0;font-size:13px;color:var(--red);line-height:1.5}
+.yadd{width:100%;margin-top:10px}
+.ytprev{display:flex;align-items:center;gap:10px;min-width:0}
+.ytprevtxt{margin:0;font-size:12.5px;color:var(--quiet);font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.ythumbwrap{
+  width:104px;aspect-ratio:16 / 9;flex:none;border-radius:12px;overflow:hidden;background:var(--fill);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 6px;
+}
+.ythumbwrap .glyph{width:18px;height:18px;color:var(--quiet)}
+.ytthumbid{
+  font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;line-height:1.15;
+  color:var(--quiet);letter-spacing:-.01em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.ytbar{margin-top:4px}
+.ysearch{margin-top:10px}
+.ytbar .frow{margin-top:6px}
+.ytlist{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:8px}
+.ytitem{min-width:0}
+.yttop{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.ytinfo{flex:1;min-width:0}
+.yttitle{
+  appearance:none;-webkit-appearance:none;border:0;background:none;padding:4px 0;margin:0;width:100%;text-align:left;
+  font:700 15.5px/1.35 Pretendard,system-ui,sans-serif;color:var(--text);min-height:44px;
+  word-break:keep-all;overflow-wrap:break-word;transition:opacity 120ms ease-out;
+}
+.yttitle:active{opacity:.6}
+.ytmeta{margin:2px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.5}
+.ytcat{display:inline-block;font-size:11.5px;font-weight:700;color:var(--text);background:var(--fill);border-radius:999px;padding:2px 8px;margin-right:2px}
+.ytmemo{margin:4px 0 0;font-size:13px;color:var(--quiet);line-height:1.45}
+.ytrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ytrow .chip{font-size:13px;padding:0 12px}
+.ydel{width:100%;margin-top:10px;color:var(--red)}
+
+/* ── 인기 채널 탭 (가요·팝·밴드 커버 / CCM·찬양 카테고리 카드) ── */
+.chgroup{margin-top:14px}
+.chghead{display:flex;align-items:baseline;gap:8px;margin:0 4px}
+.chghead h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.chgcount{font-size:12.5px;font-weight:600;color:var(--quiet)}
+.chgdesc{margin:2px 4px 0;font-size:12.5px;color:var(--quiet);line-height:1.5}
+.chlist{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.chcard{background:var(--card);border-radius:20px;padding:14px 16px;min-width:0}
+.chhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.chname{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.chhandle{font-size:12.5px;font-weight:600;color:var(--quiet);font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,monospace}
+.chmeta{margin:3px 0 0;font-size:12.5px;color:var(--quiet);line-height:1.45}
+.chdesc{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--text)}
+.chvidhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 0 0;flex-wrap:wrap}
+.chvidlab{margin:0;font-size:12.5px;font-weight:700;color:var(--quiet)}
+.chvidlab span{font-weight:500}
+.chstat{margin:0;font-size:12.5px;font-weight:600;color:var(--quiet);font-variant-numeric:tabular-nums}
+/* 2026-12-30: 인기 채널 최신 영상 32곡 — @abcdrum 곡 목록(.vlist .row)과 같은 행(row) UI.
+   ol에 vlist 클래스를 같이 달아 .vlist .row/.hit/.stitle/.smeta/.chip.st 규칙을 그대로 쓴다. */
+.chvids.vlist{background:transparent;padding:0;border-radius:0;margin-top:2px}
+.chvlist-cap{margin:4px 0 0;font-size:12px;color:var(--quiet)}
+.chlink{width:100%;margin-top:12px;gap:6px}
+.chlink .glyph{width:18px;height:18px}
+.chnote{margin-top:14px;background:var(--card);border-radius:20px;padding:12px 16px}
+.chnote p{margin:0;font-size:13px;line-height:1.55;color:var(--quiet)}
+.chnote b{color:var(--text);font-weight:700}
+/* ── 643곡 전체: 채널 필터 결과 (인기 채널 카드 한 곳을 그대로 옮겨 보여 줌) ── */
+.chres{margin-top:12px}
+.chrescat{display:inline-block;margin:0 0 0 2px;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:.01em;color:var(--text);background:var(--fill);border-radius:999px;padding:5px 12px}
+.chrescat.ccm{background:var(--key);color:var(--on-key)}
+.chresdesc{margin:6px 4px 0;font-size:12.5px;line-height:1.5;color:var(--quiet)}
+.chlist.chsingle{display:block;margin-top:8px}
+.chres .countline{margin:8px 4px 0}
+.chres .legend{margin:6px 4px 0}
+
+/* ── 패드 연습 유튜브 영상 196편 (2026-12-30 저녁 · pad-data.js · 정적 a[href] 없음) ── */
+.pvjump{width:100%;margin-top:10px;gap:6px}
+.pvsec{margin-top:30px;min-width:0}
+.pvsec .sechead{margin-top:0}
+.pvsec .secsub b{color:var(--text)}
+.chips.pvchips{flex-wrap:wrap;overflow:visible;padding:0;gap:6px;margin-top:4px}
+.pvchips .chip{padding:0 12px;font-size:13px;min-height:44px}
+.pvsearch{margin-top:12px}
+.pvlist{margin-top:8px}
+.pvlist .pvrow{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding:8px 0 2px;min-width:0;border-top:1px solid var(--line)}
+.pvlist .pvrow:first-child{border-top:0}
+.pvlist .pvh{min-height:44px;padding:2px 0 4px;justify-content:flex-start}
+.pvlist .pvtitle{display:block;font-size:15.5px;line-height:1.32;text-wrap:balance}
+.pvlist .pvmeta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin-top:4px;font-size:12px;line-height:1.4;color:var(--quiet)}
+.pvgrade{font-weight:700;color:var(--text)}
+.pvlang{display:inline-block;flex:none;font-size:10.5px;font-weight:800;letter-spacing:.03em;line-height:1;padding:4px 5px;border-radius:6px;background:var(--fill);color:var(--text)}
+.pvlang.l-KO{background:var(--key);color:var(--on-key)}
+.pvchan{min-width:0;overflow-wrap:anywhere}
+.pvdur{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pvdur:before{content:"· ";color:var(--faint)}
+.pvfoot{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-top:2px;min-width:0}
+.pvbads{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;flex:1 1 120px}
+.pvb{display:inline-block;flex:none;font-size:11px;font-weight:800;line-height:1;padding:5px 7px;border-radius:6px;white-space:nowrap}
+.pvb.pv-n{background:var(--green);color:var(--on-green)}
+.pvb.pv-s{background:var(--key);color:var(--on-key)}
+.pvb.pv-b{background:var(--fill);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.pvb.pv-h{margin:0;background:transparent;color:var(--quiet);box-shadow:inset 0 0 0 1px var(--line);font-weight:700}
+.pvst{display:flex;gap:4px;flex:none;margin-left:auto}
+.pvst .chip.st{min-height:44px;padding:0 10px;font-size:12.5px;line-height:1}
+
+/* ── wide ── */
+@media (min-width:700px){
+  .pats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .alist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mylist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pat{scroll-margin-top:170px}
+  .vlist{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+  .ytlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .yform .jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* 넓은 화면: 채널 칩은 내용 폭대로 한 줄에, 곡 수 요약은 5칸 */
+  .chchipsrow .chips{display:flex;flex-wrap:wrap}
+  .chchipsrow .chips .chip{flex:0 0 auto}
+  .chsum{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important}
+}
+
+/* ── 독립 PWA: 직링크 제목 · 바닥 표기 ── */
+a.mtitle{display:inline-block;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--faint)}
+a.mtitle:active{opacity:.6}
+a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--faint)}
+.foot{margin:28px 4px 0;padding:14px 0 6px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--quiet);text-align:center;word-break:keep-all}
+.svcredit{margin:0;font-size:12px;color:var(--quiet);text-align:center;line-height:1.45}

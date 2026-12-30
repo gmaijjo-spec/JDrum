@@ -1,0 +1,944 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""JDrum 독립 PWA(GitHub Pages) 빌더 — https://gmaijjo-spec.github.io/jdrum/
+
+입력
+  work/abcdrump-miniapp/songs.json                       (ABC채널 643곡 수집 목록, rank 1~643)
+  mini-apps/abcdrum-practice/songs-data.js               (오늘의 아카이브 원본 — 복사해서 씀)
+  work/abcdrump-miniapp/data/channels_full.json          (인기 채널 4곳 롱폼 2,705편)
+  work/abcdrump-miniapp/data/pad_videos.json             (패드 연습 유튜브 196편)
+  mini-apps/abcdrum-practice/scores/*.webp               (채보 32곡 악보 이미지 — 복사해서 씀)
+  work/jdrum-pwa/src/{template.html,app.css,app.js}      (화면 원본)
+출력
+  work/jdrum-pwa/index.html                              (독립 PWA 1장 — GitHub Pages 루트)
+  work/jdrum-pwa/{songs-data.js,channels-data.js,pad-data.js}
+  work/jdrum-pwa/scores/*.webp
+  work/jdrum-pwa/songs_backlog.json
+
+피클 미니앱과 다른 점(PWA)
+  · 링크 한도(서로 다른 a[href] 100개)가 없다 → 3,544곡 전부가 진짜 <a href="https://youtu.be/{id}" target="_blank" rel="noopener">.
+  · prompt: 버튼·하단 시트 없음. 행 자체의 원탭 유튜브 열기 + 연습 상태(연습 중/완곡) + 채보 완료 곡의 PDF ✓ 악보 보기.
+  · 유료 악보 구매 링크·구글 드라이브 PDF 다운로드 링크 없음.
+  · 표기: 'JDrum · 존스뮤직라이브카페 (리로디세)'. '다나존스' 금지. 개인 전화번호·이메일·키 없음.
+"""
+import datetime
+import html
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path("/workspace")
+WORK = ROOT / "work" / "jdrum-pwa"                 # PWA 저장소 루트 (git root = GitHub Pages root)
+SRC_MINI = ROOT / "work" / "abcdrump-miniapp"
+SRC_MINI_APP = ROOT / "mini-apps" / "abcdrum-practice"
+SONGS_JSON = SRC_MINI / "songs.json"
+SONGS_DATA_JS = WORK / "songs-data.js"             # mini-apps/abcdrum-practice/songs-data.js 에서 복사
+TEMPLATE = WORK / "src" / "template.html"
+CSS = WORK / "src" / "app.css"
+APPJS = WORK / "src" / "app.js"
+OUT_HTML = WORK / "index.html"
+OUT_BACKLOG = WORK / "songs_backlog.json"
+SCORES_DIR = WORK / "scores"
+SCORES_SRC_DIR = SRC_MINI_APP / "scores"
+
+VOL_SIZE = 92                 # 권당 곡 수 (1~6권 92곡, 7권 91곡)
+FILL_BOOK_URL = "https://www.rittor-music.co.jp/r/3122217112/0/"  # 《드럼 필인 대사전 413 New Edition》 공식 YouTube 재생목록 95편
+PAD_REF_URL = "https://youtu.be/47adS7JIj4c"  # 패드 연습 참고 영상: Sight Read Drums — Snare rhythm workout (0:29)
+# ── 패드 연습 유튜브 영상 196편 (data/pad_videos.json → pad-data.js) ──
+PAD_VIDEOS_JSON = SRC_MINI / "data" / "pad_videos.json"
+OUT_PAD_JS = WORK / "pad-data.js"
+PAD_VIDEOS_TOTAL = 196
+PAD_GRADE_EXPECTED = {"exact_workout": 126, "playalong_rudiment": 23, "structured_lesson": 47}
+PAD_LANG_EXPECTED = {"KO": 37, "EN": 98, "JA": 25}   # 나머지 36편(ES·FR·ZH·DE·IT·PT)은 앱에서 '기타'
+PAD_CAT_EXPECTED = {"rhythm_reading": 61, "rudiment": 55, "speed_endurance": 35, "warm_up": 27, "accent_flam": 18}
+
+GENRE_CLASS = {"가요": "g-kayo", "트로트": "g-trot", "팝·록": "g-pop"}
+RHYTHM_SHORT = {
+    "beat8": "8비트 기본",
+    "beat8_sync": "싱코 8비트",
+    "ballad16": "16비트 발라드",
+    "slowrock": "슬로우락",
+    "shuffle": "셔플",
+    "trot": "트로트 8비트",
+    "disco": "디스코",
+    "bossa": "보사노바",
+    "rumba": "룸바",
+    "fill8_16": "16분음표 필인",
+}
+REQUIRED_ARCHIVE_FIELDS = ["id", "title", "artist", "genre", "url", "added_date", "rhythm_key", "bpm_est", "tip"]
+
+# 채보 완료 곡: video_id → 표기 정보 (green PDF ✓ → 인앱 악보 뷰어 모달).
+# 매일 14:00 'JDrum 매일 5곡 전곡 채보 PDF' 작업은 여기 TRANSCRIBED에 곡을 더하고
+# `python3 work/abcdrump-miniapp/make_scores.py`(scores/*.webp 생성) → `python3 work/abcdrump-miniapp/build_miniapp.py`
+# → `mini-app update` 하면 된다.
+#   · pages  : PDF 쪽 수 (= scores/{id}_p1..pN.webp 파일 수)
+#   · prefix : 인앱 뷰어 이미지 경로 prefix (항상 "scores/{video_id}")
+#   · pdf    : documents/drum-standard/ 의 원본 PDF (구글 드라이브 공유 폴더에도 업로드)
+# 4odee6N7Ze0 은 643곡 재생목록(songs.json)에 없는 곡이라 목록이 아니라
+# 아카이브 맨 위 'Long Train Runnin' 추천 채보' 카드(template.html)에서 PDF ✓ 로 표시된다.
+TRANSCRIBED = {
+    "4odee6N7Ze0": {
+        "title": "Long Train Runnin' (Doobie Brothers); Drum cover by Sina",
+        "artist": "sina-drums",
+        "pdf": "documents/drum-standard/채보_LongTrainRunnin_4odee6N7Ze0_v2.0.pdf",
+        "version": "v2.0 · 2026-12-28 · 전곡 완곡판 자체 편성 (악보 오버레이 없는 Sina 드럼커버 · A4 5쪽 · 100마디 · 9섹션 · 4마디 1줄 · ♩ = 116 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/4odee6N7Ze0",
+    },
+    # 1권 #1 (dLhU9HIj67w) — 사용자가 PDF 버튼을 눌러 채보 완료 (2026-12-27) → 전곡 완곡판 v2.0
+    "dLhU9HIj67w": {
+        "title": "Ob-La-Di, Ob-La-Da",
+        "artist": "The Beatles",
+        "pdf": "documents/drum-standard/채보_ObLaDiObLaDa_dLhU9HIj67w_v2.0.pdf",
+        "version": "v2.0 · 2026-12-27 · 전곡 완곡판 (A4 4쪽 · 86마디 · 12섹션 · 4마디 1줄 · ♩ = 113 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/dLhU9HIj67w",
+    },
+    # 1권 #2 (jwi9P5NL8rU) — 사용자가 PDF 버튼을 눌러 채보 완료 (2026-12-27) → 전곡 완곡판 v2.0
+    "jwi9P5NL8rU": {
+        "title": "사랑이 비를 맞아요",
+        "artist": "배금성",
+        "pdf": "documents/drum-standard/채보_사랑이비를맞아요_jwi9P5NL8rU_v2.0.pdf",
+        "version": "v2.0 · 2026-12-27 · 전곡 완곡판 (A4 4쪽 · 기보 94마디 = 연주 110마디 · 9섹션 · 4마디 1줄 · ♩ = 122 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/jwi9P5NL8rU",
+    },
+    # ── 매일 5곡 전곡 채보 1회차 (2026-12-27, 1권 #3~#7) ──
+    # 1권 #3 (XPsVfi_uJ-c) — 사랑했지만 · 김광석
+    "XPsVfi_uJ-c": {
+        "title": "사랑했지만",
+        "artist": "김광석",
+        "pdf": "documents/drum-standard/채보_사랑했지만_XPsVfi_uJ-c_v1.0.pdf",
+        "version": "v1.0 · 2026-12-27 · 전곡 완곡판 (A4 4쪽 · 76마디 · 10섹션 · 4마디 1줄 · ♩ = 74 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/XPsVfi_uJ-c",
+    },
+    # 1권 #4 (S9soXN5u-Dk) — 서울의 달 · 김건모
+    "S9soXN5u-Dk": {
+        "title": "서울의 달",
+        "artist": "김건모",
+        "pdf": "documents/drum-standard/채보_서울의달_S9soXN5u-Dk_v2.0.pdf",
+        "version": "v2.0 · 2026-12-28 · 12/8 수정판 · 전곡 완곡판 (A4 4쪽 · 68마디 · 8섹션 · 4마디 1줄 · 12/8 · ♩. = 82 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/S9soXN5u-Dk",
+    },
+    # 1권 #5 (oXfl07kBv3w) — 나는 못난이 · 딕훼밀리 → v2.0 유튜브 대조 수정판 (2026-12-28)
+    "oXfl07kBv3w": {
+        "title": "나는 못난이",
+        "artist": "딕훼밀리",
+        "pdf": "documents/drum-standard/채보_나는못난이_oXfl07kBv3w_v2.0.pdf",
+        "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 68마디 · 8섹션 · 4마디 1줄 · ♩ = 118 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/oXfl07kBv3w",
+    },
+    # 1권 #6 (DfGmAqzeGyo) — You Give Love A Bad Name · Bonjovi → v2.0 유튜브 대조 수정판 (2026-12-28)
+    "DfGmAqzeGyo": {
+        "title": "You Give Love A Bad Name",
+        "artist": "Bonjovi",
+        "pdf": "documents/drum-standard/채보_YouGiveLoveABadName_DfGmAqzeGyo_v2.0.pdf",
+        "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 5쪽 · 86마디 · 13섹션 · 4마디 1줄 · ♩ = 123 · 44마디 2/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/DfGmAqzeGyo",
+    },
+    # 1권 #7 (SMxbu_5U6S8) — 달빛 창가에서 · 도시아이들
+    "SMxbu_5U6S8": {
+        "title": "달빛 창가에서",
+        "artist": "도시아이들",
+        "pdf": "documents/drum-standard/채보_달빛창가에서_SMxbu_5U6S8_v1.0.pdf",
+        "version": "v1.0 · 2026-12-27 · 전곡 완곡판 (A4 4쪽 · 64마디 · 9섹션 · 4마디 1줄 · ♩ = 107 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/SMxbu_5U6S8",
+    },
+    # ── 매일 5곡 전곡 채보 2회차 (2026-12-28, 1권 #8~#12) ──
+    # 1권 #8 (NYYkFP-WF7w) — 남자의 인생 · 나훈아 → v2.0 유튜브 대조 수정판 (2026-12-28)
+    "NYYkFP-WF7w": {
+        "title": "남자의 인생",
+        "artist": "나훈아",
+        "pdf": "documents/drum-standard/채보_남자인생_NYYkFP-WF7w_v2.0.pdf",
+        "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 5쪽 · 87마디 · 9섹션 · 4마디 1줄 · ♩ = 126 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/NYYkFP-WF7w",
+    },
+    # 1권 #9 (0D8QjtPOJAo) — Diana · Paul anka → v2.0 유튜브 대조 수정판 (2026-12-28)
+    "0D8QjtPOJAo": {
+        "title": "Diana",
+        "artist": "Paul anka",
+        "pdf": "documents/drum-standard/채보_Diana_0D8QjtPOJAo_v2.0.pdf",
+        "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 3쪽 · 56마디 · 8섹션 · 4마디 1줄 · ♩ = 143 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/0D8QjtPOJAo",
+    },
+    # 1권 #10 (iFXbAJizZeQ) — Good Goodbye · 화사(HWASA) → v2.0 유튜브 대조 수정판 (2026-12-28)
+    "iFXbAJizZeQ": {
+        "title": "Good Goodbye",
+        "artist": "화사(HWASA)",
+        "pdf": "documents/drum-standard/채보_GoodGoodbye_iFXbAJizZeQ_v2.0.pdf",
+        "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 62마디 · 15섹션 · 4마디 1줄 · ♩ = 99 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/iFXbAJizZeQ",
+    },
+    # 1권 #11 (C4lvishF9HI) — 입춘 · 한로로 → v2.0 유튜브 대조 수정판 (2026-12-28)
+    "C4lvishF9HI": {
+        "title": "입춘",
+        "artist": "한로로",
+        "pdf": "documents/drum-standard/채보_입춘_C4lvishF9HI_v2.0.pdf",
+        "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 69마디 · 16섹션 · 4마디 1줄 · ♩ = 80 · 50마디 3/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/C4lvishF9HI",
+    },
+    # 1권 #12 (638BDPkSpf8) — 빗속의 여인 · 김건모 → v2.0 유튜브 대조 수정판 (2026-12-28)
+    "638BDPkSpf8": {
+        "title": "빗속의 여인",
+        "artist": "김건모",
+        "pdf": "documents/drum-standard/채보_빗속의여인_638BDPkSpf8_v2.0.pdf",
+        "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 5쪽 · 88마디 · 8섹션 · 4마디 1줄 · ♩ = 144 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/638BDPkSpf8",
+    },
+    # ── 매일 5곡 전곡 채보 3회차 (2026-12-29, 1권 #13~#17) ──
+    # 1권 #13 (fYAehmmuhH4) — 인생아 고마웠다 · 조항조
+    "fYAehmmuhH4": {
+        "title": "인생아 고마웠다",
+        "artist": "조항조",
+        "pdf": "documents/drum-standard/채보_인생아고마웠다_fYAehmmuhH4_v1.0.pdf",
+        "version": "v1.0 · 2026-12-29 · 유튜브 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 4쪽 · 72마디 · 10섹션 · 4마디 1줄 · ♩ = 73 · 9~16·69~72 드럼 브레이크 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/fYAehmmuhH4",
+    },
+    # 1권 #14 (ykgdQ2sLSAM) — You Got It · Roy Orbison
+    "ykgdQ2sLSAM": {
+        "title": "You Got It",
+        "artist": "Roy Orbison",
+        "pdf": "documents/drum-standard/채보_YouGotIt_ykgdQ2sLSAM_v1.0.pdf",
+        "version": "v1.0 · 2026-12-29 · 유튜브 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 4쪽 · 66마디 · 10섹션 · 4마디 1줄 · ♩ = 115 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/ykgdQ2sLSAM",
+    },
+    # 1권 #15 (Bvl8vE6_kag) — 사랑해요 · 고은희,이정란
+    "Bvl8vE6_kag": {
+        "title": "사랑해요",
+        "artist": "고은희,이정란",
+        "pdf": "documents/drum-standard/채보_사랑해요_Bvl8vE6_kag_v1.0.pdf",
+        "version": "v1.0 · 2026-12-29 · 유튜브 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 4쪽 · 68마디 · 10섹션 · 4마디 1줄 · ♩ = 72 · 슬로우 고고 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/Bvl8vE6_kag",
+    },
+    # 1권 #16 (vVx5bvQAnrQ) — Losing My Religion · R.E.M
+    "vVx5bvQAnrQ": {
+        "title": "Losing My Religion",
+        "artist": "R.E.M",
+        "pdf": "documents/drum-standard/채보_LosingMyReligion_vVx5bvQAnrQ_v1.0.pdf",
+        "version": "v1.0 · 2026-12-29 · 유튜브 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 5쪽 · 97마디 · 10섹션 · 4마디 1줄 · ♩ = 125 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/vVx5bvQAnrQ",
+    },
+    # 1권 #17 (jtRWuKXH1V0) — 꿈속의 사랑 · 현인
+    "jtRWuKXH1V0": {
+        "title": "꿈속의 사랑",
+        "artist": "현인",
+        "pdf": "documents/drum-standard/채보_꿈속의사랑_jtRWuKXH1V0_v1.0.pdf",
+        "version": "v1.0 · 2026-12-29 · 유튜브 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 4쪽 · 79마디 · 12섹션 · 4마디 1줄 · ♩ = 96 · 4/4 셔플 3연음 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/jtRWuKXH1V0",
+    },
+    # ── 매일 5곡 전곡 채보 4회차 (2026-12-29 19:00, 1권 #19~#22 · #18 n2gS47XnMBg 는 한국 지역차단으로 이월) ──
+    # 1권 #19 (30HsNvHgyoI) — EVERYTHING · 검정치마
+    "30HsNvHgyoI": {
+        "title": "EVERYTHING",
+        "artist": "검정치마",
+        "pdf": "documents/drum-standard/채보_EVERYTHING_30HsNvHgyoI_v1.0.pdf",
+        "version": "v1.0 · 2026-12-29 · 유튜브 오버레이 전 구간 대조 · 전곡 완곡판 (A4 4쪽 · 66마디 · 8섹션 · 4마디 1줄 · ♩ = 60 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/30HsNvHgyoI",
+    },
+    # 1권 #20 (t0HumHC2C8M) — 고향역 · 나훈아
+    "t0HumHC2C8M": {
+        "title": "고향역",
+        "artist": "나훈아",
+        "pdf": "documents/drum-standard/채보_고향역_t0HumHC2C8M_v1.0.pdf",
+        "version": "v1.0 · 2026-12-29 · 유튜브 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 3쪽 · 60마디 · 9섹션 · 4마디 1줄 · ♩ = 124 · 16분 하이햇 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/t0HumHC2C8M",
+    },
+    # 1권 #21 (nCtwN7xubX4) — 허공 · 조용필
+    "nCtwN7xubX4": {
+        "title": "허공",
+        "artist": "조용필",
+        "pdf": "documents/drum-standard/채보_허공_nCtwN7xubX4_v1.0.pdf",
+        "version": "v1.0 · 2026-12-29 · 유튜브 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 3쪽 · 56마디 · 9섹션 · 4마디 1줄 · 3/4 · ♩ = 84 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/nCtwN7xubX4",
+    },
+    # 1권 #22 (bBY0vWTTKZw) — Love Hurts · Nazareth
+    "bBY0vWTTKZw": {
+        "title": "Love Hurts",
+        "artist": "Nazareth",
+        "pdf": "documents/drum-standard/채보_LoveHurts_bBY0vWTTKZw_v1.0.pdf",
+        "version": "v1.0 · 2026-12-29 · 유튜브 오프닝·마지막 시스템 대조 · 전곡 완곡판 (A4 4쪽 · 73마디 · 10섹션 · 4마디 1줄 · ♩ = 80 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/bBY0vWTTKZw",
+    },    # 1권 #23 (p7txARLADFE) — 살다보면 · 권진원
+    "p7txARLADFE": {
+        "title": "살다보면",
+        "artist": "권진원",
+        "pdf": "documents/drum-standard/채보_살다보면_p7txARLADFE_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 5쪽 · 89마디 · 10섹션 · 4마디 1줄 · 2/4 픽업 · ♩ = 90 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/p7txARLADFE",
+    },
+    # 1권 #24 (yU8VO_ii1e4) — 고백 · 델리스파이스
+    "yU8VO_ii1e4": {
+        "title": "고백",
+        "artist": "델리스파이스",
+        "pdf": "documents/drum-standard/채보_고백_yU8VO_ii1e4_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 13~104마디 대조 · 전곡 완곡판 (A4 5쪽 · 104마디 · 9섹션 · 4마디 1줄 · 13~15 드럼 휴지 · ♩ = 80 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/yU8VO_ii1e4",
+    },
+    # 1권 #25 (eRU0d0gpICU) — 목포의 눈물 · 조용필
+    "eRU0d0gpICU": {
+        "title": "목포의 눈물",
+        "artist": "조용필",
+        "pdf": "documents/drum-standard/채보_목포의눈물_eRU0d0gpICU_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 1~44마디 대조 · 전곡 완곡판 (A4 4쪽 · 74마디 · 9섹션 · 4마디 1줄 · ♩ = 123 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/eRU0d0gpICU",
+    },
+    # 1권 #26 (KHAE02wsKmk) — Listen · Beyoncé
+    "KHAE02wsKmk": {
+        "title": "Listen",
+        "artist": "Beyoncé",
+        "pdf": "documents/drum-standard/채보_Listen_KHAE02wsKmk_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 9~55마디 대조 · 전곡 완곡판 (A4 3쪽 · 55마디 · 7섹션 · 4마디 1줄 · ♩ = 65 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/KHAE02wsKmk",
+    },
+    # 1권 #27 (k08WaPk7NUs) — Sweet Chaos · DAY6(데이식스)
+    "k08WaPk7NUs": {
+        "title": "Sweet Chaos",
+        "artist": "DAY6(데이식스)",
+        "pdf": "documents/drum-standard/채보_SweetChaos_k08WaPk7NUs_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 1~8·49·53~56·73~122마디 대조 · 전곡 완곡판 (A4 6쪽 · 122마디 · 12섹션 · 4마디 1줄 · ♩ = 200 스윙 · 마디별 가사 큐)",
+        "pages": 6,
+        "prefix": "scores/k08WaPk7NUs",
+    },
+    # ── 매일 5곡 전곡 채보 6회차 (2026-12-30 19:00, 1권 #28~#32 · #18 n2gS47XnMBg 는 한국 지역차단 이월 유지) ──
+    # 1권 #28 (SUFGSmWC7jM) — Golden · HUNTR/X(헌트릭스)
+    "SUFGSmWC7jM": {
+        "title": "Golden",
+        "artist": "HUNTR/X(헌트릭스)",
+        "pdf": "documents/drum-standard/채보_Golden_SUFGSmWC7jM_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 1~53·58~89마디 대조 · 전곡 완곡판 (A4 5쪽 · 89마디 · 17섹션 · 4마디 1줄 · ♩ = 123 · 8분 3연음(트리플렛) · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/SUFGSmWC7jM",
+    },
+    # 1권 #29 (x0QnnuP1PDE) — 새벽기차 · 다섯손가락
+    "x0QnnuP1PDE": {
+        "title": "새벽기차",
+        "artist": "다섯손가락",
+        "pdf": "documents/drum-standard/채보_새벽기차_x0QnnuP1PDE_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 14·18·22·30·34·42·46·50·54·62~65마디 대조 · 전곡 완곡판 (A4 4쪽 · 65마디 · 14섹션 · 4마디 1줄 · ♩ = 73 · 16분/8분 하이햇 · Fade Out)",
+        "pages": 4,
+        "prefix": "scores/x0QnnuP1PDE",
+    },
+    # 1권 #30 (K0gY_WGEu9k) — 하늘색 꿈 · 로커스트
+    "K0gY_WGEu9k": {
+        "title": "하늘색 꿈",
+        "artist": "로커스트",
+        "pdf": "documents/drum-standard/채보_하늘색꿈_K0gY_WGEu9k_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 1~23·31·45·49·65~68마디 대조 · 전곡 완곡판 (A4 4쪽 · 68마디 · 15섹션 · 4마디 1줄 · ♩ = 126 (1~15 ♩ = 54) · 라이드 전환 · Fade Out)",
+        "pages": 4,
+        "prefix": "scores/K0gY_WGEu9k",
+    },
+    # 1권 #31 (9xIiaioONIo) — Won't Go Home Without You · Maroon5
+    "9xIiaioONIo": {
+        "title": "Won't Go Home Without You",
+        "artist": "Maroon5",
+        "pdf": "documents/drum-standard/채보_WontGoHomeWithoutYou_9xIiaioONIo_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 1·6·18·26·30·38·50·59·71·75~79마디 대조 · 전곡 완곡판 (A4 5쪽 · 79마디 · 19섹션 · 4마디 1줄 · ♩ = 110 · 하프 오픈/라이드 · Fine)",
+        "pages": 5,
+        "prefix": "scores/9xIiaioONIo",
+    },
+    # 1권 #32 (jlitkHABQ1I) — Congratulations · DAY6(데이식스)
+    "jlitkHABQ1I": {
+        "title": "Congratulations",
+        "artist": "DAY6(데이식스)",
+        "pdf": "documents/drum-standard/채보_Congratulations_jlitkHABQ1I_v1.0.pdf",
+        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 3·15·23·39·43·60·64~67마디 대조 · 전곡 완곡판 (A4 4쪽 · 67마디 · 17섹션 · 4마디 1줄 · ♩ = 90 · 스파스/8분 하이햇 · Fine)",
+        "pages": 4,
+        "prefix": "scores/jlitkHABQ1I",
+    },
+}
+
+
+# ── 인기 드럼 유튜브 채널 (2026-12-30 추가, 정재오 님 요청) ──
+#  · 공식 유튜브 채널 링크만 카드당 1개씩 총 4개 → 서로 다른 a[href] 93 + 4 = 97개 (≤ 99, 한도 100).
+#  · 개별 영상은 링크로 넣지 않고 최신 공개 영상 제목만 텍스트 목록으로 보여 준다.
+#  · 유료 악보(noisearchive.co.kr, akbosharp.com 등) 이미지/PDF는 절대 넣지 않는다. (akbosharp 구매처 링크는 기존 그대로)
+#  · 가요·팝·밴드 커버 채널과 CCM·찬양 채널을 섞지 않고 카테고리(chgroup)로 나눈다.
+#  · 최신 영상 제목은 2026-12-30 YouTube oEmbed(원어 제목)로 확인한 값.
+CHANNEL_AS_OF = "2026-12-30"
+CHANNELS_FULL_JSON = SRC_MINI / "data" / "channels_full.json"
+OUT_CHANNELS_JS = WORK / "channels-data.js"
+CH_COUNTS_EXPECTED = {"boogie": 616, "atthedrum": 876, "seyougdrum": 466, "rladudaks": 747}
+CH_COUNTS_TOTAL = 2705
+CH_ABC_COUNT = 643
+CH_ALL_TOTAL = CH_ABC_COUNT + CH_COUNTS_TOTAL          # 3,348곡
+CH_COVER_TOTAL = CH_ABC_COUNT + 616 + 876 + 466        # 2,601곡
+CH_CCM_TOTAL = 747
+# 인기 드럼 유튜브 채널 (2026-12-30 추가, 정재오 님 요청 → 2026-12-30 3단계 계층으로 재정리)
+#  · 공식 유튜브 채널 링크만 4개(카드/채널 안내 블록당 1개) → 서로 다른 a[href] 98개 유지 (≤ 99, 한도 100).
+#  · 개별 영상 2,705편은 channels-data.js(window.JDRUM_CHANNELS_FULL)에서 JS가 행으로 그리고, 개별 <a href> 는 넣지 않는다.
+#  · 유료 악보(noisearchive.co.kr, akbosharp.com 등) 이미지/PDF는 절대 넣지 않는다. (akbosharp 구매처 링크는 기존 그대로)
+#  · 가요·팝·밴드 커버 채널과 CCM·찬양 채널을 섞지 않고 카테고리로 나눈다.
+CHANNEL_GROUPS = [
+    {
+        "key": "cover",
+        "title": "가요 · 팝 · 밴드 커버",
+        "desc": "가요·팝·밴드를 드럼 커버와 레슨으로 올리는 채널 3곳이에요.",
+        "channels": [
+            {
+                "key": "boogie",
+                "name": "부기드럼채널",
+                "chip": "부기드럼채널(616곡)",
+                "short": "부기드럼",
+                "en": "Boogie Drum",
+                "handle": "@BoogieDrum",
+                "url": "https://www.youtube.com/channel/UCIdKpkqAi-oVR1oBRffYH6Q",
+                "subs": "구독자 33.4만",
+                "videos_n": "영상 731편",
+                "desc": "드러머 박영진의 ‘재미로 하는’ 드럼 커버 채널이에요. 화제곡·게임 BGM을 신나게 풀어낸 커버가 많아 연습할 곡을 고를 때 참고하기 좋아요.",
+            },
+            {
+                "key": "atthedrum",
+                "name": "앳더드럼채널",
+                "chip": "앳더드럼채널(876곡)",
+                "short": "앳더드럼",
+                "en": "atthedrum",
+                "handle": "@atthedrum",
+                "url": "https://www.youtube.com/channel/UCA9Wm919AcIoZ9_7V0uR1ug",
+                "subs": "구독자 13.4만",
+                "videos_n": "영상 977편",
+                "desc": "K-POP·팝·밴드곡을 드럼 커버와 드럼악보 영상으로 올려요. 유료 악보 판매처는 영상 설명에서 안내하고, 이 앱에는 악보 이미지를 넣지 않았어요.",
+            },
+            {
+                "key": "seyougdrum",
+                "name": "세영드럼채널",
+                "chip": "세영드럼채널(466곡)",
+                "short": "세영드럼",
+                "en": "Seyoung Drum",
+                "handle": "@seyougdrum",
+                "url": "https://www.youtube.com/channel/UC96up04Qm5OcshTzz0Vt92w",
+                "subs": "구독자 5.84만",
+                "videos_n": "영상 528편",
+                "desc": "취미로 드럼을 치는 분들을 위해 쉽게 악보를 만들어 연주하는 채널이에요. 초보도 따라 칠 수 있는 [꿀잼드럼] 시리즈가 있어요.",
+            },
+        ],
+    },
+    {
+        "key": "ccm",
+        "title": "CCM · 찬양",
+        "desc": "예배 찬양 드럼 전용 채널이에요. 가요·팝·밴드 커버 채널과 섞지 않고 따로 모았어요.",
+        "channels": [
+            {
+                "key": "rladudaks",
+                "name": "드럼을부탁해 김영만",
+                "chip": "CCM·드럼을부탁해(747곡)",
+                "short": "드럼을부탁해",
+                "en": "Korea church drummer YM",
+                "handle": "@rladudaks",
+                "url": "https://www.youtube.com/channel/UCfyE0O0RM6X6nCZmZxv-bSg",
+                "subs": "구독자 3.63만",
+                "videos_n": "영상 1,368편",
+                "desc": "드러머 김영만의 예배 찬양 드럼 채널이에요. 만나워십·나비워십 예배 찬양의 드럼 영상과 템포별 메트로놈 훈련, 드럼 클리닉 소식을 올려요.",
+            },
+        ],
+    },
+]
+
+
+def load_channels_full():
+    doc = json.loads(CHANNELS_FULL_JSON.read_text(encoding="utf-8"))
+    chans = doc.get("channels") or []
+    assert len(chans) == 4, f"channels_full.json 채널 4곳 아님: {len(chans)}"
+    seen_ids = set()
+    total = 0
+    for ch in chans:
+        key = ch["key"]
+        assert key in CH_COUNTS_EXPECTED, key
+        assert ch["count"] == len(ch["videos"]) == CH_COUNTS_EXPECTED[key], (key, ch["count"], len(ch["videos"]))
+        assert ch.get("name") and ch.get("handle", "").startswith("@"), key
+        for v in ch["videos"]:
+            vid = v["id"]
+            assert isinstance(vid, str) and len(vid) == 11, (key, vid)
+            assert vid not in seen_ids, f"중복 영상 ID: {vid}"
+            seen_ids.add(vid)
+            assert str(v.get("t", "")).strip(), f"제목 없음: {vid}"
+            assert re.match(r"^\d{1,2}:\d{2}(:\d{2})?$", str(v.get("d", ""))), (key, vid, v.get("d"))
+        total += len(ch["videos"])
+    assert total == CH_COUNTS_TOTAL, total
+    assert len(seen_ids) == CH_COUNTS_TOTAL
+    return doc, chans
+
+
+def write_channels_js(chans):
+    """4개 채널 롱폼 전체 2,705편 → mini-apps/abcdrum-practice/channels-data.js (index.html과 분리)."""
+    payload = {
+        "updated_at": CHANNEL_AS_OF,
+        "total": sum(len(c["videos"]) for c in chans),
+        "channels": chans,
+    }
+    js = "window.JDRUM_CHANNELS_FULL = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    js = js.replace("</", "<\\/")
+    assert "다나존스" not in js, "channels-data.js에 금지 표기(다나존스)"
+    assert "<script" not in js.lower()
+    OUT_CHANNELS_JS.write_text(js, encoding="utf-8")
+    return payload, len(js.encode("utf-8"))
+
+
+def write_pad_data():
+    """패드·스네어 연습 유튜브 196편 → mini-apps/abcdrum-practice/pad-data.js (index.html과 분리, 2026-12-30).
+    슬림 필드: id · title · channel · lang(ISO 코드) · shorts · dur · grade(일치도) · cat(카테고리) · bpm(BPM 단서) ·
+              nv · sv · bv(화면 확인: 악보 · R/L 스티킹 · BPM).
+    영상 주소는 앱이 https://youtu.be/{id} 로 만들며, 정적 <a href> 는 넣지 않는다."""
+    doc = json.loads(PAD_VIDEOS_JSON.read_text(encoding="utf-8"))
+    vids = doc["videos"]
+    assert len(vids) == PAD_VIDEOS_TOTAL, f"pad_videos.json 영상 {len(vids)}편 (196편이어야 함)"
+    out, seen = [], set()
+    for v in vids:
+        vid = v["videoId"]
+        assert re.match(r"^[A-Za-z0-9_-]{11}$", vid) and vid not in seen, f"영상 ID 이상/중복: {vid}"
+        seen.add(vid)
+        title = str(v.get("title") or "").strip()
+        ch = str(v.get("channel") or "").strip()
+        assert title and ch, f"제목/채널 없음: {vid}"
+        lang = str(v.get("languageDetail") or v.get("language") or "EN").upper()
+        ov = v.get("onscreen_verified") or {}
+        dur = str(v.get("duration") or "").strip()
+        if not dur:
+            assert v.get("isShort"), f"길이 없는 일반 영상: {vid}"
+        out.append({
+            "id": vid,
+            "title": title,
+            "channel": ch,
+            "lang": lang,
+            "shorts": bool(v.get("isShort")),
+            "dur": dur,
+            "grade": v["match_grade"],
+            "cat": v["category"],
+            "bpm": str(v.get("bpm_hint") or "").strip(),
+            "nv": bool(ov.get("notation")),
+            "sv": bool(ov.get("sticking")),
+            "bv": bool(ov.get("bpm")),
+        })
+    grades = Counter(x["grade"] for x in out)
+    assert dict(grades) == PAD_GRADE_EXPECTED, f"일치도 분포 이상: {dict(grades)}"
+    langs = Counter(x["lang"] for x in out)
+    for k, n in PAD_LANG_EXPECTED.items():
+        assert langs[k] == n, f"언어 {k} {langs[k]}편 != {n}편"
+    assert len(out) - sum(PAD_LANG_EXPECTED.values()) == 36, "기타 언어 36편이 아닙니다"
+    cats = Counter(x["cat"] for x in out)
+    assert dict(cats) == PAD_CAT_EXPECTED, f"카테고리 분포 이상: {dict(cats)}"
+    lines = [json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in out]
+    js = "window.JDRUM_PAD_VIDEOS = [\n" + ",\n".join(lines) + "\n];\n"
+    js = js.replace("</", "<\\/")
+    assert "다나존스" not in js, "pad-data.js에 금지 표기(다나존스)"
+    assert "<script" not in js.lower(), "pad-data.js에 스크립트 태그"
+    OUT_PAD_JS.write_text(js, encoding="utf-8")
+    return len(out), len(js.encode("utf-8"))
+
+
+def channel_chips_html(chans):
+    """2단계 · 채널 선택 칩 (전체 채널일 때 6개: 전체 + ABC + 4개 채널)."""
+    counts = {c["key"]: len(c["videos"]) for c in chans}
+    out = [
+        '          <button class="chip" type="button" data-ch="all" aria-pressed="true">전체</button>',
+        f'          <button class="chip" type="button" data-ch="abcdrum" aria-pressed="false">ABC채널({CH_ABC_COUNT}곡)</button>',
+    ]
+    for g in CHANNEL_GROUPS:
+        for c in g["channels"]:
+            assert c["chip"].endswith(f'({counts[c["key"]]}곡)'), (c["chip"], counts[c["key"]])
+            out.append(
+                f'          <button class="chip" type="button" data-ch="{c["key"]}" aria-pressed="false">{esc(c["chip"])}</button>'
+            )
+    return "\n".join(out)
+
+
+def channel_summary_html(chans):
+    """전체 상태 상단: 채널별 곡 수 요약 (누르면 그 채널로 바로 이동)."""
+    counts = {c["key"]: len(c["videos"]) for c in chans}
+    out = [f'        <button class="chsumitem" type="button" data-chsum="abcdrum"><b>ABC채널</b><span>{CH_ABC_COUNT}곡</span></button>']
+    for g in CHANNEL_GROUPS:
+        for c in g["channels"]:
+            cat = " ccm" if g["key"] == "ccm" else ""
+            out.append(
+                f'        <button class="chsumitem{cat}" type="button" data-chsum="{c["key"]}"><b>{esc(c["short"])}</b><span>{counts[c["key"]]}곡</span></button>'
+            )
+    return "\n".join(out)
+
+
+def channel_heads_html():
+    """선택한 채널(ABC 제외) 안내 블록 + 공식 유튜브 채널 열기 링크 1개 (4개 중 해당 채널만 표시)."""
+    out = []
+    for g in CHANNEL_GROUPS:
+        for c in g["channels"]:
+            assert c["url"].startswith("https://www.youtube.com/channel/"), c["url"]
+            out.append(
+                f'        <div class="chheadblock" data-chhead="{c["key"]}" data-cat="{g["key"]}" hidden>\n'
+                f'          <h2 class="chheadname">{esc(c["name"])}</h2>\n'
+                f'          <p class="chheadmeta">{esc(c["handle"])} · {esc(c["subs"])} · {esc(c["videos_n"])} · {esc(g["title"])}</p>\n'
+                f'          <p class="chheaddesc">{esc(c["desc"])}</p>\n'
+                f'          <a class="btn primary chlink" href="{esc(c["url"])}" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>유튜브 채널 열기</a>\n'
+                f'        </div>'
+            )
+    return "\n".join(out)
+
+
+def esc(s):
+    return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def fmt_dur(sec):
+    if not sec:
+        return ""
+    return f"{int(sec) // 60}:{int(sec) % 60:02d}"
+
+
+def load_archive():
+    txt = SONGS_DATA_JS.read_text(encoding="utf-8")
+    m = re.search(r"window\.ABDRUM_SONGS\s*=\s*(\[.*\])\s*;", txt, re.S)
+    if not m:
+        raise SystemExit("songs-data.js에서 window.ABDRUM_SONGS 배열을 찾지 못했습니다.")
+    songs = json.loads(m.group(1))
+    mm = re.search(r"window\.ABDRUM_META\s*=\s*(\{.*?\})\s*;", txt, re.S)
+    meta = json.loads(mm.group(1)) if mm else {}
+    return songs, meta
+
+
+def validate_archive(archive, all_songs):
+    by_id = {s["id"]: s for s in all_songs}
+    errs = []
+    seen = set()
+    for i, s in enumerate(archive):
+        for f in REQUIRED_ARCHIVE_FIELDS:
+            if f not in s:
+                errs.append(f"[{i}] 필드 누락: {f} ({s.get('title')})")
+        if s.get("id") in seen:
+            errs.append(f"중복 id: {s.get('id')}")
+        seen.add(s.get("id"))
+        src = by_id.get(s.get("id"))
+        if not src:
+            errs.append(f"songs.json에 없는 id: {s.get('id')} ({s.get('title')})")
+        else:
+            if src["title"] != s.get("title"):
+                errs.append(f"제목 불일치: {s.get('title')} != {src['title']}")
+            if src["artist"] != s.get("artist"):
+                errs.append(f"아티스트 불일치: {s.get('artist')} != {src['artist']}")
+        if s.get("rhythm_key") not in RHYTHM_SHORT:
+            errs.append(f"알 수 없는 rhythm_key: {s.get('rhythm_key')} ({s.get('title')})")
+        if s.get("url") != f"https://youtu.be/{s.get('id')}":
+            errs.append(f"url 형식 이상: {s.get('url')}")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(s.get("added_date", ""))):
+            errs.append(f"added_date 형식 이상: {s.get('added_date')}")
+        if not isinstance(s.get("bpm_est"), (int, type(None))):
+            errs.append(f"bpm_est 형식 이상: {s.get('bpm_est')}")
+        if not str(s.get("tip", "")).strip():
+            errs.append(f"tip 비어 있음: {s.get('title')}")
+    if errs:
+        raise SystemExit("archive 검증 실패:\n  - " + "\n  - ".join(errs))
+
+
+def build_backlog(archive, all_songs):
+    arch_ids = {s["id"] for s in archive}
+    items = []
+    for s in all_songs:
+        if s["id"] in arch_ids:
+            continue
+        items.append({
+            "rank": s["rank"],
+            "id": s["id"],
+            "title": s["title"],
+            "artist": s["artist"],
+            "genre": s["genre"],
+            "dur": s.get("dur"),
+            "url": s["url"],
+            "added_date": None,
+            "rhythm_key": None,
+            "bpm_est": None,
+            "tip": "",
+        })
+    doc = {
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "note": "오늘의 아카이브(songs-data.js)에 아직 안 담긴 JDrum 대기 곡. 매일 10곡씩 골라 rhythm_key/bpm_est/tip/added_date를 채워 songs-data.js에 옮기면 됩니다. 643곡 전체는 JDrum 아카이브 탭에 이미 모두 들어 있습니다.",
+        "count": len(items),
+        "fields": ["rank", "id", "title", "artist", "genre", "dur", "url", "added_date", "rhythm_key", "bpm_est", "tip"],
+        "songs": items,
+    }
+    OUT_BACKLOG.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    return doc
+
+
+def make_volumes(all_songs):
+    ordered = sorted(all_songs, key=lambda s: s["rank"])
+    vols = []
+    start = 0
+    while start < len(ordered):
+        chunk = ordered[start:start + VOL_SIZE]
+        vol = len(vols) + 1
+        vols.append({
+            "vol": vol,
+            "first": chunk[0]["rank"],
+            "last": chunk[-1]["rank"],
+            "count": len(chunk),
+        })
+        start += VOL_SIZE
+    assert sum(v["count"] for v in vols) == len(all_songs)
+    return vols
+
+
+def vol_chips_html(vols):
+    out = []
+    for v in vols:
+        label = f'{v["vol"]}권 {v["first"]}~{v["last"]}번'
+        out.append(
+            f'          <button class="chip vol" type="button" data-vol="{v["vol"]}" data-label="{esc(label)}" '
+            f'aria-pressed="false" aria-label="{esc(label + " " + str(v["count"]) + "곡")}">'
+            f'<b>{v["vol"]}권</b> <small>{v["first"]}~{v["last"]}</small></button>'
+        )
+    return "\n".join(out)
+
+
+def pdf_btn_html(video_id, aria_title):
+    """채보 완료 곡(TRANSCRIBED)에만 초록 'PDF ✓' 악보 보기 버튼을 둔다. 미채보 곡은 버튼 없음."""
+    tr = TRANSCRIBED.get(video_id)
+    if tr is None:
+        return ""
+    aria = f"{aria_title} 드럼악보 PDF 바로 보기"
+    return f'<button class="chip pdf on" type="button" data-pdf="done" aria-label="{esc(aria)}">PDF ✓</button>'
+
+
+def archive_card(s, idx):
+    g = s["genre"]
+    gc = GENRE_CLASS.get(g, "g-kayo")
+    rk = s.get("rhythm_key") or ""
+    rname = RHYTHM_SHORT.get(rk, "")
+    search = f'{s["title"]} {s["artist"]} {g}'.lower()
+    bpm_txt = f'추정 {s["bpm_est"]} BPM' if s.get("bpm_est") else "BPM 미정"
+    title_html = f'<a class="stitle" href="{esc(s["url"])}" target="_blank" rel="noopener" aria-label="{esc(s["title"] + " — " + s["artist"] + " (유튜브에서 열기)")}">{esc(s["title"])}</a>'
+    rb_html = ""
+    if rk:
+        bpm_attr = f' data-bpm="{s["bpm_est"]}"' if s.get("bpm_est") else ""
+        rb_html = (f'<button class="rb" type="button" data-rk="{esc(rk)}"{bpm_attr}>리듬 · {esc(rname)}'
+                   f'<svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>')
+    pdf_btn = pdf_btn_html(s["id"], s["title"])
+    return (
+        f'        <article class="song card" data-id="{esc(s["id"])}" data-title="{esc(s["title"])}" data-artist="{esc(s["artist"])}" '
+        f'data-genre="{esc(g)}" data-added="{esc(s["added_date"])}" data-rk="{esc(rk)}" data-search="{esc(search)}">\n'
+        f'          <div class="shead">\n'
+        f'            <span class="rank">{idx:02d}</span>\n'
+        f'            <div class="sname">\n'
+        f'              {title_html}\n'
+        f'              <p class="smeta"><span class="dot {gc}"></span>{esc(g)} · {esc(s["artist"])} · {fmt_dur(s.get("dur"))}</p>\n'
+        f'            </div>\n'
+        f'          </div>\n'
+        f'          <div class="srow">{rb_html}<span class="bpmest">{esc(bpm_txt)}</span>'
+        f'<span class="added">{esc(s["added_date"])} 추가</span></div>\n'
+        f'          <p class="tip">팁 · {esc(s["tip"])}</p>\n'
+        f'          <div class="sctl">\n'
+        f'            <button class="chip st" type="button" data-st="doing" aria-pressed="false">연습 중</button>\n'
+        f'            <button class="chip st" type="button" data-st="done" aria-pressed="false">완곡</button>\n'
+        f'            {pdf_btn}\n'
+        f'            <label class="goalbox"><span>목표</span><input class="goal" type="text" inputmode="numeric" maxlength="3" placeholder="BPM" aria-label="목표 BPM"></label>\n'
+        f'          </div>\n'
+        f'          <input class="memo" type="text" maxlength="120" placeholder="메모 — 예: 후렴 필인 천천히" aria-label="연습 메모">\n'
+        f'        </article>'
+    )
+
+
+def browse_row(s, archived, vol_no):
+    g = s["genre"]
+    gc = GENRE_CLASS.get(g, "g-kayo")
+    dur = fmt_dur(s.get("dur"))
+    meta = f'<span class="dot {gc}" aria-hidden="true"></span>{esc(g)} · {esc(s["artist"])}'
+    if dur:
+        meta += f" · {esc(dur)}"
+    if archived:
+        meta += " · 곡장"
+    q = f'{s["rank"]} {s["title"]} {s["artist"]} {g}'.lower()
+    aria = f'{s["title"]} — {s["artist"]} (유튜브에서 열기)'
+    pdf_done = s["id"] in TRANSCRIBED
+    return (
+        f'    <li class="row" data-id="{esc(s["id"])}" data-g="{esc(g)}" data-r="{s["rank"]}" data-vol="{vol_no}" '
+        f'data-d="{s.get("dur") or 0}" data-q="{esc(q)}" data-title="{esc(s["title"])}" data-artist="{esc(s["artist"])}" '
+        f'data-pdf="{"done" if pdf_done else "none"}">\n'
+        f'      <span class="rank">{s["rank"]}</span>\n'
+        f'      <a class="hit" href="https://youtu.be/{esc(s["id"])}" target="_blank" rel="noopener" aria-label="{esc(aria)}">\n'
+        f'        <span class="stitle">{esc(s["title"])}</span>\n'
+        f'        <span class="smeta">{meta}</span>\n'
+        f'      </a>\n'
+        f'      <button class="chip st" type="button" data-st="doing" aria-pressed="false" aria-label="{esc(s["title"])} 연습 중으로 표시">연습 중</button>\n'
+        f'      <button class="chip st" type="button" data-st="done" aria-pressed="false" aria-label="{esc(s["title"])} 완곡으로 표시">완곡</button>\n'
+        f'      {pdf_btn_html(s["id"], s["title"])}\n'
+        f'    </li>'
+    )
+
+
+def main():
+    import shutil
+    WORK.mkdir(parents=True, exist_ok=True)
+    # 최신 원본 복사 (다른 작업이 mini-apps/abcdrum-practice 를 고치면 여기서 읽어 온다 — 읽기 전용)
+    shutil.copyfile(SRC_MINI_APP / "songs-data.js", WORK / "songs-data.js")
+    SCORES_DIR.mkdir(exist_ok=True)
+    for f in sorted(SCORES_SRC_DIR.glob("*.webp")):
+        dst = SCORES_DIR / f.name
+        if not dst.exists() or dst.stat().st_size != f.stat().st_size:
+            shutil.copyfile(f, dst)
+
+    songs_doc = json.loads(SONGS_JSON.read_text(encoding="utf-8"))
+    all_songs = songs_doc["songs"]
+    archive, meta = load_archive()
+    validate_archive(archive, all_songs)
+    backlog = build_backlog(archive, all_songs)
+
+    assert len(all_songs) == 643, len(all_songs)
+    assert len({s["id"] for s in all_songs}) == 643, "songs.json id 중복"
+    ordered = sorted(all_songs, key=lambda s: s["rank"])
+    assert [s["rank"] for s in ordered] == list(range(1, len(ordered) + 1)), "songs.json rank가 1..N 연속이 아닙니다"
+    by_id = {s["id"]: s for s in all_songs}
+    arch_sorted = sorted(archive, key=lambda s: (-int(s["added_date"].replace("-", "")), by_id[s["id"]]["rank"]))
+    arch_ids = {a["id"] for a in archive}
+
+    volumes = make_volumes(all_songs)
+    rank_to_vol = {}
+    for v in volumes:
+        for r in range(v["first"], v["last"] + 1):
+            rank_to_vol[r] = v["vol"]
+
+    cards_html = "\n".join(archive_card(a, i + 1) for i, a in enumerate(arch_sorted))
+    rows_html = "\n".join(browse_row(s, s["id"] in arch_ids, rank_to_vol[s["rank"]]) for s in ordered)
+    vol_chips = vol_chips_html(volumes)
+    ch_full_doc, ch_full = load_channels_full()
+    ch_js_payload, ch_js_bytes = write_channels_js(ch_full)
+    pad_total, pad_js_bytes = write_pad_data()
+    channel_chips = channel_chips_html(ch_full)
+    channel_summary = channel_summary_html(ch_full)
+    channel_heads = channel_heads_html()
+    flat_channels = [c for g in CHANNEL_GROUPS for c in g["channels"]]
+    assert len(flat_channels) == 4
+
+    scores = {}
+    for vid, tr in TRANSCRIBED.items():
+        assert isinstance(tr.get("pages"), int) and tr["pages"] >= 1
+        assert tr.get("prefix") == f"scores/{vid}"
+        assert (ROOT / tr["pdf"]).exists(), f"TRANSCRIBED[{vid}] 원본 PDF 없음: {tr['pdf']}"
+        assert (SCORES_DIR / f"{vid}.webp").exists(), f"scores/{vid}.webp 없음"
+        scores[vid] = {
+            "title": tr["title"], "artist": tr["artist"], "version": tr.get("version", ""),
+            "pages": tr["pages"], "prefix": tr["prefix"], "src": f"scores/{vid}.webp",
+        }
+    scores_json = json.dumps(scores, ensure_ascii=False)
+
+    ALL_TOTAL = len(all_songs) + CH_COUNTS_TOTAL + pad_total     # 643 + 2,705 + 196 = 3,544
+    assert ALL_TOTAL == 3544, ALL_TOTAL
+
+    html_out = TEMPLATE.read_text(encoding="utf-8")
+    for k, v in [
+        ("{{CSS}}", CSS.read_text(encoding="utf-8")),
+        ("{{APP_JS}}", APPJS.read_text(encoding="utf-8")),
+        ("{{SCORES_JSON}}", scores_json),
+        ("{{VOL_CHIPS}}", vol_chips),
+        ("{{CHANNEL_CHIPS}}", channel_chips),
+        ("{{CHANNEL_SUMMARY}}", channel_summary),
+        ("{{CHANNEL_HEADS}}", channel_heads),
+        ("{{CHANNEL_AS_OF}}", CHANNEL_AS_OF),
+        ("{{CH_ALL_TOTAL}}", f"{CH_ALL_TOTAL:,}"),
+        ("{{CH_COVER_TOTAL}}", f"{CH_COVER_TOTAL:,}"),
+        ("{{CH_CCM_TOTAL}}", f"{CH_CCM_TOTAL:,}"),
+        ("{{CH_ABC_COUNT}}", str(CH_ABC_COUNT)),
+        ("{{CH_FULL_TOTAL}}", f"{CH_COUNTS_TOTAL:,}"),
+        ("{{ALL_TOTAL}}", f"{ALL_TOTAL:,}"),
+        ("{{PAD_TOTAL}}", str(pad_total)),
+        ("{{ARCHIVE_CARDS}}", cards_html),
+        ("{{VROWS}}", rows_html),
+        ("{{ARCHIVE_COUNT}}", str(len(archive))),
+        ("{{TOTAL_COUNT}}", str(len(all_songs))),
+        ("{{BACKLOG_COUNT}}", str(backlog["count"])),
+        ("{{STATIC_SONGS}}", str(len(all_songs))),
+    ]:
+        html_out = html_out.replace(k, v)
+    OUT_HTML.write_text(html_out, encoding="utf-8")
+
+    # ── 검증 (PWA) ──
+    song_a = re.findall(r'<a class="hit" href="https://youtu\.be/([A-Za-z0-9_-]{11})" target="_blank" rel="noopener"', html_out)
+    card_a = re.findall(r'<a class="stitle" href="https://youtu\.be/([A-Za-z0-9_-]{11})" target="_blank" rel="noopener"', html_out)
+    row_ids = re.findall(r'<li class="row" data-id="([A-Za-z0-9_-]+)"', html_out)
+    card_ids = re.findall(r'<article class="song card" data-id="([A-Za-z0-9_-]+)"', html_out)
+    all_ids = {s["id"] for s in all_songs}
+
+    print(f"[build] index.html {len(html_out.encode('utf-8')):,} bytes")
+    print(f"[build] ABC채널 {len(all_songs)}곡 · 오늘의 아카이브 {len(archive)}곡 · 대기 {backlog['count']}곡")
+    print(f"[build] 정적 <a href=youtu.be>: 행 {len(song_a)}개 + 카드 {len(card_a)}개 · 인기 채널 {ch_js_payload['total']:,}편 · 패드 {pad_total}편 → 총 {ALL_TOTAL:,}곡/편")
+    print(f"[build] PDF ✓ 채보 완료 {len(TRANSCRIBED)}곡 · scores/ {len(list(SCORES_DIR.glob('*.webp')))}개 파일")
+
+    assert len(song_a) == 643 and len(set(song_a)) == 643 and set(song_a) == all_ids, "ABC 643곡 전부가 <a href> 가 아닙니다"
+    assert len(row_ids) == 643 and set(row_ids) == all_ids
+    assert len(card_ids) == len(archive) and set(card_ids) == arch_ids
+    assert len(card_a) == len(archive), f"오늘의 아카이브 카드 링크 {len(card_a)} != {len(archive)}"
+    assert "data-open=" not in html_out and 'class="hit" type="button"' not in html_out, "시트로 여는 버튼이 남아 있습니다"
+    assert 'href="prompt:' not in html_out and "pickle://" not in html_out and "prompt:JDrum" not in html_out, "prompt:/pickle: 링크가 남아 있습니다"
+    assert "피클" not in html_out and "정재오" not in html_out, "피클 전용 문구/이름이 남아 있습니다"
+    assert "다나존스" not in html_out, "금지 표기(다나존스)"
+    for jt in ("songs-data.js", "channels-data.js", "pad-data.js"):
+        t = (WORK / jt).read_text(encoding="utf-8")
+        assert "다나존스" not in t, f"{jt}에 금지 표기"
+    assert "drive.google" not in html_out and "akbosharp" not in html_out, "외부 PDF 다운로드/판매 링크가 남아 있습니다"
+    assert "i.ytimg.com" not in html_out, "외부 이미지 URL"
+    assert "{{" not in html_out, "치환되지 않은 템플릿 자리표시자"
+    assert '<link rel="manifest" href="manifest.json">' in html_out and 'name="theme-color" content="#111111"' in html_out
+    assert "존스뮤직라이브카페 (리로디세)" in html_out
+    assert "window.JDRUM_SCORES = " in html_out and "window.JDRUM_CHANNELS_FULL = " not in html_out and "window.JDRUM_PAD_VIDEOS = " not in html_out
+    assert '<script src="channels-data.js"></script>' in html_out and '<script src="pad-data.js"></script>' in html_out and '<script src="songs-data.js"></script>' in html_out
+
+    ch_js_text = OUT_CHANNELS_JS.read_text(encoding="utf-8")
+    assert ch_js_text.count('"id":"') == CH_COUNTS_TOTAL == 2705, "channels-data.js 영상 수"
+    pad_js_text = OUT_PAD_JS.read_text(encoding="utf-8")
+    assert pad_js_text.count('"id":"') == PAD_VIDEOS_TOTAL == 196, "pad-data.js 영상 수"
+    assert "youtu.be" not in pad_js_text and "http" not in pad_js_text, "pad-data.js에 주소 금지(앱이 videoId로 만든다)"
+
+    # 채보 완료 곡 PDF ✓ 버튼 수 = ABC 행(643 안) + 오늘의 아카이브 카드
+    exp_done = sum(1 for s in all_songs if s["id"] in TRANSCRIBED) + sum(1 for a in archive if a["id"] in TRANSCRIBED)
+    assert html_out.count('class="chip pdf on"') == exp_done, f"PDF ✓ 버튼 수 {html_out.count('class="chip pdf on"')} != {exp_done}"
+    assert 'class="chip pdf"' not in html_out, "미채보 회색 PDF 버튼이 남아 있습니다"
+    for vid in archive[0:3]:
+        pass
+
+    expected_score_files = sorted(f"{tr['prefix'].split('/')[-1]}.webp" for tr in TRANSCRIBED.values())
+    actual_score_files = sorted(p.name for p in SCORES_DIR.iterdir() if p.is_file())
+    assert actual_score_files == expected_score_files, f"scores/ 불일치: {set(expected_score_files) ^ set(actual_score_files)}"
+    score_bytes = sum((SCORES_DIR / n).stat().st_size for n in expected_score_files)
+    assert html_out.count('id="scoreViewer"') == 1 and 'id="svDrive"' not in html_out and 'id="svPrompt"' not in html_out
+
+    assert html_out.count(FILL_BOOK_URL) == 1
+    assert 'id="fillBook"' in html_out
+    assert CHANNEL_AS_OF and html_out.count('class="btn primary chlink"') == 4
+    assert html_out.count('href="https://www.youtube.com/channel/') == 4
+    assert f'<a class="btn primary" id="padRefOpen" href="{PAD_REF_URL}" target="_blank" rel="noopener">' in html_out
+    assert html_out.count("https://youtu.be/47adS7JIj4c") >= 1
+    seg_cats = re.findall(r'<button class="segbtn" id="segCat[A-Za-z]+" type="button" role="tab" aria-selected="(?:true|false)" data-cat="([^"]+)"', html_out)
+    assert seg_cats == ["all", "cover", "ccm", "yt"], seg_cats
+    ch_opts = re.findall(r'<button class="chip" type="button" data-ch="([^"]+)"', html_out)
+    assert ch_opts == ["all", "abcdrum", "boogie", "atthedrum", "seyougdrum", "rladudaks"], ch_opts
+    tabs = re.findall(r'<button class="tab" type="button" role="tab" id="tabbtn-[^"]+" aria-selected="[^"]+" aria-controls="[^"]+" data-tab="([^"]+)"[^>]*>([^<]+)</button>', html_out)
+    assert tabs == [("tabPad", "패드 연습"), ("tab1", "리듬 연습"), ("tabFill", "필인 연습"), ("tabTuner", "드럼 튜너"), ("tab2", "오늘의 아카이브"), ("tab3", "연습 기록")], tabs
+    assert len(re.findall(r"key: 'pad_[a-z0-9_]+', pad: true, cat: '(sixteen|rudiment|accent)'", html_out)) == 12
+    assert len(re.findall(r"key: 'fill_[a-z0-9_]+', fill: true, level: '(basic|mid|adv)'", html_out)) == 14
+    assert html_out.count('id="tabTuner"') == 1 and 'id="tunerRing"' in html_out
+    assert "Long Train Runnin'" in html_out and 'data-score-open="4odee6N7Ze0"' in html_out
+    total_in_dom = len(song_a) + ch_js_payload["total"] + pad_total + (1 if "4odee6N7Ze0" not in all_ids else 0)
+    print(f"[build] 검증 통과 — ABC {len(song_a)} + 채널 {ch_js_payload['total']:,} + 패드 {pad_total} = {len(song_a) + ch_js_payload['total'] + pad_total:,} (추천 채보 1편 별도)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

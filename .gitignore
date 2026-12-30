@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+pwa_*.png
+pwa_local_*.png
+icon_preview.png
+songs_backlog.json
+.DS_Store
