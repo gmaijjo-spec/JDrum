@@ -218,7 +218,7 @@ def main():
         check("검색 '멈추지말아요'(띄어쓰기 없음) → 98AsWOh-Nug 1건", len(r1) == 1 and r1[0]["id"] == "98AsWOh-Nug" and "멈추지 말아요" in r1[0]["title"], r1)
         cnt1 = pg.inner_text("#allCount")
         check("검색 결과 수 표시 3,348곡 중 1곡", "3,348곡 중 1곡 보기" in cnt1 and "멈추지말아요" in cnt1, cnt1)
-        check("미채보 98AsWOh-Nug 행에 회색 PDF 버튼", r1 and r1[0]["req"] and not r1[0]["on"] and r1[0]["pdf"] == "PDF", r1)
+        check("채보 완료 98AsWOh-Nug 행에 초록 PDF ✓ 버튼", r1 and r1[0]["on"] and not r1[0]["req"] and r1[0]["pdf"] == "PDF ✓", r1)
         pg.evaluate("document.querySelector('#pageList .row').scrollIntoView({block:'center'})")
         pg.wait_for_timeout(250)
         pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_search.png"), full_page=False)
@@ -234,14 +234,23 @@ def main():
         r4 = search_all("무당 멈추지")
         check("검색 '무당 멈추지'(낱말 AND) → 98AsWOh-Nug 1건", len(r4) == 1 and r4[0]["id"] == "98AsWOh-Nug", r4)
 
-        # 3-3) 회색 PDF 버튼 → 요청 문구 즉시 복사 + 하단 시트
+        # 3-2b) 채보 완료한 98AsWOh-Nug 초록 PDF ✓ → 악보 뷰어 (scores/98AsWOh-Nug.webp · 4쪽)
         search_all("멈추지말아요")
-        REQ_EXP = "JDrum 드럼악보 PDF 채보 요청: 멈추지 말아요 — 무당 (https://youtu.be/98AsWOh-Nug)"
-        pg.evaluate("document.querySelector('#pageList .row[data-id=\"98AsWOh-Nug\"] .chip.pdf.req').click()")
+        pg.evaluate("document.querySelector('#pageList .row[data-id=\"98AsWOh-Nug\"] .chip.pdf.on').click()")
+        pg.wait_for_timeout(500)
+        svm = pg.evaluate("""() => { const sv=document.getElementById('scoreViewer'); const img=sv.querySelector('img'); return {open: !sv.hidden, imgs: sv.querySelectorAll('img').length, src: img?img.getAttribute('src'):'', page: document.getElementById('svPage').textContent}; }""")
+        check("멈추지 말아요 PDF ✓ 악보 뷰어 열림 (4쪽)", svm["open"] and svm["imgs"] == 4 and svm["src"] == "scores/98AsWOh-Nug.webp" and svm["page"].startswith("1 / 4"), svm)
+        pg.evaluate("document.getElementById('svClose').click()")
+        pg.wait_for_timeout(200)
+
+        # 3-3) 회색 PDF 버튼 → 요청 문구 즉시 복사 + 하단 시트 (미채보 곡 8pxr-qce13U 바람아 멈추어다오)
+        search_all("바람아 멈추어다오")
+        REQ_EXP = "JDrum 드럼악보 PDF 채보 요청: 바람아 멈추어다오 — 이지연 (https://youtu.be/8pxr-qce13U)"
+        pg.evaluate("document.querySelector('#pageList .row[data-id=\"8pxr-qce13U\"] .chip.pdf.req').click()")
         pg.wait_for_timeout(600)
         sheet = pg.evaluate("""() => ({open: !document.getElementById('pdfSheet').hidden, scrim: !document.getElementById('pdfScrim').hidden, title: document.getElementById('pdfSheetTitle').textContent, msg: document.getElementById('pdfSheetMsg').textContent, stat: document.getElementById('pdfSheetStat').textContent, yt: document.getElementById('pdfYt').getAttribute('href'), tgt: document.getElementById('pdfYt').getAttribute('target'), rel: document.getElementById('pdfYt').getAttribute('rel'), copyBtn: document.getElementById('pdfCopy').textContent.trim(), closeBtn: document.getElementById('pdfClose').textContent.trim()})""")
-        check("PDF 요청 시트 열림 · 문구 정확", sheet["open"] and sheet["scrim"] and sheet["title"] == "멈추지 말아요" and sheet["msg"] == REQ_EXP, sheet)
-        check("PDF 요청 시트 직링크 https://youtu.be/98AsWOh-Nug", sheet["yt"] == "https://youtu.be/98AsWOh-Nug" and sheet["tgt"] == "_blank" and sheet["rel"] == "noopener", sheet)
+        check("PDF 요청 시트 열림 · 문구 정확", sheet["open"] and sheet["scrim"] and sheet["title"] == "바람아 멈추어다오" and sheet["msg"] == REQ_EXP, sheet)
+        check("PDF 요청 시트 직링크 https://youtu.be/8pxr-qce13U", sheet["yt"] == "https://youtu.be/8pxr-qce13U" and sheet["tgt"] == "_blank" and sheet["rel"] == "noopener", sheet)
         check("PDF 요청 시트 버튼(복사하기 · 닫기)과 상태 '복사됨'", sheet["copyBtn"] == "복사하기" and sheet["closeBtn"] == "닫기" and sheet["stat"] == "복사됨", sheet)
         clip1 = pg.evaluate("navigator.clipboard.readText().catch(e => 'ERR:' + e)")
         check("클릭 즉시 클립보드에 요청 문구 복사", clip1 == REQ_EXP, clip1)

@@ -369,6 +369,15 @@ TRANSCRIBED = {
         "pages": 4,
         "prefix": "scores/jlitkHABQ1I",
     },
+    # 단곡 (2026-12-31 사용자 요청) — 무당 "멈추지 말아요"
+    "98AsWOh-Nug": {
+        "title": "멈추지 말아요",
+        "artist": "무당",
+        "pdf": "documents/drum-standard/채보_멈추지말아요_98AsWOh-Nug_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 오버레이 전 시스템(1·6·10·14·18·22·26·30·34·38·42·46·50·54·58~60마디) 대조 · 전곡 완곡판 (A4 4쪽 · 60마디 · 15섹션 · 4마디 1줄 · ♩ = 70 · 라이드/하이햇 8분 · 60마디 페르마타 Fine)",
+        "pages": 4,
+        "prefix": "scores/98AsWOh-Nug",
+    },
 }
 
 
@@ -920,7 +929,9 @@ def main():
     assert len(req_btns) == exp_req, f"PDF 요청 버튼 속성 누락: {len(req_btns)} != {exp_req}"
     assert not [vid for vid, _t, a in req_btns if not a.strip()], "PDF 요청 버튼에 아티스트/채널명이 비어 있습니다"
     req_ids = [vid for vid, _t, _a in req_btns]
-    assert req_ids.count("98AsWOh-Nug") == 1, f"미채보 곡 98AsWOh-Nug 요청 버튼 수 {req_ids.count('98AsWOh-Nug')} != 1"
+    assert "98AsWOh-Nug" not in req_ids, "채보 완료한 98AsWOh-Nug에 회색 요청 버튼이 남아 있습니다"
+    assert 'data-vid="98AsWOh-Nug"' not in html_out
+    assert html_out.count('data-id="98AsWOh-Nug"') == 1
     assert all(vid not in TRANSCRIBED for vid in req_ids), "채보 완료 곡에 요청 버튼이 남아 있습니다"
     for vid in archive[0:3]:
         pass
