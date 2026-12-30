@@ -378,6 +378,16 @@ TRANSCRIBED = {
         "pages": 3,
         "prefix": "scores/98AsWOh-Nug",
     },
+    # CCM·찬양 (드럼을부탁해 김영만 채널 · rladudaks) — 사용자 JDrum PDF 요청 버튼으로 접수 (2026-12-31)
+    # 인쇄 악보 없는 실연 드럼캠 → 오디오 온셋 자기상관(♩≈108) · 자동 자막 구간 시각으로 135마디 구조 대조
+    "Ra_uCzyNRfE": {
+        "title": "빛으로 비추시네",
+        "artist": "만나워십",
+        "pdf": "documents/drum-standard/채보_빛으로비추시네_Ra_uCzyNRfE_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 인쇄 악보 없는 실연 드럼캠 — 연주/오디오 대조(온셋 자기상관 ♩≈108 · 4/4 · 자동 자막 구간 시각) · 전곡 완곡판 (A4 7쪽 · 135마디 · 10섹션 · 4마디 1줄 · G→A 후렴 하프타임 · 마디별 가사 큐)",
+        "pages": 7,
+        "prefix": "scores/Ra_uCzyNRfE",
+    },
 }
 
 # [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.

@@ -243,6 +243,17 @@ def main():
         pg.evaluate("document.getElementById('svClose').click()")
         pg.wait_for_timeout(200)
 
+        # 3-2c) 채보 완료한 Ra_uCzyNRfE(CCM·찬양 · 드럼을부탁해) 초록 PDF ✓ → 악보 뷰어 (scores/Ra_uCzyNRfE.webp · 7쪽)
+        r_ccm = search_all("빛으로비추시네")
+        r_ccm_hit = [x for x in r_ccm if x["id"] == "ch_Ra_uCzyNRfE"]
+        check("검색 '빛으로비추시네' → ch_Ra_uCzyNRfE 1건 · 초록 PDF ✓", len(r_ccm_hit) == 1 and r_ccm_hit[0]["on"] and r_ccm_hit[0]["pdf"] == "PDF ✓" and "만나워십" in r_ccm_hit[0]["title"] and all(x["on"] for x in r_ccm if x["id"] == "ch_Ra_uCzyNRfE"), r_ccm)
+        pg.evaluate("document.querySelector('#pageList .row[data-id=\"ch_Ra_uCzyNRfE\"] .chip.pdf.on').click()")
+        pg.wait_for_timeout(500)
+        svc = pg.evaluate("""() => { const sv=document.getElementById('scoreViewer'); const img=sv.querySelector('img'); return {open: !sv.hidden, imgs: sv.querySelectorAll('img').length, src: img?img.getAttribute('src'):'', page: document.getElementById('svPage').textContent}; }""")
+        check("빛으로 비추시네 PDF ✓ 악보 뷰어 열림 (7쪽)", svc["open"] and svc["imgs"] == 7 and svc["src"] == "scores/Ra_uCzyNRfE.webp" and svc["page"].startswith("1 / 7"), svc)
+        pg.evaluate("document.getElementById('svClose').click()")
+        pg.wait_for_timeout(200)
+
         # 3-3) 회색 PDF 버튼 → 요청 문구 즉시 복사 + 하단 시트 (미채보 곡 8pxr-qce13U 바람아 멈추어다오)
         search_all("바람아 멈추어다오")
         REQ_EXP = "JDrum 드럼악보 PDF 채보 요청: 바람아 멈추어다오 — 이지연 (https://youtu.be/8pxr-qce13U)"
