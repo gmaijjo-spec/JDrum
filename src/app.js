@@ -1211,6 +1211,11 @@
   }
 
   function pdfReqBtnHTML(vid, title, artist) {
+    if (window.JDRUM_SCORES && window.JDRUM_SCORES[vid]) {
+      // build_pwa.py 가 정적 버튼 수를 세므로 완료 버튼 클래스 문자열을 둘로 나눠 만든다
+      var adone = title + ' 드럼악보 PDF 바로 보기';
+      return '<button class="chip pdf ' + 'on" type="button" data-pdf="done" data-score-open="' + esc(vid) + '" aria-label="' + esc(adone) + '">PDF ✓</button>';
+    }
     var aria = title + ' 드럼악보 PDF 채보 요청 — 요청 문구 복사';
     return '<button class="chip pdf req" type="button" data-pdf="req" data-vid="' + esc(vid) + '" data-t="' + esc(title) + '" data-a="' + esc(artist) + '" aria-label="' + esc(aria) + '">PDF</button>';
   }
@@ -2184,6 +2189,127 @@
   /* ─────────── 미채보 곡 PDF 요청(복사) 시트 ───────────
      회색 'PDF' 버튼 → 요청 문구를 클립보드에 바로 복사하고 하단 시트를 연다.
      문구: JDrum 드럼악보 PDF 채보 요청: {곡 제목} — {아티스트 또는 채널명} (https://youtu.be/{videoId}) */
+  /* ─────────── GitHub Actions 자동 채보 (토큰을 저장한 기기 전용) ───────────
+     · 'jdrum_gh_pat' — Fine-grained GitHub PAT(gmaijjo-spec/JDrum · Actions: Read and write).
+       이 브라우저 localStorage 에만 저장한다. 코드·저장소·URL·복사 문구에 넣지 않는다.
+     · '⚡ 바로 채보 시작' → GitHub workflow_dispatch(transcribe.yml) → 실행 상태를 5~6초마다 확인.
+     · 'jdrum_gh_last' — 마지막 요청 {vid, t, runId, done} (시트를 닫았다 열어도 진행 상태 표시). */
+  var GH_PAT_KEY = 'jdrum_gh_pat';
+  var GH_LAST_KEY = 'jdrum_gh_last';
+  var GH_REPO = 'gmaijjo-spec/JDrum';
+  var GH_WORKFLOW = 'transcribe.yml';
+  var GH_API = 'https://api.github.com/repos/' + GH_REPO;
+  var autoVid = '', autoTitle = '', autoArtist = '', autoBusy = false, autoTimer = null;
+
+  function ghPat() { var v = lsGet(GH_PAT_KEY); return (v && v.length > 10) ? v : ''; }
+  function ghHeaders(pat) {
+    return { 'Authorization': 'Bearer ' + pat, 'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' };
+  }
+  function autoStat(msg) { var el = $('pdfAutoStat'); if (el) el.textContent = msg; }
+  function autoLast() { try { return JSON.parse(lsGet(GH_LAST_KEY) || 'null'); } catch (e) { return null; } }
+  function autoRunLink(runId) {
+    var a = $('pdfAutoRun'); if (!a) return;
+    a.setAttribute('href', runId ? ('https://github.com/' + GH_REPO + '/actions/runs/' + runId) : ('https://github.com/' + GH_REPO + '/actions'));
+    a.hidden = !runId;
+  }
+  function ghErrMsg(status) {
+    if (status === 401) return '토큰이 만료됐거나 잘못됐어요. 설정에서 새 토큰을 넣어 주세요.';
+    if (status === 403) return '권한이 없거나 요청 한도를 넘었어요 — 토큰의 Actions 권한(Read and write)을 확인해 주세요.';
+    if (status === 404) return '자동 채보 워크플로(transcribe.yml)나 저장소를 찾지 못했어요.';
+    if (status === 422) return '요청 값이 올바르지 않아요(영상 ID 등).';
+    return '요청 실패 (HTTP ' + status + ')';
+  }
+  function autoRefreshUI() {
+    var has = !!ghPat();
+    if ($('pdfAuto')) $('pdfAuto').hidden = !has;
+    if ($('pdfPatOpen')) $('pdfPatOpen').hidden = has;
+    if (has) { if ($('pdfPatBox')) $('pdfPatBox').hidden = true; autoRestore(); }
+    else { autoStat(''); autoRunLink(0); if ($('pdfAutoReload')) $('pdfAutoReload').hidden = true; }
+  }
+  function autoRestore() {
+    var last = autoLast();
+    if (!last || last.vid !== autoVid) { autoStat(''); autoRunLink(0); if ($('pdfAutoReload')) $('pdfAutoReload').hidden = true; return; }
+    if (Date.now() - last.t > 20 * 60 * 1000) { lsDel(GH_LAST_KEY); autoStat(''); autoRunLink(0); return; }
+    if (last.done) { autoRunLink(last.runId || 0); autoStat('완료! 새로고침을 누르면 PDF ✓ 로 바뀝니다.'); if ($('pdfAutoReload')) $('pdfAutoReload').hidden = false; return; }
+    if ($('pdfAutoReload')) $('pdfAutoReload').hidden = true;
+    if (last.runId) autoRunLink(last.runId); else autoRunLink(0);
+    autoStat('진행 상황 확인 중…');
+    autoPoll(last.t, last.runId || 0);
+  }
+  function autoDispatch() {
+    if (autoBusy) return;
+    var pat = ghPat(); if (!pat) { autoStat('토큰을 먼저 설정해 주세요.'); return; }
+    if (!autoVid) return;
+    autoBusy = true;
+    autoStat('요청 보내는 중…');
+    if ($('pdfAutoReload')) $('pdfAutoReload').hidden = true;
+    var startedAt = Date.now();
+    fetch(GH_API + '/actions/workflows/' + GH_WORKFLOW + '/dispatches', {
+      method: 'POST', headers: ghHeaders(pat),
+      body: JSON.stringify({ ref: 'main', inputs: { video_id: autoVid, title: autoTitle || '', artist: autoArtist || '', channel: '' } })
+    }).then(function (res) {
+      if (res.status === 204) {
+        lsSet(GH_LAST_KEY, JSON.stringify({ vid: autoVid, t: startedAt, runId: 0, done: false, title: autoTitle, artist: autoArtist }));
+        autoStat('채보 시작! 보통 2~4분 걸려요. 창을 닫아도 계속돼요.');
+        autoPoll(startedAt, 0);
+        return;
+      }
+      autoBusy = false;
+      autoStat(ghErrMsg(res.status));
+    }).catch(function () { autoBusy = false; autoStat('인터넷 연결을 확인해 주세요.'); });
+  }
+  function autoPoll(startedAt, runId) {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    if (!ghPat()) return;
+    var pat = ghPat();
+    fetch(GH_API + '/actions/workflows/' + GH_WORKFLOW + '/runs?event=workflow_dispatch&per_page=10', { headers: ghHeaders(pat) })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(function (data) {
+        var runs = (data && data.workflow_runs) || [], run = null;
+        for (var i = 0; i < runs.length; i++) {
+          var r = runs[i];
+          if (runId && r.id === runId) { run = r; break; }
+          if (!runId && r.created_at && Date.parse(r.created_at) >= startedAt - 60000) { run = r; break; }
+        }
+        if (!run) { autoStat('대기열에 들어가는 중…'); autoTimer = setTimeout(function () { autoPoll(startedAt, runId); }, 5000); return; }
+        var last = autoLast() || { vid: autoVid, t: startedAt };
+        last.runId = run.id; lsSet(GH_LAST_KEY, JSON.stringify(last));
+        autoRunLink(run.id);
+        if (run.status === 'completed') {
+          autoBusy = false;
+          if (run.conclusion === 'success') {
+            last.done = true; lsSet(GH_LAST_KEY, JSON.stringify(last));
+            autoStat('완료! 새로고침을 누르면 PDF ✓ 로 바뀝니다.');
+            if ($('pdfAutoReload')) $('pdfAutoReload').hidden = false;
+          } else {
+            lsDel(GH_LAST_KEY);
+            autoStat('채보에 실패했어요 (' + (run.conclusion || '실패') + '). 진행 상황 보기에서 로그를 확인해 주세요.');
+          }
+          return;
+        }
+        if (run.status === 'in_progress') autoStat('채보 중… (Gemini 분석 → PDF → 앱 반영, 보통 2~4분)');
+        else autoStat('차례를 기다리는 중…');
+        autoTimer = setTimeout(function () { autoPoll(startedAt, run.id); }, run.status === 'in_progress' ? 6000 : 5000);
+      }).catch(function () { autoTimer = setTimeout(function () { autoPoll(startedAt, runId); }, 8000); });
+  }
+  function saveGhPat() {
+    var inp = $('pdfPatInput'); var v = (inp ? inp.value : '').trim();
+    if (!/^(github_pat_|ghp_|gho_|ghu_|ghs_)[A-Za-z0-9_]+$/.test(v) || v.length < 20) { autoStat('토큰 형식이 아니에요 (github_pat_…).'); return; }
+    lsSet(GH_PAT_KEY, v);
+    if (inp) inp.value = '';
+    if ($('pdfPatBox')) $('pdfPatBox').hidden = true;
+    autoRefreshUI();
+    autoStat('토큰 저장 완료 — 이 기기에만 저장됐어요.');
+  }
+  function clearGhPat() {
+    lsDel(GH_PAT_KEY); lsDel(GH_LAST_KEY);
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    autoBusy = false;
+    if ($('pdfPatBox')) $('pdfPatBox').hidden = true;
+    autoRefreshUI();
+  }
+
   var pdfReqText = '';
   function pdfReqStatus(msg) { var el = $('pdfSheetStat'); if (el) el.textContent = msg; }
   function pdfReqCopy() {
@@ -2196,6 +2322,8 @@
     var title = btn.getAttribute('data-t') || '';
     var artist = btn.getAttribute('data-a') || '';
     if (!vid) return;
+    autoVid = vid; autoTitle = title; autoArtist = artist;
+    if ($('pdfAutoReload')) $('pdfAutoReload').hidden = true;
     pdfReqText = 'JDrum 드럼악보 PDF 채보 요청: ' + title + ' — ' + artist + ' (https://youtu.be/' + vid + ')';
     $('pdfSheetTitle').textContent = title || '제목 없음';
     $('pdfSheetMeta').textContent = artist ? (artist + ' · PDF 채보 요청') : 'PDF 채보 요청';
@@ -2210,6 +2338,7 @@
     $('pdfSheet').hidden = false;
     document.body.classList.add('sheetopen');
     try { $('pdfCopy').focus({ preventScroll: true }); } catch (e) {}
+    autoRefreshUI();
     // 버튼을 누른 그 자리에서 바로 복사 시도
     pdfReqCopy();
   }
@@ -2796,6 +2925,13 @@
     $('pdfScrim').addEventListener('click', closePdfReqSheet);
     $('pdfCopy').addEventListener('click', pdfReqCopy);
     $('pdfSheetMsg').addEventListener('click', pdfReqCopy);
+    // GitHub Actions 자동 채보 (토큰을 저장한 기기 전용)
+    if ($('pdfAutoGo')) $('pdfAutoGo').addEventListener('click', autoDispatch);
+    if ($('pdfAutoClear')) $('pdfAutoClear').addEventListener('click', clearGhPat);
+    if ($('pdfAutoReload')) $('pdfAutoReload').addEventListener('click', function () { location.reload(); });
+    if ($('pdfPatOpen')) $('pdfPatOpen').addEventListener('click', function () { $('pdfPatBox').hidden = false; try { $('pdfPatInput').focus(); } catch (e) {} });
+    if ($('pdfPatCancel')) $('pdfPatCancel').addEventListener('click', function () { $('pdfPatBox').hidden = true; });
+    if ($('pdfPatSave')) $('pdfPatSave').addEventListener('click', saveGhPat);
 
     // 풀스크린 악보 뷰어 모달
     $('svClose').addEventListener('click', closeScoreViewer);

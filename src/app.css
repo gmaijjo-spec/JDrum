@@ -758,3 +758,20 @@ a.mtitle:active{opacity:.6}
 a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--faint)}
 .foot{margin:28px 4px 0;padding:14px 0 6px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--quiet);text-align:center;word-break:keep-all}
 .svcredit{margin:0;font-size:12px;color:var(--quiet);text-align:center;line-height:1.45}
+
+/* [jdrum-actions] 자동 채보 상자 — PDF 요청 시트 안, 토큰을 저장한 기기에서만 표시 */
+.autobox{margin-top:12px;padding:12px;border-radius:14px;background:var(--fill);display:grid;gap:8px}
+.autobox[hidden]{display:none}
+.autobox .sheetkicker{margin:0}
+.autogo{width:100%;min-height:48px}
+.autostat{margin:0;font-size:13px;line-height:1.5;color:var(--text);word-break:keep-all;min-height:1em}
+.autostat:empty{display:none}
+.autoacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.autoacts .btn{width:100%}
+.autoacts .btn[hidden]{display:none}
+.linkbtn{margin:10px auto 0;display:block;background:none;border:0;padding:6px 8px;font:600 12.5px/1.2 Pretendard,system-ui,sans-serif;color:var(--quiet);text-decoration:underline;cursor:pointer;min-height:32px}
+.linkbtn[hidden]{display:none}
+.autoset{margin-top:8px;padding:12px;border-radius:14px;background:var(--fill);display:grid;gap:8px}
+.autoset[hidden]{display:none}
+.autolab{font-size:12.5px;font-weight:700;color:var(--quiet)}
+.autoinput{width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:600 14px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}

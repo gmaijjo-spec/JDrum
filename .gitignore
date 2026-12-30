@@ -5,3 +5,4 @@ pwa_local_*.png
 icon_preview.png
 songs_backlog.json
 .DS_Store
+build/

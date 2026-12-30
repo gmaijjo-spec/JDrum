@@ -497,6 +497,27 @@
     <button class="btn primary" id="pdfCopy" type="button">복사하기</button>
     <a class="btn" id="pdfYt" href="https://youtu.be/" target="_blank" rel="noopener">유튜브에서 열기</a>
   </div>
+  <!-- GitHub Actions 자동 채보 (토큰을 이 기기에 저장한 사람에게만 보임) -->
+  <div class="autobox" id="pdfAuto" hidden>
+    <p class="sheetkicker">자동 채보 · GitHub Actions</p>
+    <button class="btn primary autogo" id="pdfAutoGo" type="button">⚡ 바로 채보 시작</button>
+    <p class="autostat" id="pdfAutoStat" aria-live="polite"></p>
+    <button class="btn primary" id="pdfAutoReload" type="button" hidden>새로고침 — PDF ✓ 확인</button>
+    <div class="autoacts">
+      <a class="btn" id="pdfAutoRun" href="https://github.com/gmaijjo-spec/JDrum/actions" target="_blank" rel="noopener" hidden>진행 상황 보기</a>
+      <button class="btn" id="pdfAutoClear" type="button">토큰 지우기</button>
+    </div>
+  </div>
+  <button class="linkbtn" id="pdfPatOpen" type="button">자동 채보 설정</button>
+  <div class="autoset" id="pdfPatBox" hidden>
+    <label class="autolab" for="pdfPatInput">GitHub 토큰 (이 휴대폰에만 저장)</label>
+    <input class="autoinput" id="pdfPatInput" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+    <div class="autoacts">
+      <button class="btn primary" id="pdfPatSave" type="button">저장</button>
+      <button class="btn" id="pdfPatCancel" type="button">취소</button>
+    </div>
+    <p class="hint">토큰은 이 브라우저(localStorage)에만 저장되고, GitHub Actions 요청 외에는 어디에도 보내지 않아요. 언제든 지울 수 있어요.</p>
+  </div>
   <p class="hint">곡명·채널·유튜브 주소가 복사됩니다. 채팅이나 메모에 붙여 넣어 채보를 요청하세요.</p>
   <button class="btn close" id="pdfClose" type="button">닫기</button>
 </section>

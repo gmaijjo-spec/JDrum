@@ -1,0 +1,6918 @@
+{
+ "updated_at": "2026-12-30",
+ "title": "전 세계 패드·스네어 연습 유튜브 영상 데이터",
+ "source": "YouTube 검색(yt-dlp flat) + oEmbed(oEmbed 200) + 썸네일 + 자동 프레임(hq1~3) 직접 확인",
+ "referenceVideo": {
+  "videoId": "47adS7JIj4c",
+  "url": "https://youtu.be/47adS7JIj4c",
+  "title": "Snare rhythm workout #rhythm #drummer #practicepad",
+  "channel": "Sight Read Drums",
+  "channelHandle": "@SightReadDrums",
+  "match_grade": "exact_workout",
+  "verified": "oEmbed 200 + 썸네일·자동프레임에서 16분음표 악보·R/L 스티킹·♩=75 BPM 확인"
+ },
+ "counts": {
+  "total": 196,
+  "byLanguage": {
+   "KO": 37,
+   "EN": 98,
+   "JA": 25,
+   "ES": 14,
+   "OTHER": 22
+  },
+  "byLanguageDetail": {
+   "KO": 37,
+   "EN": 98,
+   "JA": 25,
+   "ES": 14,
+   "FR": 6,
+   "ZH": 6,
+   "IT": 3,
+   "DE": 4,
+   "PT": 3
+  },
+  "byMatchGrade": {
+   "exact_workout": 126,
+   "playalong_rudiment": 23,
+   "structured_lesson": 47
+  },
+  "byCategory": {
+   "warm_up": 27,
+   "rhythm_reading": 61,
+   "speed_endurance": 35,
+   "rudiment": 55,
+   "accent_flam": 18
+  },
+  "byType": {
+   "workout": 67,
+   "playalong": 56,
+   "rudiment": 13,
+   "lesson": 50,
+   "shorts": 10
+  },
+  "byDifficulty": {
+   "beginner": 108,
+   "intermediate": 86,
+   "advanced": 2
+  },
+  "exactWorkoutRatioPct": 64.3,
+  "byLanguageMatchGrade": {
+   "KO": {
+    "exact_workout": 21,
+    "playalong_rudiment": 8,
+    "structured_lesson": 8
+   },
+   "EN": {
+    "exact_workout": 77,
+    "playalong_rudiment": 3,
+    "structured_lesson": 18
+   },
+   "JA": {
+    "exact_workout": 16,
+    "playalong_rudiment": 6,
+    "structured_lesson": 3
+   },
+   "ES": {
+    "exact_workout": 6,
+    "playalong_rudiment": 4,
+    "structured_lesson": 4
+   },
+   "FR": {
+    "exact_workout": 1,
+    "playalong_rudiment": 2,
+    "structured_lesson": 3
+   },
+   "ZH": {
+    "exact_workout": 4,
+    "structured_lesson": 2
+   },
+   "IT": {
+    "exact_workout": 1,
+    "structured_lesson": 2
+   },
+   "DE": {
+    "structured_lesson": 4
+   },
+   "PT": {
+    "structured_lesson": 3
+   }
+  },
+  "onscreenVerification": {
+   "all": {
+    "subset": 196,
+    "notationOnScreen": 134,
+    "stickingOnScreen": 80,
+    "bpmOnScreen": 88,
+    "notationAndSticking": 76,
+    "notationStickingAndBpm": 43
+   },
+   "exactWorkout": {
+    "subset": 126,
+    "notationOnScreen": 126,
+    "stickingOnScreen": 76,
+    "bpmOnScreen": 72,
+    "notationAndSticking": 76,
+    "notationStickingAndBpm": 43
+   },
+   "allThreeBothNotationStickingPct": 38.8,
+   "allThreeNotationStickingBpmPct": 21.9
+  }
+ },
+ "verificationNote": "verified.oembed=YouTube oEmbed API 200 응답, verified.thumbnail=썸네일(hqdefault) 200 확인, verified.frameSample=자동 프레임(hq1~3) 200 확인. onscreen_verified는 썸네일·자동 프레임 표본에서 직접 눈으로 확인한 값이며, false는 '표본에서 확인되지 않음'이지 영상 전체에 없다는 뜻은 아니다.",
+ "gradeLegend": {
+  "exact_workout": "화면에 악보/스티킹/BPM이 나오며 바로 따라 치는 패드·스네어 워크아웃·시창 플레이어롱",
+  "playalong_rudiment": "BPM/카운트인에 맞춰 루디먼트·스트로크를 반복 따라 치는 패드 연습(악보 오버레이 미확인)",
+  "structured_lesson": "핵심 패드 연습 패턴·루디먼트를 악보/시범 중심으로 다루는 레슨"
+ },
+ "channels": [
+  {
+   "name": "Sight Read Drums",
+   "handle": "@SightReadDrums",
+   "url": "https://www.youtube.com/@SightReadDrums",
+   "primaryLanguage": "EN",
+   "videoCount": 58,
+   "exactWorkoutCount": 58,
+   "sampleVideoId": "47adS7JIj4c"
+  },
+  {
+   "name": "최요한 드럼 스튜디오",
+   "handle": "@yyohanchoi",
+   "url": "https://www.youtube.com/@yyohanchoi",
+   "primaryLanguage": "KO",
+   "videoCount": 6,
+   "exactWorkoutCount": 6,
+   "sampleVideoId": "Pbjnx6CRYmw"
+  },
+  {
+   "name": "Vic Firth",
+   "handle": "@VicFirthCompany",
+   "url": "https://www.youtube.com/@VicFirthCompany",
+   "primaryLanguage": "EN",
+   "videoCount": 6,
+   "exactWorkoutCount": 4,
+   "sampleVideoId": "KjpGoOq-0gc"
+  },
+  {
+   "name": "드럼신 DrumShin",
+   "handle": "@drumshin_",
+   "url": "https://www.youtube.com/@drumshin_",
+   "primaryLanguage": "KO",
+   "videoCount": 5,
+   "exactWorkoutCount": 2,
+   "sampleVideoId": "rzT4q_2vDiA"
+  },
+  {
+   "name": "시온뮤직 드럼",
+   "handle": "@XionmusicDrum",
+   "url": "https://www.youtube.com/@XionmusicDrum",
+   "primaryLanguage": "KO",
+   "videoCount": 5,
+   "exactWorkoutCount": 5,
+   "sampleVideoId": "dsC2DgX3p3o"
+  },
+  {
+   "name": "Drumeo",
+   "handle": "@DrumeoOfficial",
+   "url": "https://www.youtube.com/@DrumeoOfficial",
+   "primaryLanguage": "EN",
+   "videoCount": 5,
+   "exactWorkoutCount": 2,
+   "sampleVideoId": "Du31MCIlYO0"
+  },
+  {
+   "name": "Gridmic – Rhythm Reading & Drum Lessons",
+   "handle": "@gridmic-readmusic",
+   "url": "https://www.youtube.com/@gridmic-readmusic",
+   "primaryLanguage": "EN",
+   "videoCount": 4,
+   "exactWorkoutCount": 4,
+   "sampleVideoId": "DfcUActQ3hs"
+  },
+  {
+   "name": "Drum Practice Academy - Drum Lessons, Play Alongs",
+   "handle": "@drumpracticeacademy-drumle3014",
+   "url": "https://www.youtube.com/@drumpracticeacademy-drumle3014",
+   "primaryLanguage": "EN",
+   "videoCount": 4,
+   "exactWorkoutCount": 4,
+   "sampleVideoId": "3SuG2SqinGI"
+  },
+  {
+   "name": "森谷ドラムスクールYouTube校",
+   "handle": "@moritani-drum",
+   "url": "https://www.youtube.com/@moritani-drum",
+   "primaryLanguage": "JA",
+   "videoCount": 4,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "dsczPF_fUn8"
+  },
+  {
+   "name": "yamaguchi ryushiro",
+   "handle": "@yamaguchiryushiro3785",
+   "url": "https://www.youtube.com/@yamaguchiryushiro3785",
+   "primaryLanguage": "JA",
+   "videoCount": 4,
+   "exactWorkoutCount": 2,
+   "sampleVideoId": "d0TLprY_G50"
+  },
+  {
+   "name": "みっきーのドラム教室",
+   "handle": "@MickeyHigashi",
+   "url": "https://www.youtube.com/@MickeyHigashi",
+   "primaryLanguage": "JA",
+   "videoCount": 4,
+   "exactWorkoutCount": 4,
+   "sampleVideoId": "qfETuWQ8x1o"
+  },
+  {
+   "name": "Rob Brown",
+   "handle": "@RobBeatdownBrown",
+   "url": "https://www.youtube.com/@RobBeatdownBrown",
+   "primaryLanguage": "EN",
+   "videoCount": 4,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "4Be-faiREtk"
+  },
+  {
+   "name": "suonarelabatteria",
+   "handle": "@suonarelabatteria",
+   "url": "https://www.youtube.com/@suonarelabatteria",
+   "primaryLanguage": "IT",
+   "videoCount": 3,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "vDsWpJREJwQ"
+  },
+  {
+   "name": "Ale Sifuentes",
+   "handle": "@AleSifuentes",
+   "url": "https://www.youtube.com/@AleSifuentes",
+   "primaryLanguage": "ES",
+   "videoCount": 3,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "JA2tIBYvVOQ"
+  },
+  {
+   "name": "노원 웨일루브실용음악학원",
+   "handle": "@웨일루브실용음악학원",
+   "url": "https://www.youtube.com/@웨일루브실용음악학원",
+   "primaryLanguage": "KO",
+   "videoCount": 2,
+   "exactWorkoutCount": 2,
+   "sampleVideoId": "XOtAuqOi1fc"
+  },
+  {
+   "name": "Drum Lifestyle",
+   "handle": "@DrumLifestyle",
+   "url": "https://www.youtube.com/@DrumLifestyle",
+   "primaryLanguage": "EN",
+   "videoCount": 2,
+   "exactWorkoutCount": 2,
+   "sampleVideoId": "A4QjMCInCU8"
+  },
+  {
+   "name": "YUKA FUKAYA",
+   "handle": "@yukafukaya",
+   "url": "https://www.youtube.com/@yukafukaya",
+   "primaryLanguage": "JA",
+   "videoCount": 2,
+   "exactWorkoutCount": 2,
+   "sampleVideoId": "oJTqGFd1cBA"
+  },
+  {
+   "name": "松岡健 - ドラムレッスン専門チャンネル",
+   "handle": "@Drum_School",
+   "url": "https://www.youtube.com/@Drum_School",
+   "primaryLanguage": "JA",
+   "videoCount": 2,
+   "exactWorkoutCount": 2,
+   "sampleVideoId": "UpNwMYvYOGk"
+  },
+  {
+   "name": "Felipe AG Drums",
+   "handle": "@FelipeagDrums",
+   "url": "https://www.youtube.com/@FelipeagDrums",
+   "primaryLanguage": "ES",
+   "videoCount": 2,
+   "exactWorkoutCount": 2,
+   "sampleVideoId": "s16-DVPkAg0"
+  },
+  {
+   "name": "Lluís Set",
+   "handle": "@Lluisethandpan",
+   "url": "https://www.youtube.com/@Lluisethandpan",
+   "primaryLanguage": "ES",
+   "videoCount": 2,
+   "exactWorkoutCount": 2,
+   "sampleVideoId": "EDvzWp1Sozs"
+  },
+  {
+   "name": "황선욱 SunukHwang",
+   "handle": "@sunukhwang6725",
+   "url": "https://www.youtube.com/@sunukhwang6725",
+   "primaryLanguage": "KO",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "Wu_tJbt3dLk"
+  },
+  {
+   "name": "Rei 令 ドラム教室スクルド",
+   "handle": "@drumsklud",
+   "url": "https://www.youtube.com/@drumsklud",
+   "primaryLanguage": "JA",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "qaJEO8NECFc"
+  },
+  {
+   "name": "Zebendrums",
+   "handle": "@Zebendrums",
+   "url": "https://www.youtube.com/@Zebendrums",
+   "primaryLanguage": "ES",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "NwNMLimj2Uw"
+  },
+  {
+   "name": "쿵푸드럼",
+   "handle": "@kungfudrumlesson",
+   "url": "https://www.youtube.com/@kungfudrumlesson",
+   "primaryLanguage": "KO",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "9GHue78JAxI"
+  },
+  {
+   "name": "JINO DRUMSTUDIO",
+   "handle": "@JINODRUMSTUDIO",
+   "url": "https://www.youtube.com/@JINODRUMSTUDIO",
+   "primaryLanguage": "KO",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "Hpfb8uthsDQ"
+  },
+  {
+   "name": "Mike Johnston",
+   "handle": "@mikeslessons",
+   "url": "https://www.youtube.com/@mikeslessons",
+   "primaryLanguage": "EN",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "wpKo25s9Ic8"
+  },
+  {
+   "name": "Stephen Taylor",
+   "handle": "@StephenTaylorDrums",
+   "url": "https://www.youtube.com/@StephenTaylorDrums",
+   "primaryLanguage": "EN",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "mfTJjp_ieVg"
+  },
+  {
+   "name": "Drum Beats Online",
+   "handle": "@DrumBeatsOnline",
+   "url": "https://www.youtube.com/@DrumBeatsOnline",
+   "primaryLanguage": "EN",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "h5SQQMcAu0Y"
+  },
+  {
+   "name": "bjorndrums (Bjorn Mendizabal Hansen)",
+   "handle": "@bjornmendizabaldrums",
+   "url": "https://www.youtube.com/@bjornmendizabaldrums",
+   "primaryLanguage": "ES",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "kx2nislTjT8"
+  },
+  {
+   "name": "Schlagzeugunterricht Robert Fischer",
+   "handle": "@SchlagzeugunterrichtRbrtFschr",
+   "url": "https://www.youtube.com/@SchlagzeugunterrichtRbrtFschr",
+   "primaryLanguage": "DE",
+   "videoCount": 2,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "8xW7UivSrI4"
+  },
+  {
+   "name": "Drum School_DruMason",
+   "handle": "@DrumSchoolDrumason",
+   "url": "https://www.youtube.com/@DrumSchoolDrumason",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "agfu_XY6alw"
+  },
+  {
+   "name": "랑스뮤직 Rang's Music",
+   "handle": "@rangsmusic2180",
+   "url": "https://www.youtube.com/@rangsmusic2180",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "mpZvorJ4aXs"
+  },
+  {
+   "name": "드럼업",
+   "handle": "@drumup_kr",
+   "url": "https://www.youtube.com/@drumup_kr",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "Vvm-js6MgPg"
+  },
+  {
+   "name": "Kim Ji Hoon",
+   "handle": "@kimjihoon5974",
+   "url": "https://www.youtube.com/@kimjihoon5974",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "DkMqzkYVh1o"
+  },
+  {
+   "name": "J Feel",
+   "handle": "@J_Feel",
+   "url": "https://www.youtube.com/@J_Feel",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "qQ-Qb_tPXy4"
+  },
+  {
+   "name": "Hyunsu Kim",
+   "handle": "@HyunsuKim",
+   "url": "https://www.youtube.com/@HyunsuKim",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "7ulDHUuucB4"
+  },
+  {
+   "name": "Austin Burcham",
+   "handle": "@abbdrums",
+   "url": "https://www.youtube.com/@abbdrums",
+   "primaryLanguage": "EN",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "U84h9mtdgig"
+  },
+  {
+   "name": "Emmanuelle Caplette",
+   "handle": "@EmmanuelleCaplette",
+   "url": "https://www.youtube.com/@EmmanuelleCaplette",
+   "primaryLanguage": "EN",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "Mw_TqUnD5AA"
+  },
+  {
+   "name": "Stacy McMillan",
+   "handle": "@caliskaterdrummer",
+   "url": "https://www.youtube.com/@caliskaterdrummer",
+   "primaryLanguage": "EN",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "bCsuQMjCytg"
+  },
+  {
+   "name": "おうちりずむ",
+   "handle": "@ouchirhythm",
+   "url": "https://www.youtube.com/@ouchirhythm",
+   "primaryLanguage": "JA",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "1nWCJnPKYuI"
+  },
+  {
+   "name": "打楽器練習の部屋",
+   "handle": "@PercussionPracticeAndPlay",
+   "url": "https://www.youtube.com/@PercussionPracticeAndPlay",
+   "primaryLanguage": "JA",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "2Qgx3C4_yck"
+  },
+  {
+   "name": "ヴェイルスパイア",
+   "handle": "@kaitosmusic2323",
+   "url": "https://www.youtube.com/@kaitosmusic2323",
+   "primaryLanguage": "JA",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "GgERgMt4NFo"
+  },
+  {
+   "name": "大野たっつん達哉 【GrooVVthドラムスクール】",
+   "handle": "@GrooVVth",
+   "url": "https://www.youtube.com/@GrooVVth",
+   "primaryLanguage": "JA",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "CR8ZMgFrOiE"
+  },
+  {
+   "name": "にのまいが真面目にドラムをレッスンするチャンネル",
+   "handle": "@ninomai_lesson",
+   "url": "https://www.youtube.com/@ninomai_lesson",
+   "primaryLanguage": "JA",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "dZy4JfISzXk"
+  },
+  {
+   "name": "Diana Llerena",
+   "handle": "@DianaLlerenaV",
+   "url": "https://www.youtube.com/@DianaLlerenaV",
+   "primaryLanguage": "ES",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "TM7oLxVThI0"
+  },
+  {
+   "name": "MUSICALE",
+   "handle": "@MUSICALEPIANO",
+   "url": "https://www.youtube.com/@MUSICALEPIANO",
+   "primaryLanguage": "ES",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "JBm_aKPQpyY"
+  },
+  {
+   "name": "Julien Bonamy",
+   "handle": "@JulienBonamy",
+   "url": "https://www.youtube.com/@JulienBonamy",
+   "primaryLanguage": "FR",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "czcWBEqqTP4"
+  },
+  {
+   "name": "Shiqi Zhong, New York Percussionist",
+   "handle": "@shiqi-music",
+   "url": "https://www.youtube.com/@shiqi-music",
+   "primaryLanguage": "ZH",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "6lKNpFyXJyk"
+  },
+  {
+   "name": "家裡沒鼓要練什麼 爵士鼓教學 rudiments打點分享   ",
+   "handle": "@rudiments7972",
+   "url": "https://www.youtube.com/@rudiments7972",
+   "primaryLanguage": "ZH",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "_Ua4VIttkR0"
+  },
+  {
+   "name": "Good Sheet Music – Drums",
+   "handle": "@drum-sheet-music",
+   "url": "https://www.youtube.com/@drum-sheet-music",
+   "primaryLanguage": "ZH",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "oUGhz_IiqZw"
+  },
+  {
+   "name": "王秋晨",
+   "handle": "@QiuchenWang.",
+   "url": "https://www.youtube.com/@QiuchenWang.",
+   "primaryLanguage": "ZH",
+   "videoCount": 1,
+   "exactWorkoutCount": 1,
+   "sampleVideoId": "96A3V_d0kzo"
+  },
+  {
+   "name": "드럼공방",
+   "handle": "@드럼공방",
+   "url": "https://www.youtube.com/@드럼공방",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "18qLi8-m5IM"
+  },
+  {
+   "name": "신동엽의드럼터치",
+   "handle": "@drumtouchkorea",
+   "url": "https://www.youtube.com/@drumtouchkorea",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "LR0Y-lPdfUA"
+  },
+  {
+   "name": "드러머 유진 Drummer Yoojin",
+   "handle": "@Drummeryoojin",
+   "url": "https://www.youtube.com/@Drummeryoojin",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "HhGfr_D91AE"
+  },
+  {
+   "name": "DrumTime",
+   "handle": "@drumtime",
+   "url": "https://www.youtube.com/@drumtime",
+   "primaryLanguage": "FR",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "2PmpZuN-k-s"
+  },
+  {
+   "name": "Kevo Gillespie - Tutos et covers de batterie.",
+   "handle": "@KevoDrumsGillespie",
+   "url": "https://www.youtube.com/@KevoDrumsGillespie",
+   "primaryLanguage": "FR",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "lW0Jy4CIPoY"
+  },
+  {
+   "name": "탁선생의 쿵치타치 : 드럼기초레슨",
+   "handle": "@legendofdrum",
+   "url": "https://www.youtube.com/@legendofdrum",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "S2_P3MSY1pk"
+  },
+  {
+   "name": "DRUMMATE",
+   "handle": "@Drummate",
+   "url": "https://www.youtube.com/@Drummate",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "vH_YkdBAuEs"
+  },
+  {
+   "name": "도이 ",
+   "handle": "@도이드럼",
+   "url": "https://www.youtube.com/@도이드럼",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "lzjjT5IbERo"
+  },
+  {
+   "name": "KiBum Shin신기범 (K.B_Shin)",
+   "handle": "@KiBumShin12",
+   "url": "https://www.youtube.com/@KiBumShin12",
+   "primaryLanguage": "KO",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "Sa__qtM_qFQ"
+  },
+  {
+   "name": "jaredfalk",
+   "handle": "@jaredfalk",
+   "url": "https://www.youtube.com/@jaredfalk",
+   "primaryLanguage": "EN",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "eQV3ZZUjc8Q"
+  },
+  {
+   "name": "Jack Oliver",
+   "handle": "@jackoliverdrums",
+   "url": "https://www.youtube.com/@jackoliverdrums",
+   "primaryLanguage": "EN",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "S55Ta5r6Dv0"
+  },
+  {
+   "name": "Jeff Randall",
+   "handle": "@JeffRandallDrumming",
+   "url": "https://www.youtube.com/@JeffRandallDrumming",
+   "primaryLanguage": "EN",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "6tSlTNHYogk"
+  },
+  {
+   "name": "Daily Drum Lesson",
+   "handle": "@DailyDrumLesson",
+   "url": "https://www.youtube.com/@DailyDrumLesson",
+   "primaryLanguage": "EN",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "WSC7iujjg_o"
+  },
+  {
+   "name": "Freestyle Rudiments",
+   "handle": "@FreestyleRudiments",
+   "url": "https://www.youtube.com/@FreestyleRudiments",
+   "primaryLanguage": "EN",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "MrLtcJtXoZ8"
+  },
+  {
+   "name": "Dimitri Fantini",
+   "handle": "@DimitriFantini",
+   "url": "https://www.youtube.com/@DimitriFantini",
+   "primaryLanguage": "EN",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "wUSPBp4rp18"
+  },
+  {
+   "name": "PichuDrummer",
+   "handle": "@PichuDrummer",
+   "url": "https://www.youtube.com/@PichuDrummer",
+   "primaryLanguage": "ES",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "za-YiV7Qepo"
+  },
+  {
+   "name": "黒田和良【学校では教えてくれない音楽のちゃんねる】",
+   "handle": "@Kuroda",
+   "url": "https://www.youtube.com/@Kuroda",
+   "primaryLanguage": "JA",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "QD2U-3uvtkg"
+  },
+  {
+   "name": "StudioLiteドラム教室",
+   "handle": "@スタジオライトドラム教室",
+   "url": "https://www.youtube.com/@スタジオライトドラム教室",
+   "primaryLanguage": "JA",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "5KsQnhVtYnk"
+  },
+  {
+   "name": "A Vos Baguettes",
+   "handle": "@a_vos_baguettes",
+   "url": "https://www.youtube.com/@a_vos_baguettes",
+   "primaryLanguage": "FR",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "zfdcdhbkBKE"
+  },
+  {
+   "name": "Académie Puchol - Serge Puchol",
+   "handle": "@AcadémiePuchol-SergePuchol",
+   "url": "https://www.youtube.com/@AcadémiePuchol-SergePuchol",
+   "primaryLanguage": "FR",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "SJaZAHLJpwQ"
+  },
+  {
+   "name": "Apprendre La Batterie.com",
+   "handle": "@Apprendrelabatterieenligne",
+   "url": "https://www.youtube.com/@Apprendrelabatterieenligne",
+   "primaryLanguage": "FR",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "qKnRiJ4MFac"
+  },
+  {
+   "name": "STICKTRICKS",
+   "handle": "@SticktricksDe",
+   "url": "https://www.youtube.com/@SticktricksDe",
+   "primaryLanguage": "DE",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "-oC6i6hHK44"
+  },
+  {
+   "name": "Dustin Sander Schlagzeugcoach",
+   "handle": "@dustinsanderschlagzeugcoach",
+   "url": "https://www.youtube.com/@dustinsanderschlagzeugcoach",
+   "primaryLanguage": "DE",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "vv2Ly27p2cs"
+  },
+  {
+   "name": "Jemi x 簡 ‧ 鼓",
+   "handle": "@DrummerJemi",
+   "url": "https://www.youtube.com/@DrummerJemi",
+   "primaryLanguage": "ZH",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "-CoLqmq5v9M"
+  },
+  {
+   "name": "JDAC. 爵士鼓學校",
+   "handle": "@JDAC",
+   "url": "https://www.youtube.com/@JDAC",
+   "primaryLanguage": "ZH",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "1LcQ3pmN5o0"
+  },
+  {
+   "name": "Marques Galles DrumCamp",
+   "handle": "@marques_galles",
+   "url": "https://www.youtube.com/@marques_galles",
+   "primaryLanguage": "PT",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "byxBqk5vdqE"
+  },
+  {
+   "name": "Tocando Bateria do Zero",
+   "handle": "@TocandoBateriadoZero",
+   "url": "https://www.youtube.com/@TocandoBateriadoZero",
+   "primaryLanguage": "PT",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "Ei_9uiSMsag"
+  },
+  {
+   "name": "Pedro Tinello",
+   "handle": "@pedrotinello",
+   "url": "https://www.youtube.com/@pedrotinello",
+   "primaryLanguage": "PT",
+   "videoCount": 1,
+   "exactWorkoutCount": 0,
+   "sampleVideoId": "I-ZdfX_nrV4"
+  }
+ ],
+ "videos": [
+  {
+   "videoId": "Pbjnx6CRYmw",
+   "url": "https://youtu.be/Pbjnx6CRYmw",
+   "title": "하루 10분 드럼 패드 연습 / 8,16분 음표",
+   "channel": "최요한 드럼 스튜디오",
+   "channelHandle": "@yyohanchoi",
+   "channelUrl": "https://www.youtube.com/@yyohanchoi",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "10:34",
+   "durationSec": 634,
+   "viewCount": 473406,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "H26uWbnCI-s",
+   "url": "https://youtu.be/H26uWbnCI-s",
+   "title": "하루 10분 드럼 패드 연습 / 16분 음표",
+   "channel": "최요한 드럼 스튜디오",
+   "channelHandle": "@yyohanchoi",
+   "channelUrl": "https://www.youtube.com/@yyohanchoi",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "10:34",
+   "durationSec": 634,
+   "viewCount": 136423,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "pvZ6hL7UvnY",
+   "url": "https://youtu.be/pvZ6hL7UvnY",
+   "title": "하루 10분 드럼 패드 연습 / 더블 스트로크 / 8,16분 음표",
+   "channel": "최요한 드럼 스튜디오",
+   "channelHandle": "@yyohanchoi",
+   "channelUrl": "https://www.youtube.com/@yyohanchoi",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "10:05",
+   "durationSec": 605,
+   "viewCount": 88740,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "f0otCrwSEGI",
+   "url": "https://youtu.be/f0otCrwSEGI",
+   "title": "하루 10분 드럼 패드 연습 / 8분 음표 (한 손 바운딩)",
+   "channel": "최요한 드럼 스튜디오",
+   "channelHandle": "@yyohanchoi",
+   "channelUrl": "https://www.youtube.com/@yyohanchoi",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "10:34",
+   "durationSec": 634,
+   "viewCount": 73605,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "gbfBaXv-BNk",
+   "url": "https://youtu.be/gbfBaXv-BNk",
+   "title": "하루 10분 드럼 패드 연습 / 4, 8, 16분 음표",
+   "channel": "최요한 드럼 스튜디오",
+   "channelHandle": "@yyohanchoi",
+   "channelUrl": "https://www.youtube.com/@yyohanchoi",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "10:34",
+   "durationSec": 634,
+   "viewCount": 65146,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "8DLHNMkR-jY",
+   "url": "https://youtu.be/8DLHNMkR-jY",
+   "title": "하루 10분 드럼 패드 연습 / 16분 음표 + 쉼표 1개",
+   "channel": "최요한 드럼 스튜디오",
+   "channelHandle": "@yyohanchoi",
+   "channelUrl": "https://www.youtube.com/@yyohanchoi",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "11:09",
+   "durationSec": 669,
+   "viewCount": 23124,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "rzT4q_2vDiA",
+   "url": "https://youtu.be/rzT4q_2vDiA",
+   "title": "드럼배우기) 보고 들으면서 따라하는 패드 훈련(연습)1 Tommy Igoe's Lifetime [Drum Practice pad ] Warmup (Basic)",
+   "channel": "드럼신 DrumShin",
+   "channelHandle": "@drumshin_",
+   "channelUrl": "https://www.youtube.com/@drumshin_",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "4:14",
+   "durationSec": 254,
+   "viewCount": 507776,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "tempo 130",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "EcSMUJgYle4",
+   "url": "https://youtu.be/EcSMUJgYle4",
+   "title": "더블스트로크 250정도는 나와야죠? / Double Stroke / 드럼 홈트 5",
+   "channel": "드럼신 DrumShin",
+   "channelHandle": "@drumshin_",
+   "channelUrl": "https://www.youtube.com/@drumshin_",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "9:03",
+   "durationSec": 543,
+   "viewCount": 63828,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "dsC2DgX3p3o",
+   "url": "https://youtu.be/dsC2DgX3p3o",
+   "title": "[드럼 기초 연습] 16분음표 루디먼트 패턴 집중 훈련 (60~150BPM) | 시온뮤직",
+   "channel": "시온뮤직 드럼",
+   "channelHandle": "@XionmusicDrum",
+   "channelUrl": "https://www.youtube.com/@XionmusicDrum",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "23:07",
+   "durationSec": 1387,
+   "viewCount": 2699,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "60-150 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "m-yuhrWK8_w",
+   "url": "https://youtu.be/m-yuhrWK8_w",
+   "title": "[드럼 기본 연습] 16분음표&쉼표 루디먼트 연습 4 | 시온뮤직 드럼 기초",
+   "channel": "시온뮤직 드럼",
+   "channelHandle": "@XionmusicDrum",
+   "channelUrl": "https://www.youtube.com/@XionmusicDrum",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "22:58",
+   "durationSec": 1378,
+   "viewCount": 2786,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "cBZ8p3SwgYU",
+   "url": "https://youtu.be/cBZ8p3SwgYU",
+   "title": "[드럼 기본 연습] 16분음표 루디먼트 2 | 시온뮤직 드럼 기초",
+   "channel": "시온뮤직 드럼",
+   "channelHandle": "@XionmusicDrum",
+   "channelUrl": "https://www.youtube.com/@XionmusicDrum",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "22:57",
+   "durationSec": 1377,
+   "viewCount": 2291,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "SkG-c54zOKo",
+   "url": "https://youtu.be/SkG-c54zOKo",
+   "title": "[드럼기초] 악보 보기 쉬워지는 4, 8, 16분음표 리듬 읽기 연습 (구음 포함)",
+   "channel": "시온뮤직 드럼",
+   "channelHandle": "@XionmusicDrum",
+   "channelUrl": "https://www.youtube.com/@XionmusicDrum",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "22:49",
+   "durationSec": 1369,
+   "viewCount": 1145,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "s8a3xNz1Lf0",
+   "url": "https://youtu.be/s8a3xNz1Lf0",
+   "title": "[패드연습] 옥상에서 손 풀기! 박수부터 싱글 160까지 (feat. Rooftop Rudiment Man)",
+   "channel": "시온뮤직 드럼",
+   "channelHandle": "@XionmusicDrum",
+   "channelUrl": "https://www.youtube.com/@XionmusicDrum",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "4:31",
+   "durationSec": 271,
+   "viewCount": 170,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "XOtAuqOi1fc",
+   "url": "https://youtu.be/XOtAuqOi1fc",
+   "title": "16분음표 리듬 트레이닝 LEVEL 4 (60 BPM) | Snare Reading",
+   "channel": "노원 웨일루브실용음악학원",
+   "channelHandle": "@웨일루브실용음악학원",
+   "channelUrl": "https://www.youtube.com/@웨일루브실용음악학원",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "2:13",
+   "durationSec": 133,
+   "viewCount": 20,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": "60 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "kv9OGTnKY6c",
+   "url": "https://youtu.be/kv9OGTnKY6c",
+   "title": "16분음표 리듬 트레이닝 LEVEL 3 (60 BPM) | Snare Reading",
+   "channel": "노원 웨일루브실용음악학원",
+   "channelHandle": "@웨일루브실용음악학원",
+   "channelUrl": "https://www.youtube.com/@웨일루브실용음악학원",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "2:13",
+   "durationSec": 133,
+   "viewCount": 7,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": "60 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "agfu_XY6alw",
+   "url": "https://youtu.be/agfu_XY6alw",
+   "title": "40RUDIMENTS PART 1 l 기초루디멘트 1_Drum School",
+   "channel": "Drum School_DruMason",
+   "channelHandle": "@DrumSchoolDrumason",
+   "channelUrl": "https://www.youtube.com/@DrumSchoolDrumason",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "3:32",
+   "durationSec": 212,
+   "viewCount": 53502,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "mpZvorJ4aXs",
+   "url": "https://youtu.be/mpZvorJ4aXs",
+   "title": "드럼 루디먼트 연습1 (tempo 60,90,120)",
+   "channel": "랑스뮤직 Rang's Music",
+   "channelHandle": "@rangsmusic2180",
+   "channelUrl": "https://www.youtube.com/@rangsmusic2180",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "1:32",
+   "durationSec": 92,
+   "viewCount": 2180,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "tempo 60,90,120",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Vvm-js6MgPg",
+   "url": "https://youtu.be/Vvm-js6MgPg",
+   "title": "[드럼업 루디먼트] 레벨 1 | 빠르기 60→120",
+   "channel": "드럼업",
+   "channelHandle": "@drumup_kr",
+   "channelUrl": "https://www.youtube.com/@drumup_kr",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "3:28",
+   "durationSec": 208,
+   "viewCount": 15,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": true,
+   "bpm_hint": "60-120 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "DkMqzkYVh1o",
+   "url": "https://youtu.be/DkMqzkYVh1o",
+   "title": "Ted Reed 필인 40마디 악보 스네어 드럼 연습 영상(메트로놈 포함)",
+   "channel": "Kim Ji Hoon",
+   "channelHandle": "@kimjihoon5974",
+   "channelUrl": "https://www.youtube.com/@kimjihoon5974",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "1:31",
+   "durationSec": 91,
+   "viewCount": 1190,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": "tempo 120",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "qQ-Qb_tPXy4",
+   "url": "https://youtu.be/qQ-Qb_tPXy4",
+   "title": "[리듬연습 5 : BPM 90] 16분음표 악센트 연습",
+   "channel": "J Feel",
+   "channelHandle": "@J_Feel",
+   "channelUrl": "https://www.youtube.com/@J_Feel",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "7:39",
+   "durationSec": 459,
+   "viewCount": 292,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": "90 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "7ulDHUuucB4",
+   "url": "https://youtu.be/7ulDHUuucB4",
+   "title": "루디먼트 홈 트레이닝 시리즈 1강 (다운스트로크 편 / 난이도 ★☆☆)",
+   "channel": "Hyunsu Kim",
+   "channelHandle": "@HyunsuKim",
+   "channelUrl": "https://www.youtube.com/@HyunsuKim",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "15:27",
+   "durationSec": 927,
+   "viewCount": 1997,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "47adS7JIj4c",
+   "url": "https://youtu.be/47adS7JIj4c",
+   "title": "Snare rhythm workout #rhythm #drummer #practicepad",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Nb-cU6GmBc8",
+   "url": "https://youtu.be/Nb-cU6GmBc8",
+   "title": "Snare rhythm workout 🥁🔥 #drumpractice #drumlesson #rhythm",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "iG9Ackuilm8",
+   "url": "https://youtu.be/iG9Ackuilm8",
+   "title": "Snare rhythm workout #drumpractice #drumexercise #rhythm",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "FV6T0hR647M",
+   "url": "https://youtu.be/FV6T0hR647M",
+   "title": "Snare rhythm workout: 16th notes #learndrums #rhythm #drumming",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "IwAsyoHMCAE",
+   "url": "https://youtu.be/IwAsyoHMCAE",
+   "title": "Snare rhythm workout #rhythm #sightreading #snaredrum",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "NJEkoRsvGAM",
+   "url": "https://youtu.be/NJEkoRsvGAM",
+   "title": "Snare triplet rhythm workout #rhythm #drummer #practicepad",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "BAKkDyD7G90",
+   "url": "https://youtu.be/BAKkDyD7G90",
+   "title": "16th note accent workout #drumming #drumpractice #rhythmpractice",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "tu0JaugJOfE",
+   "url": "https://youtu.be/tu0JaugJOfE",
+   "title": "Snare drum warm up: 16th notes (right hand lead) #drumwarmup #drumexercise #drumtechnique",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "RZ4Ilp91hsA",
+   "url": "https://youtu.be/RZ4Ilp91hsA",
+   "title": "A quick snare drum warmup – triplets! #snaredrum #drumwarmup #drumpractice",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "5c6aHMTf7Wg",
+   "url": "https://youtu.be/5c6aHMTf7Wg",
+   "title": "🥁 Easy Snare Drum Warm Up for Beginners",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": true,
+   "duration": "",
+   "durationSec": null,
+   "viewCount": null,
+   "type": "shorts",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "TLsl3O-lbtw",
+   "url": "https://youtu.be/TLsl3O-lbtw",
+   "title": "10-Minute Snare Drum Sight Reading Workout",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:07",
+   "durationSec": 607,
+   "viewCount": 10000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "qDcP9SkWblc",
+   "url": "https://youtu.be/qDcP9SkWblc",
+   "title": "10-Minute Single-Stroke Roll Workout | 12 Progressive Snare Drum Exercises",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:21",
+   "durationSec": 621,
+   "viewCount": 12000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "QvXEcnyW0kw",
+   "url": "https://youtu.be/QvXEcnyW0kw",
+   "title": "16th Note Rhythms – Easy Exercises for Beginners (Counting + Sticking)",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:07",
+   "durationSec": 487,
+   "viewCount": 29000,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "de5zgeyLfG8",
+   "url": "https://youtu.be/de5zgeyLfG8",
+   "title": "Accent Exercises for Snare Drum / Practice Pad",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:50",
+   "durationSec": 530,
+   "viewCount": 14000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "82FIS-m4ocA",
+   "url": "https://youtu.be/82FIS-m4ocA",
+   "title": "36 Quick Drumming Exercises for Sight-Reading Practice!",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:50",
+   "durationSec": 530,
+   "viewCount": 31000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "jUr4h-knwy8",
+   "url": "https://youtu.be/jUr4h-knwy8",
+   "title": "10 Musical Rhythm Pieces for Sight Reading Practice | Easy → Hard | With Sticking",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "11:14",
+   "durationSec": 674,
+   "viewCount": 16000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "8WFECtwzjT8",
+   "url": "https://youtu.be/8WFECtwzjT8",
+   "title": "100 Common Rhythms in Music | Counting + Sticking Practice-Along",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "33:50",
+   "durationSec": 2030,
+   "viewCount": 335000,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "WZDc0iVVhoM",
+   "url": "https://youtu.be/WZDc0iVVhoM",
+   "title": "30 Snare Drum Fills – 3 Levels from Beginner to Advanced",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "6:12",
+   "durationSec": 372,
+   "viewCount": 20000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "fty_m1qHh58",
+   "url": "https://youtu.be/fty_m1qHh58",
+   "title": "Nonuplets – Play Along Snare Drum Exercises (9-Tuplets)",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:27",
+   "durationSec": 327,
+   "viewCount": 11000,
+   "type": "playalong",
+   "difficulty": "advanced",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "qD3fm-4VMLw",
+   "url": "https://youtu.be/qD3fm-4VMLw",
+   "title": "16th Note Rhythms – Play-Along Demo with Sticking Guide",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "2:01",
+   "durationSec": 121,
+   "viewCount": 10000,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "_XhjLtwYGU8",
+   "url": "https://youtu.be/_XhjLtwYGU8",
+   "title": "Dotted 16th Notes – Rhythm Exercises for Musicians (with Sticking for Drums)",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "3:22",
+   "durationSec": 202,
+   "viewCount": 7400,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "RkrSppj12iQ",
+   "url": "https://youtu.be/RkrSppj12iQ",
+   "title": "Every 16th-note rhythm as fills (beginner drum exercises)",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:31",
+   "durationSec": 511,
+   "viewCount": 11000,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "lP9EzTJhSjs",
+   "url": "https://youtu.be/lP9EzTJhSjs",
+   "title": "4-Stroke Ruff Rudiment Trainer (Play-Along) | 80–300 BPM",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:30",
+   "durationSec": 330,
+   "viewCount": 9500,
+   "type": "rudiment",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "80-300 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "xwNr4SOzsuA",
+   "url": "https://youtu.be/xwNr4SOzsuA",
+   "title": "Double Stroke Roll Snare Drum Warm Up | 60-100 BPM",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:44",
+   "durationSec": 284,
+   "viewCount": 64000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "60-100 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "SDdpqRDRR20",
+   "url": "https://youtu.be/SDdpqRDRR20",
+   "title": "12/8 rhythms you must know (with sticking)",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:59",
+   "durationSec": 659,
+   "viewCount": 48000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "z2-diCc-0Tg",
+   "url": "https://youtu.be/z2-diCc-0Tg",
+   "title": "Common rhythm pairs with counting and sticking for drums 🥁",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "9:26",
+   "durationSec": 566,
+   "viewCount": 112000,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "3BuYpt908a0",
+   "url": "https://youtu.be/3BuYpt908a0",
+   "title": "Rhythm Exercises for All – 12 Levels of Sight Reading",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:02",
+   "durationSec": 482,
+   "viewCount": 32000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "yzTcodpiJ6Y",
+   "url": "https://youtu.be/yzTcodpiJ6Y",
+   "title": "Drum Roll Perfection: Play Smooth Rolls at ANY Tempo (Practice Pad / Snare Exercises)",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:36",
+   "durationSec": 636,
+   "viewCount": 31000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "fWyibXr0vLk",
+   "url": "https://youtu.be/fWyibXr0vLk",
+   "title": "10-Minute Hand Workout for Drummers: Equal Strength in BOTH Hands 🥁",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:00",
+   "durationSec": 600,
+   "viewCount": 24000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "PRrprjSjxD4",
+   "url": "https://youtu.be/PRrprjSjxD4",
+   "title": "Flams in Singles, Doubles, and Paradiddles – Snare Drum Workout",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:07",
+   "durationSec": 307,
+   "viewCount": 9400,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "mE0wL1wRGOw",
+   "url": "https://youtu.be/mE0wL1wRGOw",
+   "title": "Five-Stroke Roll Snare Drum Warm Up / Practice Pad Exercise (40-120 BPM)",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "2:37",
+   "durationSec": 157,
+   "viewCount": 27000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "40-120 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "ZUO-DA5UqRs",
+   "url": "https://youtu.be/ZUO-DA5UqRs",
+   "title": "Single Stroke Roll Snare Drum Warm Up | 60-100 BPM",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:44",
+   "durationSec": 284,
+   "viewCount": 262000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "60-100 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "9p7Qg5ICs38",
+   "url": "https://youtu.be/9p7Qg5ICs38",
+   "title": "A quick paradiddle warm up – snare drum exercise | 80-180 BPM",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "3:16",
+   "durationSec": 196,
+   "viewCount": 31000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "80-180 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "t_DPLhA2K_I",
+   "url": "https://youtu.be/t_DPLhA2K_I",
+   "title": "Rhythm reading challenge: every bar gets 1 bpm faster 😱",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:44",
+   "durationSec": 344,
+   "viewCount": 8100,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "iPharKj3W34",
+   "url": "https://youtu.be/iPharKj3W34",
+   "title": "Accented Rolls in 3/4 | Snare Drum Warm Up Exercise | 50-200 BPM",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:19",
+   "durationSec": 499,
+   "viewCount": 27000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "50-200 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "CllhOWuFYyo",
+   "url": "https://youtu.be/CllhOWuFYyo",
+   "title": "1-Minute Snare Drum Warm Up – Broken Paradiddles 🥁",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "1:18",
+   "durationSec": 78,
+   "viewCount": 13000,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "w0-MRnkYTew",
+   "url": "https://youtu.be/w0-MRnkYTew",
+   "title": "Drum Warm-Up: Every Possible 8th-Note Sticking Pattern! 🥁",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:24",
+   "durationSec": 624,
+   "viewCount": 19000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "wVhTLUiB3jo",
+   "url": "https://youtu.be/wVhTLUiB3jo",
+   "title": "10-Minute Triplet Workout for Drummers – Improve Hand Control & Sticking",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:00",
+   "durationSec": 600,
+   "viewCount": 187000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "ImqdpgFjOPA",
+   "url": "https://youtu.be/ImqdpgFjOPA",
+   "title": "10-Minute Snare Drum Warm Up #2 🥁",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:11",
+   "durationSec": 611,
+   "viewCount": 251000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "9e1LzcDDk5c",
+   "url": "https://youtu.be/9e1LzcDDk5c",
+   "title": "Lesson 1: Quarter Notes On The Snare Drum | 50 Drum Lessons For Beginners",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "3:19",
+   "durationSec": 199,
+   "viewCount": 295000,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "E-WKq96MASM",
+   "url": "https://youtu.be/E-WKq96MASM",
+   "title": "How Fast Can You Play Paradiddles? 🥁💪 [Snare Drum Warm Up]",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "3:19",
+   "durationSec": 199,
+   "viewCount": 157000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "oJD_yVZRhuY",
+   "url": "https://youtu.be/oJD_yVZRhuY",
+   "title": "Rhythm Practice for Musicians at 100 BPM",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:34",
+   "durationSec": 334,
+   "viewCount": 62000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "100 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "uDpBKg9qmro",
+   "url": "https://youtu.be/uDpBKg9qmro",
+   "title": "Conquer 32nd Notes — Intense Snare Drum Warm Up 🥁",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:01",
+   "durationSec": 481,
+   "viewCount": 16000,
+   "type": "workout",
+   "difficulty": "advanced",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "PGxIQl-AFwA",
+   "url": "https://youtu.be/PGxIQl-AFwA",
+   "title": "Master Sight Reading: 12 Rhythm Exercises with Counting & Sticking 🥁",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:24",
+   "durationSec": 624,
+   "viewCount": 136000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "tW67INnyPc4",
+   "url": "https://youtu.be/tW67INnyPc4",
+   "title": "Every Flam Rudiment at a Slow Tempo for Practice 🥁",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "9:20",
+   "durationSec": 560,
+   "viewCount": 32000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "rza14sSFLQU",
+   "url": "https://youtu.be/rza14sSFLQU",
+   "title": "All 40 drum rudiments in under two minutes 🥁🎵😮",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "2:00",
+   "durationSec": 120,
+   "viewCount": 57000,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "himVb63M2uU",
+   "url": "https://youtu.be/himVb63M2uU",
+   "title": "Common 16th Note Rhythms - 11 Easy Sight Reading Exercises To MASTER Them  🎵👌",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "11:46",
+   "durationSec": 706,
+   "viewCount": 1100000,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "oWpa47wOOSQ",
+   "url": "https://youtu.be/oWpa47wOOSQ",
+   "title": "Triplet Diddles Drum Warm-Up | 50-140 BPM",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:36",
+   "durationSec": 276,
+   "viewCount": 26000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "50-140 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "86xEXjFSHXA",
+   "url": "https://youtu.be/86xEXjFSHXA",
+   "title": "10 Most Useful RUDIMENTS Drummers Should Know 🥁🎵",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:44",
+   "durationSec": 344,
+   "viewCount": 112000,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "1pPpFX4bvQc",
+   "url": "https://youtu.be/1pPpFX4bvQc",
+   "title": "Common 32nd note rhythms with sticking for drums 🥁🎵",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:22",
+   "durationSec": 502,
+   "viewCount": 311000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "TtVfZ2ilfGc",
+   "url": "https://youtu.be/TtVfZ2ilfGc",
+   "title": "The Moving Accent Challenge 🥁🎵",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "3:05",
+   "durationSec": 185,
+   "viewCount": 89000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "jrHh6jEdhCE",
+   "url": "https://youtu.be/jrHh6jEdhCE",
+   "title": "8th note triplet rhythms with counting and sticking for drums 🥁🎵",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "9:18",
+   "durationSec": 558,
+   "viewCount": 57000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "o5ASOeUyl9c",
+   "url": "https://youtu.be/o5ASOeUyl9c",
+   "title": "Snare solo to practise sight reading rhythms and rolls 🥁🎵",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "2:29",
+   "durationSec": 149,
+   "viewCount": 7600,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "bLcpOFW4isI",
+   "url": "https://youtu.be/bLcpOFW4isI",
+   "title": "Rhythms with Accents - Sight Reading Practice 🥁🎵",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:16",
+   "durationSec": 496,
+   "viewCount": 28000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "H3SoYdS31Ik",
+   "url": "https://youtu.be/H3SoYdS31Ik",
+   "title": "Drum Warm Up - Singles, Doubles & Paradiddles 🥁🎵",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:52",
+   "durationSec": 292,
+   "viewCount": 270000,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "VGiuQt4d_7M",
+   "url": "https://youtu.be/VGiuQt4d_7M",
+   "title": "10-Minute Snare Drum Warm Up!",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:04",
+   "durationSec": 604,
+   "viewCount": 1700000,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "3hJRQzpGjy8",
+   "url": "https://youtu.be/3hJRQzpGjy8",
+   "title": "Daily hand warm up exercises for drummers",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:46",
+   "durationSec": 526,
+   "viewCount": 122000,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "J0988B2Awww",
+   "url": "https://youtu.be/J0988B2Awww",
+   "title": "Common 16th-note triplet rhythms with sticking for drums 🥁🎵",
+   "channel": "Sight Read Drums",
+   "channelHandle": "@SightReadDrums",
+   "channelUrl": "https://www.youtube.com/@SightReadDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:01",
+   "durationSec": 301,
+   "viewCount": 74000,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "DfcUActQ3hs",
+   "url": "https://youtu.be/DfcUActQ3hs",
+   "title": "9 Sight Reading Exercises but each is More Difficult 🎵💀",
+   "channel": "Gridmic – Rhythm Reading & Drum Lessons",
+   "channelHandle": "@gridmic-readmusic",
+   "channelUrl": "https://www.youtube.com/@gridmic-readmusic",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "6:29",
+   "durationSec": 389,
+   "viewCount": 667012,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Df6jhLNoxcE",
+   "url": "https://youtu.be/Df6jhLNoxcE",
+   "title": "Master Every 16th Note Rhythm With These Exercises! - Counting And Sticking Added 🎶",
+   "channel": "Gridmic – Rhythm Reading & Drum Lessons",
+   "channelHandle": "@gridmic-readmusic",
+   "channelUrl": "https://www.youtube.com/@gridmic-readmusic",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "9:03",
+   "durationSec": 543,
+   "viewCount": 158217,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "FXwvaREAEyc",
+   "url": "https://youtu.be/FXwvaREAEyc",
+   "title": "Improve Your Snare Accents in 10 Minutes 🥁",
+   "channel": "Gridmic – Rhythm Reading & Drum Lessons",
+   "channelHandle": "@gridmic-readmusic",
+   "channelUrl": "https://www.youtube.com/@gridmic-readmusic",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:22",
+   "durationSec": 622,
+   "viewCount": 23130,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "j9W2iYBrZZU",
+   "url": "https://youtu.be/j9W2iYBrZZU",
+   "title": "Rhythm Warm-Up Drills - From Triplets to 16th Notes",
+   "channel": "Gridmic – Rhythm Reading & Drum Lessons",
+   "channelHandle": "@gridmic-readmusic",
+   "channelUrl": "https://www.youtube.com/@gridmic-readmusic",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "7:24",
+   "durationSec": 444,
+   "viewCount": 22488,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "KjpGoOq-0gc",
+   "url": "https://youtu.be/KjpGoOq-0gc",
+   "title": "Single Stroke Roll: Vic Firth Rudiment Playalong",
+   "channel": "Vic Firth",
+   "channelHandle": "@VicFirthCompany",
+   "channelUrl": "https://www.youtube.com/@VicFirthCompany",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:15",
+   "durationSec": 255,
+   "viewCount": 836283,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "c27TCLyCHSM",
+   "url": "https://youtu.be/c27TCLyCHSM",
+   "title": "Single Paradiddle: Vic Firth Rudiment Playalong",
+   "channel": "Vic Firth",
+   "channelHandle": "@VicFirthCompany",
+   "channelUrl": "https://www.youtube.com/@VicFirthCompany",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "6:15",
+   "durationSec": 375,
+   "viewCount": 758277,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Gu-Bx25bi_Q",
+   "url": "https://youtu.be/Gu-Bx25bi_Q",
+   "title": "Double Stroke Roll: Vic Firth Rudiment Playalong",
+   "channel": "Vic Firth",
+   "channelHandle": "@VicFirthCompany",
+   "channelUrl": "https://www.youtube.com/@VicFirthCompany",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:59",
+   "durationSec": 299,
+   "viewCount": 306506,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "O0m-szeJcK4",
+   "url": "https://youtu.be/O0m-szeJcK4",
+   "title": "Paradiddle-diddle: Vic Firth Rudiment Playalong",
+   "channel": "Vic Firth",
+   "channelHandle": "@VicFirthCompany",
+   "channelUrl": "https://www.youtube.com/@VicFirthCompany",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:12",
+   "durationSec": 252,
+   "viewCount": 206782,
+   "type": "rudiment",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Du31MCIlYO0",
+   "url": "https://youtu.be/Du31MCIlYO0",
+   "title": "The Stick Control Challenge - 30 Minutes To A Stronger Weak Hand",
+   "channel": "Drumeo",
+   "channelHandle": "@DrumeoOfficial",
+   "channelUrl": "https://www.youtube.com/@DrumeoOfficial",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "29:46",
+   "durationSec": 1786,
+   "viewCount": 1754537,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "TStI3MlOreI",
+   "url": "https://youtu.be/TStI3MlOreI",
+   "title": "5-Minute Paradiddle Chop Workout (w/ ZackGrooves)",
+   "channel": "Drumeo",
+   "channelHandle": "@DrumeoOfficial",
+   "channelUrl": "https://www.youtube.com/@DrumeoOfficial",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:27",
+   "durationSec": 507,
+   "viewCount": 429547,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "U84h9mtdgig",
+   "url": "https://youtu.be/U84h9mtdgig",
+   "title": "Creative Pad Patterns | Guided Hand Workout for Drummers",
+   "channel": "Austin Burcham",
+   "channelHandle": "@abbdrums",
+   "channelUrl": "https://www.youtube.com/@abbdrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "38:27",
+   "durationSec": 2307,
+   "viewCount": 722916,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Mw_TqUnD5AA",
+   "url": "https://youtu.be/Mw_TqUnD5AA",
+   "title": "Emmanuelle Caplette Best Beginner 5 Minute Pad Warmup",
+   "channel": "Emmanuelle Caplette",
+   "channelHandle": "@EmmanuelleCaplette",
+   "channelUrl": "https://www.youtube.com/@EmmanuelleCaplette",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:10",
+   "durationSec": 310,
+   "viewCount": 178884,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "bCsuQMjCytg",
+   "url": "https://youtu.be/bCsuQMjCytg",
+   "title": "The Best Triplet Diddle Play Along 100-240bpm",
+   "channel": "Stacy McMillan",
+   "channelHandle": "@caliskaterdrummer",
+   "channelUrl": "https://www.youtube.com/@caliskaterdrummer",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "8:46",
+   "durationSec": 526,
+   "viewCount": 553141,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "100-240 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "A4QjMCInCU8",
+   "url": "https://youtu.be/A4QjMCInCU8",
+   "title": "Triplet Rolls Exercise #1 Tempos 80/100/120/140/160/180/200",
+   "channel": "Drum Lifestyle",
+   "channelHandle": "@DrumLifestyle",
+   "channelUrl": "https://www.youtube.com/@DrumLifestyle",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "7:37",
+   "durationSec": 457,
+   "viewCount": 267562,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "c3F2xkHexPY",
+   "url": "https://youtu.be/c3F2xkHexPY",
+   "title": "Sixteenth Note Diddle Builder",
+   "channel": "Drum Lifestyle",
+   "channelHandle": "@DrumLifestyle",
+   "channelUrl": "https://www.youtube.com/@DrumLifestyle",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "13:28",
+   "durationSec": 808,
+   "viewCount": 129298,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "3SuG2SqinGI",
+   "url": "https://youtu.be/3SuG2SqinGI",
+   "title": "Single Paradiddle: Rudiment Play Along | 90-105 BPM | Developing Paradiddle Speed | Drum Lessons",
+   "channel": "Drum Practice Academy - Drum Lessons, Play Alongs",
+   "channelHandle": "@drumpracticeacademy-drumle3014",
+   "channelUrl": "https://www.youtube.com/@drumpracticeacademy-drumle3014",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:39",
+   "durationSec": 279,
+   "viewCount": 22071,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "90-105 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "ynH2IQoZVPg",
+   "url": "https://youtu.be/ynH2IQoZVPg",
+   "title": "Single Paradiddle: Rudiment Play Along | 70-85 BPM | Developing Paradiddle Speed | Drum Lessons",
+   "channel": "Drum Practice Academy - Drum Lessons, Play Alongs",
+   "channelHandle": "@drumpracticeacademy-drumle3014",
+   "channelUrl": "https://www.youtube.com/@drumpracticeacademy-drumle3014",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:41",
+   "durationSec": 281,
+   "viewCount": 18681,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "70-85 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "lSP6CvD1X0k",
+   "url": "https://youtu.be/lSP6CvD1X0k",
+   "title": "Single Paradiddle: Rudiment Play Along | 50-65 BPM | Developing Paradiddle Speed | Drum Lessons",
+   "channel": "Drum Practice Academy - Drum Lessons, Play Alongs",
+   "channelHandle": "@drumpracticeacademy-drumle3014",
+   "channelUrl": "https://www.youtube.com/@drumpracticeacademy-drumle3014",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:05",
+   "durationSec": 305,
+   "viewCount": 13213,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "50-65 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "qMkBuZyb_Y0",
+   "url": "https://youtu.be/qMkBuZyb_Y0",
+   "title": "Best Practice Pad Play Along for Beginner | Snare Solo 3 - 70 BPM | Drum Lesson",
+   "channel": "Drum Practice Academy - Drum Lessons, Play Alongs",
+   "channelHandle": "@drumpracticeacademy-drumle3014",
+   "channelUrl": "https://www.youtube.com/@drumpracticeacademy-drumle3014",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:04",
+   "durationSec": 244,
+   "viewCount": 2307,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "70 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "dsczPF_fUn8",
+   "url": "https://youtu.be/dsczPF_fUn8",
+   "title": "【一緒にドラム基礎練習シリーズ】森谷先生とアクセント練習するだけの動画！[森谷ドラムスクールYouTube校]",
+   "channel": "森谷ドラムスクールYouTube校",
+   "channelHandle": "@moritani-drum",
+   "channelUrl": "https://www.youtube.com/@moritani-drum",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "9:51",
+   "durationSec": 591,
+   "viewCount": 21891,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "60-180 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "d0TLprY_G50",
+   "url": "https://youtu.be/d0TLprY_G50",
+   "title": "【初級〜】16分音符の連打RLRL練習ドリル　ドラム基礎練習17分間 ベーシックルーティーン03",
+   "channel": "yamaguchi ryushiro",
+   "channelHandle": "@yamaguchiryushiro3785",
+   "channelUrl": "https://www.youtube.com/@yamaguchiryushiro3785",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "17:09",
+   "durationSec": 1029,
+   "viewCount": 32794,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "SwfNjJ5HeBE",
+   "url": "https://youtu.be/SwfNjJ5HeBE",
+   "title": "【初級】ドラム練習用パッドでの12分間トレーニング  ベーシックルーティーン05",
+   "channel": "yamaguchi ryushiro",
+   "channelHandle": "@yamaguchiryushiro3785",
+   "channelUrl": "https://www.youtube.com/@yamaguchiryushiro3785",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "12:36",
+   "durationSec": 756,
+   "viewCount": 16745,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "oJTqGFd1cBA",
+   "url": "https://youtu.be/oJTqGFd1cBA",
+   "title": "【 初心者必見！】3分間のドラムパッド基礎練習🥁 / チェンジアップ・ダウン編 / drum scale practice",
+   "channel": "YUKA FUKAYA",
+   "channelHandle": "@yukafukaya",
+   "channelUrl": "https://www.youtube.com/@yukafukaya",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "4:07",
+   "durationSec": 247,
+   "viewCount": 32756,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "OyNKDn7Z4Iw",
+   "url": "https://youtu.be/OyNKDn7Z4Iw",
+   "title": "【 初心者必見！】3分間のドラムパッド基礎練習🥁 / 16分音符のアクセント編 / 16th Notes Accent",
+   "channel": "YUKA FUKAYA",
+   "channelHandle": "@yukafukaya",
+   "channelUrl": "https://www.youtube.com/@yukafukaya",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "4:11",
+   "durationSec": 251,
+   "viewCount": 17609,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "qfETuWQ8x1o",
+   "url": "https://youtu.be/qfETuWQ8x1o",
+   "title": "【基礎練習をピックアップ】毎日やろう！基礎練習【月曜日】１０分／練習パッドでワークアウト",
+   "channel": "みっきーのドラム教室",
+   "channelHandle": "@MickeyHigashi",
+   "channelUrl": "https://www.youtube.com/@MickeyHigashi",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "10:16",
+   "durationSec": 616,
+   "viewCount": 19346,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "-k3ogAx4L_0",
+   "url": "https://youtu.be/-k3ogAx4L_0",
+   "title": "初心者向け！練習パッドでスティックコントロールを磨く基礎練習｜【ゆっくり版】練習パッドでワークアウト Vol.01（はじめてのドラム入門）",
+   "channel": "みっきーのドラム教室",
+   "channelHandle": "@MickeyHigashi",
+   "channelUrl": "https://www.youtube.com/@MickeyHigashi",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "3:41",
+   "durationSec": 221,
+   "viewCount": 7024,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "ZxQHk_FVGnE",
+   "url": "https://youtu.be/ZxQHk_FVGnE",
+   "title": "【基礎練習をピックアップ】毎日やろう！基礎練習【火曜日】９分／Practice Pad - Tuesday Workout.",
+   "channel": "みっきーのドラム教室",
+   "channelHandle": "@MickeyHigashi",
+   "channelUrl": "https://www.youtube.com/@MickeyHigashi",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "9:52",
+   "durationSec": 592,
+   "viewCount": 6216,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "0MEgBWuHz1U",
+   "url": "https://youtu.be/0MEgBWuHz1U",
+   "title": "【基礎練習をピックアップ】毎日やろう！基礎練習【水曜日】１０分／Practice Pad - Wednesday Workout.",
+   "channel": "みっきーのドラム教室",
+   "channelHandle": "@MickeyHigashi",
+   "channelUrl": "https://www.youtube.com/@MickeyHigashi",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "10:08",
+   "durationSec": 608,
+   "viewCount": 4299,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "1nWCJnPKYuI",
+   "url": "https://youtu.be/1nWCJnPKYuI",
+   "title": "【譜面あり】全40種類のルーディメンツ ALL 40 Rudiments",
+   "channel": "おうちりずむ",
+   "channelHandle": "@ouchirhythm",
+   "channelUrl": "https://www.youtube.com/@ouchirhythm",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "11:18",
+   "durationSec": 678,
+   "viewCount": 83953,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "2Qgx3C4_yck",
+   "url": "https://youtu.be/2Qgx3C4_yck",
+   "title": "【スネアドラマーのための基礎練習】PAS国際ドラムルーディメンツ40（前半）【打楽器】",
+   "channel": "打楽器練習の部屋",
+   "channelHandle": "@PercussionPracticeAndPlay",
+   "channelUrl": "https://www.youtube.com/@PercussionPracticeAndPlay",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "7:31",
+   "durationSec": 451,
+   "viewCount": 12020,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "GgERgMt4NFo",
+   "url": "https://youtu.be/GgERgMt4NFo",
+   "title": "【打楽器基礎練】リズム練習・16分音符（メトロノーム付き）",
+   "channel": "ヴェイルスパイア",
+   "channelHandle": "@kaitosmusic2323",
+   "channelUrl": "https://www.youtube.com/@kaitosmusic2323",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "0:42",
+   "durationSec": 42,
+   "viewCount": 18275,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "UpNwMYvYOGk",
+   "url": "https://youtu.be/UpNwMYvYOGk",
+   "title": "アクセント移動/ドラムフレーズ４つの基礎練習/動く楽譜あり/BPM60",
+   "channel": "松岡健 - ドラムレッスン専門チャンネル",
+   "channelHandle": "@Drum_School",
+   "channelUrl": "https://www.youtube.com/@Drum_School",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "5:19",
+   "durationSec": 319,
+   "viewCount": 12003,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": "60 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "bOufCUYaY_A",
+   "url": "https://youtu.be/bOufCUYaY_A",
+   "title": "スネア連打フレーズ①/シングルストローク練習方法/ドラム/BPM100",
+   "channel": "松岡健 - ドラムレッスン専門チャンネル",
+   "channelHandle": "@Drum_School",
+   "channelUrl": "https://www.youtube.com/@Drum_School",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "3:31",
+   "durationSec": 211,
+   "viewCount": 4103,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "100 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "CR8ZMgFrOiE",
+   "url": "https://youtu.be/CR8ZMgFrOiE",
+   "title": "【中級編】6種の基礎練習で徹底的にスティックコントロールを高める30分トレーニング【譜面付き】",
+   "channel": "大野たっつん達哉 【GrooVVthドラムスクール】",
+   "channelHandle": "@GrooVVth",
+   "channelUrl": "https://www.youtube.com/@GrooVVth",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "30:08",
+   "durationSec": 1808,
+   "viewCount": 11130,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "dZy4JfISzXk",
+   "url": "https://youtu.be/dZy4JfISzXk",
+   "title": "【1日4分】パラディドルが完璧にマスターできるトレーニング！音楽に合わせて楽しく基礎練習【ドラム】",
+   "channel": "にのまいが真面目にドラムをレッスンするチャンネル",
+   "channelHandle": "@ninomai_lesson",
+   "channelUrl": "https://www.youtube.com/@ninomai_lesson",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "8:28",
+   "durationSec": 508,
+   "viewCount": 138546,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "TM7oLxVThI0",
+   "url": "https://youtu.be/TM7oLxVThI0",
+   "title": "¡Haz esto cada día! || Ejercicios de pad con partitura || 5 MINUTOS DE PRACTICA",
+   "channel": "Diana Llerena",
+   "channelHandle": "@DianaLlerenaV",
+   "channelUrl": "https://www.youtube.com/@DianaLlerenaV",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "6:37",
+   "durationSec": 397,
+   "viewCount": 3429,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "s16-DVPkAg0",
+   "url": "https://youtu.be/s16-DVPkAg0",
+   "title": "Rudimento 1 | Single Stroke Roll – 40 Rudimentos para Bateristas",
+   "channel": "Felipe AG Drums",
+   "channelHandle": "@FelipeagDrums",
+   "channelUrl": "https://www.youtube.com/@FelipeagDrums",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "3:09",
+   "durationSec": 189,
+   "viewCount": 98407,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "4pDwTkYl_zE",
+   "url": "https://youtu.be/4pDwTkYl_zE",
+   "title": "Rudimento 8 | Six Stroke Roll – 40 Rudimentos para Bateristas",
+   "channel": "Felipe AG Drums",
+   "channelHandle": "@FelipeagDrums",
+   "channelUrl": "https://www.youtube.com/@FelipeagDrums",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "3:10",
+   "durationSec": 190,
+   "viewCount": 26309,
+   "type": "rudiment",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "EDvzWp1Sozs",
+   "url": "https://youtu.be/EDvzWp1Sozs",
+   "title": "Ejercicio de lectura rítmica - Negras,Corcheas,Tresillos,Semicorcheas- 1/2",
+   "channel": "Lluís Set",
+   "channelHandle": "@Lluisethandpan",
+   "channelUrl": "https://www.youtube.com/@Lluisethandpan",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "4:08",
+   "durationSec": 248,
+   "viewCount": 54403,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": "70 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "eaNrch_evoc",
+   "url": "https://youtu.be/eaNrch_evoc",
+   "title": "Ejercicio de lectura rítmica - Síncopas",
+   "channel": "Lluís Set",
+   "channelHandle": "@Lluisethandpan",
+   "channelUrl": "https://www.youtube.com/@Lluisethandpan",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "4:14",
+   "durationSec": 254,
+   "viewCount": 122442,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "JBm_aKPQpyY",
+   "url": "https://youtu.be/JBm_aKPQpyY",
+   "title": "LECTURA RÍTMICA 1",
+   "channel": "MUSICALE",
+   "channelHandle": "@MUSICALEPIANO",
+   "channelUrl": "https://www.youtube.com/@MUSICALEPIANO",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "4:17",
+   "durationSec": 257,
+   "viewCount": 316914,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "czcWBEqqTP4",
+   "url": "https://youtu.be/czcWBEqqTP4",
+   "title": "cours de batterie -technique - exercice caisse claire tempo 60 (noire)",
+   "channel": "Julien Bonamy",
+   "channelHandle": "@JulienBonamy",
+   "channelUrl": "https://www.youtube.com/@JulienBonamy",
+   "language": "OTHER",
+   "languageDetail": "FR",
+   "isShort": false,
+   "duration": "1:23",
+   "durationSec": 83,
+   "viewCount": 8243,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "tempo 60",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "6lKNpFyXJyk",
+   "url": "https://youtu.be/6lKNpFyXJyk",
+   "title": "小軍鼓十分鐘基礎練習｜入門自學課程【Snare Drum】10 MIN BASIC TRAINING | Fundamental | Shiqi Zhong",
+   "channel": "Shiqi Zhong, New York Percussionist",
+   "channelHandle": "@shiqi-music",
+   "channelUrl": "https://www.youtube.com/@shiqi-music",
+   "language": "OTHER",
+   "languageDetail": "ZH",
+   "isShort": false,
+   "duration": "10:38",
+   "durationSec": 638,
+   "viewCount": 2614,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "_Ua4VIttkR0",
+   "url": "https://youtu.be/_Ua4VIttkR0",
+   "title": "爵士鼓打點 Drum rudiments 練習分享 | 8分16分音符轉換",
+   "channel": "家裡沒鼓要練什麼 爵士鼓教學 rudiments打點分享   ",
+   "channelHandle": "@rudiments7972",
+   "channelUrl": "https://www.youtube.com/@rudiments7972",
+   "language": "OTHER",
+   "languageDetail": "ZH",
+   "isShort": false,
+   "duration": "3:32",
+   "durationSec": 212,
+   "viewCount": 1525,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "oUGhz_IiqZw",
+   "url": "https://youtu.be/oUGhz_IiqZw",
+   "title": "【Snare March】 军鼓 进行曲 练习｜鼓譜",
+   "channel": "Good Sheet Music – Drums",
+   "channelHandle": "@drum-sheet-music",
+   "channelUrl": "https://www.youtube.com/@drum-sheet-music",
+   "language": "OTHER",
+   "languageDetail": "ZH",
+   "isShort": false,
+   "duration": "0:55",
+   "durationSec": 55,
+   "viewCount": 3027,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "96A3V_d0kzo",
+   "url": "https://youtu.be/96A3V_d0kzo",
+   "title": "小军鼓练习01《First Step》带谱及示范",
+   "channel": "王秋晨",
+   "channelHandle": "@QiuchenWang.",
+   "channelUrl": "https://www.youtube.com/@QiuchenWang.",
+   "language": "OTHER",
+   "languageDetail": "ZH",
+   "isShort": false,
+   "duration": "1:55",
+   "durationSec": 115,
+   "viewCount": 1231,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "exact_workout",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "vDsWpJREJwQ",
+   "url": "https://youtu.be/vDsWpJREJwQ",
+   "title": "5 Minuti Drum Workout: Colpi Singoli (60 BPM)",
+   "channel": "suonarelabatteria",
+   "channelHandle": "@suonarelabatteria",
+   "channelUrl": "https://www.youtube.com/@suonarelabatteria",
+   "language": "OTHER",
+   "languageDetail": "IT",
+   "isShort": false,
+   "duration": "4:40",
+   "durationSec": 280,
+   "viewCount": 65185,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "exact_workout",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "60 BPM",
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "F1_Ejmen70c",
+   "url": "https://youtu.be/F1_Ejmen70c",
+   "title": "평생 연습해야 되는 싱글스트로크 / 함께 따라해봐요 / 드럼 홈트 3",
+   "channel": "드럼신 DrumShin",
+   "channelHandle": "@drumshin_",
+   "channelUrl": "https://www.youtube.com/@drumshin_",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "7:15",
+   "durationSec": 435,
+   "viewCount": 254010,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "mQsf7BiXK3c",
+   "url": "https://youtu.be/mQsf7BiXK3c",
+   "title": "매일 싱글스트로크 180 될때까지 따라해보세요 [드럼홈트]",
+   "channel": "드럼신 DrumShin",
+   "channelHandle": "@drumshin_",
+   "channelUrl": "https://www.youtube.com/@drumshin_",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "7:09",
+   "durationSec": 429,
+   "viewCount": 166823,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "1CVq1gBmhGU",
+   "url": "https://youtu.be/1CVq1gBmhGU",
+   "title": "드럼 스트로크의 가장 기본 / 스틱잡고 가장 먼저하는 연습 / 리바운드 스트로크 / 드럼 홈트 2",
+   "channel": "드럼신 DrumShin",
+   "channelHandle": "@drumshin_",
+   "channelUrl": "https://www.youtube.com/@drumshin_",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "4:27",
+   "durationSec": 267,
+   "viewCount": 50529,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "18qLi8-m5IM",
+   "url": "https://youtu.be/18qLi8-m5IM",
+   "title": "[10일 첼린지] #8 싱글스트록 연습할사람 모여라~~/패드연습/손연습/드럼연습/스트로크",
+   "channel": "드럼공방",
+   "channelHandle": "@드럼공방",
+   "channelUrl": "https://www.youtube.com/@드럼공방",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "19:57",
+   "durationSec": 1197,
+   "viewCount": 43005,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Wu_tJbt3dLk",
+   "url": "https://youtu.be/Wu_tJbt3dLk",
+   "title": "윌콕슨 스네어솔로 1번 패드연습 #1 Wilcoxon All American Drummer Snare Solo Pad practice",
+   "channel": "황선욱 SunukHwang",
+   "channelHandle": "@sunukhwang6725",
+   "channelUrl": "https://www.youtube.com/@sunukhwang6725",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "0:39",
+   "durationSec": 39,
+   "viewCount": 153,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "110 BPM",
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "tojIdnXZBCw",
+   "url": "https://youtu.be/tojIdnXZBCw",
+   "title": "윌콕슨 스네어솔로 3번 패드연습 #3 Wilcoxon All American Drummer Snare Solo Pad practice",
+   "channel": "황선욱 SunukHwang",
+   "channelHandle": "@sunukhwang6725",
+   "channelUrl": "https://www.youtube.com/@sunukhwang6725",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "0:38",
+   "durationSec": 38,
+   "viewCount": 95,
+   "type": "playalong",
+   "difficulty": "intermediate",
+   "category": "rhythm_reading",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "106 BPM",
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "LR0Y-lPdfUA",
+   "url": "https://youtu.be/LR0Y-lPdfUA",
+   "title": "[매일손풀기] 1-2번 90 부터 200까지! everyday pad practice over time to BPM 200",
+   "channel": "신동엽의드럼터치",
+   "channelHandle": "@drumtouchkorea",
+   "channelUrl": "https://www.youtube.com/@drumtouchkorea",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "10:16",
+   "durationSec": 616,
+   "viewCount": 2024,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "90-200 BPM",
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "HhGfr_D91AE",
+   "url": "https://youtu.be/HhGfr_D91AE",
+   "title": "하루 10분! 이 연습으로 끝! 드럼 초보자가 반드시 해야하는 필수 기본기 2단계 (드럼 독학 필수 시청!)",
+   "channel": "드러머 유진 Drummer Yoojin",
+   "channelHandle": "@Drummeryoojin",
+   "channelUrl": "https://www.youtube.com/@Drummeryoojin",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "14:03",
+   "durationSec": 843,
+   "viewCount": 48126,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "4Be-faiREtk",
+   "url": "https://youtu.be/4Be-faiREtk",
+   "title": "TWO 5 MINUTE SINGLE STROKE WORKOUTS - Developing Great Hands w/ Beatdown",
+   "channel": "Rob Brown",
+   "channelHandle": "@RobBeatdownBrown",
+   "channelUrl": "https://www.youtube.com/@RobBeatdownBrown",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "17:08",
+   "durationSec": 1028,
+   "viewCount": 378921,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "AS4TU66l5ik",
+   "url": "https://youtu.be/AS4TU66l5ik",
+   "title": "4800 DOUBLE STROKES!! - 20 Minute Workout w/ Beatdown Brown",
+   "channel": "Rob Brown",
+   "channelHandle": "@RobBeatdownBrown",
+   "channelUrl": "https://www.youtube.com/@RobBeatdownBrown",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "26:20",
+   "durationSec": 1580,
+   "viewCount": 381454,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "PF9TZgdjBss",
+   "url": "https://youtu.be/PF9TZgdjBss",
+   "title": "2,400 Paradiddles! - 20 Minute Paradiddle Workout - (All Levels)",
+   "channel": "Rob Brown",
+   "channelHandle": "@RobBeatdownBrown",
+   "channelUrl": "https://www.youtube.com/@RobBeatdownBrown",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "24:43",
+   "durationSec": 1483,
+   "viewCount": 119673,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "sd0p7kuvmYE",
+   "url": "https://youtu.be/sd0p7kuvmYE",
+   "title": "【一緒にドラム基礎練習シリーズ】森谷先生とシングルストロークやるだけの動画！[森谷ドラムスクールYouTube校]",
+   "channel": "森谷ドラムスクールYouTube校",
+   "channelHandle": "@moritani-drum",
+   "channelUrl": "https://www.youtube.com/@moritani-drum",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "28:17",
+   "durationSec": 1697,
+   "viewCount": 55133,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "80-180 BPM",
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "dsqnOW4zVx8",
+   "url": "https://youtu.be/dsqnOW4zVx8",
+   "title": "【一緒にドラム基礎練習シリーズ】森谷先生とパラディドルやるだけの動画！[森谷ドラムスクールYouTube校]",
+   "channel": "森谷ドラムスクールYouTube校",
+   "channelHandle": "@moritani-drum",
+   "channelUrl": "https://www.youtube.com/@moritani-drum",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "20:20",
+   "durationSec": 1220,
+   "viewCount": 46583,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "80-160 BPM",
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": true,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "8np4ZRXn6gM",
+   "url": "https://youtu.be/8np4ZRXn6gM",
+   "title": "【一緒にドラム基礎練習シリーズ】森谷先生とダブルストロークやるだけの動画！[森谷ドラムスクールYouTube校]",
+   "channel": "森谷ドラムスクールYouTube校",
+   "channelHandle": "@moritani-drum",
+   "channelUrl": "https://www.youtube.com/@moritani-drum",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "25:19",
+   "durationSec": 1519,
+   "viewCount": 46467,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": "80-180 BPM",
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "ol_AKGeLaws",
+   "url": "https://youtu.be/ol_AKGeLaws",
+   "title": "【パッド練習】毎日やるべきストロークの練習  初級〜 ドラムベーシックルーティーン33",
+   "channel": "yamaguchi ryushiro",
+   "channelHandle": "@yamaguchiryushiro3785",
+   "channelUrl": "https://www.youtube.com/@yamaguchiryushiro3785",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "9:12",
+   "durationSec": 552,
+   "viewCount": 57340,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "qaJEO8NECFc",
+   "url": "https://youtu.be/qaJEO8NECFc",
+   "title": "【ドラム講座】パラディドル各種まとめて基礎練習【令】Drum Lesson",
+   "channel": "Rei 令 ドラム教室スクルド",
+   "channelHandle": "@drumsklud",
+   "channelUrl": "https://www.youtube.com/@drumsklud",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "2:41",
+   "durationSec": 161,
+   "viewCount": 3974,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "U2ebvUBLtZM",
+   "url": "https://youtu.be/U2ebvUBLtZM",
+   "title": "【初級脱却必須スキル】16分音符アクセント1つ目 10分間トレーニング ドラムベーシックルーティーン24",
+   "channel": "yamaguchi ryushiro",
+   "channelHandle": "@yamaguchiryushiro3785",
+   "channelUrl": "https://www.youtube.com/@yamaguchiryushiro3785",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "11:23",
+   "durationSec": 683,
+   "viewCount": 4791,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "accent_flam",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "JA2tIBYvVOQ",
+   "url": "https://youtu.be/JA2tIBYvVOQ",
+   "title": "Practica tus PARADIDDLES con este video (8 - 16 - 32 Notas)",
+   "channel": "Ale Sifuentes",
+   "channelHandle": "@AleSifuentes",
+   "channelUrl": "https://www.youtube.com/@AleSifuentes",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "12:20",
+   "durationSec": 740,
+   "viewCount": 190039,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "wQpPUIRWBrk",
+   "url": "https://youtu.be/wQpPUIRWBrk",
+   "title": "Practica tus DOBLES con este video (8 - 16 - 32 Notas)",
+   "channel": "Ale Sifuentes",
+   "channelHandle": "@AleSifuentes",
+   "channelUrl": "https://www.youtube.com/@AleSifuentes",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "12:20",
+   "durationSec": 740,
+   "viewCount": 81449,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Ja0-gMmJ-gU",
+   "url": "https://youtu.be/Ja0-gMmJ-gU",
+   "title": "Practica tus SINGLES con este video (8 - 16 - 32 Notas)",
+   "channel": "Ale Sifuentes",
+   "channelHandle": "@AleSifuentes",
+   "channelUrl": "https://www.youtube.com/@AleSifuentes",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "12:20",
+   "durationSec": 740,
+   "viewCount": 70144,
+   "type": "playalong",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "NwNMLimj2Uw",
+   "url": "https://youtu.be/NwNMLimj2Uw",
+   "title": "MEJORA tus PARADIDDLES -  RUTINA de MANOS",
+   "channel": "Zebendrums",
+   "channelHandle": "@Zebendrums",
+   "channelUrl": "https://www.youtube.com/@Zebendrums",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "19:21",
+   "durationSec": 1161,
+   "viewCount": 57015,
+   "type": "workout",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "2PmpZuN-k-s",
+   "url": "https://youtu.be/2PmpZuN-k-s",
+   "title": "On s'entraine ensemble! 5 minutes de pad guidé pour travailler les roulements!",
+   "channel": "DrumTime",
+   "channelHandle": "@drumtime",
+   "channelUrl": "https://www.youtube.com/@drumtime",
+   "language": "OTHER",
+   "languageDetail": "FR",
+   "isShort": false,
+   "duration": "7:23",
+   "durationSec": 443,
+   "viewCount": 246093,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": true,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "lW0Jy4CIPoY",
+   "url": "https://youtu.be/lW0Jy4CIPoY",
+   "title": "APPRENDS LES ROULEMENTS - Routine Pad #2 - Débutants et Intermédiaires - Kevo_Gillespie",
+   "channel": "Kevo Gillespie - Tutos et covers de batterie.",
+   "channelHandle": "@KevoDrumsGillespie",
+   "channelUrl": "https://www.youtube.com/@KevoDrumsGillespie",
+   "language": "OTHER",
+   "languageDetail": "FR",
+   "isShort": false,
+   "duration": "16:12",
+   "durationSec": 972,
+   "viewCount": 45922,
+   "type": "workout",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "playalong_rudiment",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "9GHue78JAxI",
+   "url": "https://youtu.be/9GHue78JAxI",
+   "title": "8분음표와 16분음표의 박자가 연결이 잘 안되요ㅠㅠ / 메트로놈을 활용한 드럼기초연습팁 / 쿵푸드럼 / 싱글스트로크 기초강의 - 07",
+   "channel": "쿵푸드럼",
+   "channelHandle": "@kungfudrumlesson",
+   "channelUrl": "https://www.youtube.com/@kungfudrumlesson",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "10:16",
+   "durationSec": 616,
+   "viewCount": 30476,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "U52z4BQJsWE",
+   "url": "https://youtu.be/U52z4BQJsWE",
+   "title": "[드럼기초레드북] [16비트 레슨1 p60] [기본음표] 하루10분 드럼기본 16분음표 1번~15번 I 드럼레슨 I 쿵푸드럼교재",
+   "channel": "쿵푸드럼",
+   "channelHandle": "@kungfudrumlesson",
+   "channelUrl": "https://www.youtube.com/@kungfudrumlesson",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "10:10",
+   "durationSec": 610,
+   "viewCount": 55785,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Hpfb8uthsDQ",
+   "url": "https://youtu.be/Hpfb8uthsDQ",
+   "title": "[드럼레슨] 하루15분 스트로크 연습하기(싱글스트로크 편)",
+   "channel": "JINO DRUMSTUDIO",
+   "channelHandle": "@JINODRUMSTUDIO",
+   "channelUrl": "https://www.youtube.com/@JINODRUMSTUDIO",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "19:34",
+   "durationSec": 1174,
+   "viewCount": 328848,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "RoXCukv7FNU",
+   "url": "https://youtu.be/RoXCukv7FNU",
+   "title": "[드럼레슨]하루15분 더블스트로크 연습하기 1편 | 매일 해야하는 손이 빨라지는 연습",
+   "channel": "JINO DRUMSTUDIO",
+   "channelHandle": "@JINODRUMSTUDIO",
+   "channelUrl": "https://www.youtube.com/@JINODRUMSTUDIO",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "23:57",
+   "durationSec": 1437,
+   "viewCount": 68358,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "S2_P3MSY1pk",
+   "url": "https://youtu.be/S2_P3MSY1pk",
+   "title": "싱글스트로크 무조건 좋아집니다! 하루10분 손 연습",
+   "channel": "탁선생의 쿵치타치 : 드럼기초레슨",
+   "channelHandle": "@legendofdrum",
+   "channelUrl": "https://www.youtube.com/@legendofdrum",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "9:08",
+   "durationSec": 548,
+   "viewCount": 190909,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "vH_YkdBAuEs",
+   "url": "https://youtu.be/vH_YkdBAuEs",
+   "title": "[P.43] 리듬시창 - 리듬말하기 [도서] 동영상으로 배우는 [왕! 초보 드럼] - 삼호ETM",
+   "channel": "DRUMMATE",
+   "channelHandle": "@Drummate",
+   "channelUrl": "https://www.youtube.com/@Drummate",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "3:20",
+   "durationSec": 200,
+   "viewCount": 14623,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "lzjjT5IbERo",
+   "url": "https://youtu.be/lzjjT5IbERo",
+   "title": "[패드연습]3연음 싱글악센트 기초 1.2.3번\n온라인수업 |전문12강",
+   "channel": "도이 ",
+   "channelHandle": "@도이드럼",
+   "channelUrl": "https://www.youtube.com/@도이드럼",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "1:04",
+   "durationSec": 64,
+   "viewCount": 64,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Sa__qtM_qFQ",
+   "url": "https://youtu.be/Sa__qtM_qFQ",
+   "title": "[드럼레슨] 악센트 이것만 연습하면 내 연주가 달라집니다! *!!드럼 연습 악보 무료 배포!!*",
+   "channel": "KiBum Shin신기범 (K.B_Shin)",
+   "channelHandle": "@KiBumShin12",
+   "channelUrl": "https://www.youtube.com/@KiBumShin12",
+   "language": "KO",
+   "languageDetail": "KO",
+   "isShort": false,
+   "duration": "9:48",
+   "durationSec": 588,
+   "viewCount": 15989,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "nxM7i_GPars",
+   "url": "https://youtu.be/nxM7i_GPars",
+   "title": "Vic Firth Rudiment Lessons: Single Stroke Roll",
+   "channel": "Vic Firth",
+   "channelHandle": "@VicFirthCompany",
+   "channelUrl": "https://www.youtube.com/@VicFirthCompany",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:12",
+   "durationSec": 252,
+   "viewCount": 136855,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "-o5cmboS7BE",
+   "url": "https://youtu.be/-o5cmboS7BE",
+   "title": "Vic Firth Rudiment Lessons: Double Stroke Roll",
+   "channel": "Vic Firth",
+   "channelHandle": "@VicFirthCompany",
+   "channelUrl": "https://www.youtube.com/@VicFirthCompany",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:11",
+   "durationSec": 311,
+   "viewCount": 240483,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "BnrYRliu1bI",
+   "url": "https://youtu.be/BnrYRliu1bI",
+   "title": "Drumming Warm-Up (Beginner) - Drum Lesson",
+   "channel": "Drumeo",
+   "channelHandle": "@DrumeoOfficial",
+   "channelUrl": "https://www.youtube.com/@DrumeoOfficial",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "7:39",
+   "durationSec": 459,
+   "viewCount": 6041555,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "B1IQj83NCgI",
+   "url": "https://youtu.be/B1IQj83NCgI",
+   "title": "Developing Paradiddle Speed - Free Drum Lessons",
+   "channel": "Drumeo",
+   "channelHandle": "@DrumeoOfficial",
+   "channelUrl": "https://www.youtube.com/@DrumeoOfficial",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "7:44",
+   "durationSec": 464,
+   "viewCount": 5159483,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "ebQxttu1X8g",
+   "url": "https://youtu.be/ebQxttu1X8g",
+   "title": "All 40 Drum Rudiments Explained",
+   "channel": "Drumeo",
+   "channelHandle": "@DrumeoOfficial",
+   "channelUrl": "https://www.youtube.com/@DrumeoOfficial",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "48:09",
+   "durationSec": 2889,
+   "viewCount": 368427,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "wpKo25s9Ic8",
+   "url": "https://youtu.be/wpKo25s9Ic8",
+   "title": "Faster Hands - Hand Speed Workout for Drummers",
+   "channel": "Mike Johnston",
+   "channelHandle": "@mikeslessons",
+   "channelUrl": "https://www.youtube.com/@mikeslessons",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "7:51",
+   "durationSec": 471,
+   "viewCount": 672075,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "yhmEjf5UCks",
+   "url": "https://youtu.be/yhmEjf5UCks",
+   "title": "My New Favorite Pad Exercise - Faster Hands",
+   "channel": "Mike Johnston",
+   "channelHandle": "@mikeslessons",
+   "channelUrl": "https://www.youtube.com/@mikeslessons",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "6:00",
+   "durationSec": 360,
+   "viewCount": 145506,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "RT391K42AfA",
+   "url": "https://youtu.be/RT391K42AfA",
+   "title": "FIX Your WEAK DOUBLES With ONE EASY EXERCISE!!",
+   "channel": "Rob Brown",
+   "channelHandle": "@RobBeatdownBrown",
+   "channelUrl": "https://www.youtube.com/@RobBeatdownBrown",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "13:07",
+   "durationSec": 787,
+   "viewCount": 750332,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "mfTJjp_ieVg",
+   "url": "https://youtu.be/mfTJjp_ieVg",
+   "title": "BEGINNER DRUMMERS: The 5 MUST KNOW Drum Rudiments",
+   "channel": "Stephen Taylor",
+   "channelHandle": "@StephenTaylorDrums",
+   "channelUrl": "https://www.youtube.com/@StephenTaylorDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "3:45",
+   "durationSec": 225,
+   "viewCount": 422165,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "zJBcPRyBd8U",
+   "url": "https://youtu.be/zJBcPRyBd8U",
+   "title": "How To Play a Drum Roll | Stephen Taylor Drum Lesson",
+   "channel": "Stephen Taylor",
+   "channelHandle": "@StephenTaylorDrums",
+   "channelUrl": "https://www.youtube.com/@StephenTaylorDrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:58",
+   "durationSec": 298,
+   "viewCount": 363941,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "h5SQQMcAu0Y",
+   "url": "https://youtu.be/h5SQQMcAu0Y",
+   "title": "The 3 BEST Beginner Drum Exercises - Drum Lesson | Drum Beats Online",
+   "channel": "Drum Beats Online",
+   "channelHandle": "@DrumBeatsOnline",
+   "channelUrl": "https://www.youtube.com/@DrumBeatsOnline",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "11:55",
+   "durationSec": 715,
+   "viewCount": 3350554,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "aud8G25cXVw",
+   "url": "https://youtu.be/aud8G25cXVw",
+   "title": "How To Build Hand Speed FAST! (Just Do THIS!)",
+   "channel": "Drum Beats Online",
+   "channelHandle": "@DrumBeatsOnline",
+   "channelUrl": "https://www.youtube.com/@DrumBeatsOnline",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "10:34",
+   "durationSec": 634,
+   "viewCount": 2927741,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": true
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "eQV3ZZUjc8Q",
+   "url": "https://youtu.be/eQV3ZZUjc8Q",
+   "title": "Finger Technique Drumming Exercises (Drum Practice Pad Solo Included)",
+   "channel": "jaredfalk",
+   "channelHandle": "@jaredfalk",
+   "channelUrl": "https://www.youtube.com/@jaredfalk",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "7:21",
+   "durationSec": 441,
+   "viewCount": 701261,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "S55Ta5r6Dv0",
+   "url": "https://youtu.be/S55Ta5r6Dv0",
+   "title": "Learn this FIRST on a practice pad",
+   "channel": "Jack Oliver",
+   "channelHandle": "@jackoliverdrums",
+   "channelUrl": "https://www.youtube.com/@jackoliverdrums",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "5:08",
+   "durationSec": 308,
+   "viewCount": 260212,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "6tSlTNHYogk",
+   "url": "https://youtu.be/6tSlTNHYogk",
+   "title": "Practice Pad Exercise That GROOVES!",
+   "channel": "Jeff Randall",
+   "channelHandle": "@JeffRandallDrumming",
+   "channelUrl": "https://www.youtube.com/@JeffRandallDrumming",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "4:21",
+   "durationSec": 261,
+   "viewCount": 206574,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "warm_up",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "WSC7iujjg_o",
+   "url": "https://youtu.be/WSC7iujjg_o",
+   "title": "All 40 Rudiments - Daily Drum Lesson",
+   "channel": "Daily Drum Lesson",
+   "channelHandle": "@DailyDrumLesson",
+   "channelUrl": "https://www.youtube.com/@DailyDrumLesson",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "29:50",
+   "durationSec": 1790,
+   "viewCount": 2133622,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "MrLtcJtXoZ8",
+   "url": "https://youtu.be/MrLtcJtXoZ8",
+   "title": "Stick Control Exercises for marching snare drummers",
+   "channel": "Freestyle Rudiments",
+   "channelHandle": "@FreestyleRudiments",
+   "channelUrl": "https://www.youtube.com/@FreestyleRudiments",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "7:50",
+   "durationSec": 470,
+   "viewCount": 69213,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "wUSPBp4rp18",
+   "url": "https://youtu.be/wUSPBp4rp18",
+   "title": "How To Build Hand Speed FAST! (Just Do THIS)",
+   "channel": "Dimitri Fantini",
+   "channelHandle": "@DimitriFantini",
+   "channelUrl": "https://www.youtube.com/@DimitriFantini",
+   "language": "EN",
+   "languageDetail": "EN",
+   "isShort": false,
+   "duration": "12:54",
+   "durationSec": 774,
+   "viewCount": 835898,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "za-YiV7Qepo",
+   "url": "https://youtu.be/za-YiV7Qepo",
+   "title": "LECTURA de RITMOS en BATERÍA - Desde 0 (Partituras de Batería)",
+   "channel": "PichuDrummer",
+   "channelHandle": "@PichuDrummer",
+   "channelUrl": "https://www.youtube.com/@PichuDrummer",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "19:01",
+   "durationSec": 1141,
+   "viewCount": 47524,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": true,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "9-QJug10_TA",
+   "url": "https://youtu.be/9-QJug10_TA",
+   "title": "【ドラム講座】アクセント移動の基礎練習【令】Drum Lesson",
+   "channel": "Rei 令 ドラム教室スクルド",
+   "channelHandle": "@drumsklud",
+   "channelUrl": "https://www.youtube.com/@drumsklud",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "6:39",
+   "durationSec": 399,
+   "viewCount": 72902,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "QD2U-3uvtkg",
+   "url": "https://youtu.be/QD2U-3uvtkg",
+   "title": "アクセント移動２【自宅練習シリーズ】基礎２",
+   "channel": "黒田和良【学校では教えてくれない音楽のちゃんねる】",
+   "channelHandle": "@Kuroda",
+   "channelUrl": "https://www.youtube.com/@Kuroda",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "9:06",
+   "durationSec": 546,
+   "viewCount": 6751,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "accent_flam",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "5KsQnhVtYnk",
+   "url": "https://youtu.be/5KsQnhVtYnk",
+   "title": "\"実用\"ダブルストロークの練習法",
+   "channel": "StudioLiteドラム教室",
+   "channelHandle": "@スタジオライトドラム教室",
+   "channelUrl": "https://www.youtube.com/@スタジオライトドラム教室",
+   "language": "JA",
+   "languageDetail": "JA",
+   "isShort": false,
+   "duration": "0:30",
+   "durationSec": 30,
+   "viewCount": 572348,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "DcsplVMzAnI",
+   "url": "https://youtu.be/DcsplVMzAnI",
+   "title": "los RUDIMENTOS MÁS IMPORTANTES y como tocarlos bien",
+   "channel": "Zebendrums",
+   "channelHandle": "@Zebendrums",
+   "channelUrl": "https://www.youtube.com/@Zebendrums",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "16:07",
+   "durationSec": 967,
+   "viewCount": 102966,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "kx2nislTjT8",
+   "url": "https://youtu.be/kx2nislTjT8",
+   "title": "Lección 14: Lectura rítmica básica II. Clases de bateria en Donosti y Bilbo!",
+   "channel": "bjorndrums (Bjorn Mendizabal Hansen)",
+   "channelHandle": "@bjornmendizabaldrums",
+   "channelUrl": "https://www.youtube.com/@bjornmendizabaldrums",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "5:57",
+   "durationSec": 357,
+   "viewCount": 16270,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "cqoZwARe4LM",
+   "url": "https://youtu.be/cqoZwARe4LM",
+   "title": "Lección 13: Lectura rítmica básica I. Clases batería en Donosti y Bilbo",
+   "channel": "bjorndrums (Bjorn Mendizabal Hansen)",
+   "channelHandle": "@bjornmendizabaldrums",
+   "channelUrl": "https://www.youtube.com/@bjornmendizabaldrums",
+   "language": "ES",
+   "languageDetail": "ES",
+   "isShort": false,
+   "duration": "7:16",
+   "durationSec": 436,
+   "viewCount": 13556,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "zfdcdhbkBKE",
+   "url": "https://youtu.be/zfdcdhbkBKE",
+   "title": "5 étapes / exercices pour débloquer le roulement - Cours de batterie - A Vos Baguettes",
+   "channel": "A Vos Baguettes",
+   "channelHandle": "@a_vos_baguettes",
+   "channelUrl": "https://www.youtube.com/@a_vos_baguettes",
+   "language": "OTHER",
+   "languageDetail": "FR",
+   "isShort": false,
+   "duration": "18:42",
+   "durationSec": 1122,
+   "viewCount": 66327,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "SJaZAHLJpwQ",
+   "url": "https://youtu.be/SJaZAHLJpwQ",
+   "title": "Technique caisse claire : les Ra (3, 5, 7 9) et une marche [Débutant]",
+   "channel": "Académie Puchol - Serge Puchol",
+   "channelHandle": "@AcadémiePuchol-SergePuchol",
+   "channelUrl": "https://www.youtube.com/@AcadémiePuchol-SergePuchol",
+   "language": "OTHER",
+   "languageDetail": "FR",
+   "isShort": false,
+   "duration": "6:04",
+   "durationSec": 364,
+   "viewCount": 78735,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": true,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "qKnRiJ4MFac",
+   "url": "https://youtu.be/qKnRiJ4MFac",
+   "title": "Cours de Batterie - Exercice de caisse claire",
+   "channel": "Apprendre La Batterie.com",
+   "channelHandle": "@Apprendrelabatterieenligne",
+   "channelUrl": "https://www.youtube.com/@Apprendrelabatterieenligne",
+   "language": "OTHER",
+   "languageDetail": "FR",
+   "isShort": false,
+   "duration": "10:39",
+   "durationSec": 639,
+   "viewCount": 47028,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "-oC6i6hHK44",
+   "url": "https://youtu.be/-oC6i6hHK44",
+   "title": "Schlagzeug Aufwärmübung mit dem 4 Stroke Roll Drum Rudiment",
+   "channel": "STICKTRICKS",
+   "channelHandle": "@SticktricksDe",
+   "channelUrl": "https://www.youtube.com/@SticktricksDe",
+   "language": "OTHER",
+   "languageDetail": "DE",
+   "isShort": false,
+   "duration": "22:28",
+   "durationSec": 1348,
+   "viewCount": 6163,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "warm_up",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "vv2Ly27p2cs",
+   "url": "https://youtu.be/vv2Ly27p2cs",
+   "title": "Diese 5 Rudiments solltest du drauf haben! ( Nützlich für Grooves, Fills & Handtechnik )",
+   "channel": "Dustin Sander Schlagzeugcoach",
+   "channelHandle": "@dustinsanderschlagzeugcoach",
+   "channelUrl": "https://www.youtube.com/@dustinsanderschlagzeugcoach",
+   "language": "OTHER",
+   "languageDetail": "DE",
+   "isShort": false,
+   "duration": "9:57",
+   "durationSec": 597,
+   "viewCount": 3426,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "8xW7UivSrI4",
+   "url": "https://youtu.be/8xW7UivSrI4",
+   "title": "Das Einzige, das du am Schlagzeug WIRKLICH üben musst!",
+   "channel": "Schlagzeugunterricht Robert Fischer",
+   "channelHandle": "@SchlagzeugunterrichtRbrtFschr",
+   "channelUrl": "https://www.youtube.com/@SchlagzeugunterrichtRbrtFschr",
+   "language": "OTHER",
+   "languageDetail": "DE",
+   "isShort": false,
+   "duration": "10:50",
+   "durationSec": 650,
+   "viewCount": 5183,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "GaefkRvrRRg",
+   "url": "https://youtu.be/GaefkRvrRRg",
+   "title": "Du musst nur 2 Rudiments kennen, um schnell Schlagzeug zu spielen",
+   "channel": "Schlagzeugunterricht Robert Fischer",
+   "channelHandle": "@SchlagzeugunterrichtRbrtFschr",
+   "channelUrl": "https://www.youtube.com/@SchlagzeugunterrichtRbrtFschr",
+   "language": "OTHER",
+   "languageDetail": "DE",
+   "isShort": false,
+   "duration": "10:34",
+   "durationSec": 634,
+   "viewCount": 2281,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "-CoLqmq5v9M",
+   "url": "https://youtu.be/-CoLqmq5v9M",
+   "title": "零鼓打#4 基礎節奏練習 (16分音符、切分音)",
+   "channel": "Jemi x 簡 ‧ 鼓",
+   "channelHandle": "@DrummerJemi",
+   "channelUrl": "https://www.youtube.com/@DrummerJemi",
+   "language": "OTHER",
+   "languageDetail": "ZH",
+   "isShort": false,
+   "duration": "9:32",
+   "durationSec": 572,
+   "viewCount": 66703,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rhythm_reading",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "1LcQ3pmN5o0",
+   "url": "https://youtu.be/1LcQ3pmN5o0",
+   "title": "單擊就是要這樣練 | Jacob老師 | JDAC. 爵士鼓課程",
+   "channel": "JDAC. 爵士鼓學校",
+   "channelHandle": "@JDAC",
+   "channelUrl": "https://www.youtube.com/@JDAC",
+   "language": "OTHER",
+   "languageDetail": "ZH",
+   "isShort": false,
+   "duration": "12:45",
+   "durationSec": 765,
+   "viewCount": 19220,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "wt4lgskDMPY",
+   "url": "https://youtu.be/wt4lgskDMPY",
+   "title": "Tre Esercizi per i Colpi Doppi #43",
+   "channel": "suonarelabatteria",
+   "channelHandle": "@suonarelabatteria",
+   "channelUrl": "https://www.youtube.com/@suonarelabatteria",
+   "language": "OTHER",
+   "languageDetail": "IT",
+   "isShort": false,
+   "duration": "2:50",
+   "durationSec": 170,
+   "viewCount": 24371,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": true,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "ygcUvt2x-Rg",
+   "url": "https://youtu.be/ygcUvt2x-Rg",
+   "title": "SBLOCCA IL COLPO SINGOLO - Suoniamo insieme! (Download Mp3 + PDF Esercizio)",
+   "channel": "suonarelabatteria",
+   "channelHandle": "@suonarelabatteria",
+   "channelUrl": "https://www.youtube.com/@suonarelabatteria",
+   "language": "OTHER",
+   "languageDetail": "IT",
+   "isShort": false,
+   "duration": "8:03",
+   "durationSec": 483,
+   "viewCount": 17631,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "speed_endurance",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "byxBqk5vdqE",
+   "url": "https://youtu.be/byxBqk5vdqE",
+   "title": "Os 4 Rudimentos Mais Importantes da Bateria | Marques Galles",
+   "channel": "Marques Galles DrumCamp",
+   "channelHandle": "@marques_galles",
+   "channelUrl": "https://www.youtube.com/@marques_galles",
+   "language": "OTHER",
+   "languageDetail": "PT",
+   "isShort": false,
+   "duration": "14:43",
+   "durationSec": 883,
+   "viewCount": 153795,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "Ei_9uiSMsag",
+   "url": "https://youtu.be/Ei_9uiSMsag",
+   "title": "5 Rudimentos que todo Baterista Precisa Saber",
+   "channel": "Tocando Bateria do Zero",
+   "channelHandle": "@TocandoBateriadoZero",
+   "channelUrl": "https://www.youtube.com/@TocandoBateriadoZero",
+   "language": "OTHER",
+   "languageDetail": "PT",
+   "isShort": false,
+   "duration": "14:20",
+   "durationSec": 860,
+   "viewCount": 153212,
+   "type": "lesson",
+   "difficulty": "beginner",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  },
+  {
+   "videoId": "I-ZdfX_nrV4",
+   "url": "https://youtu.be/I-ZdfX_nrV4",
+   "title": "3 EXERCÍCIOS PARA TURBINAR O PAPA-MAMA (Double Stroke Roll) | PEDRO TINELLO",
+   "channel": "Pedro Tinello",
+   "channelHandle": "@pedrotinello",
+   "channelUrl": "https://www.youtube.com/@pedrotinello",
+   "language": "OTHER",
+   "languageDetail": "PT",
+   "isShort": false,
+   "duration": "10:33",
+   "durationSec": 633,
+   "viewCount": 38180,
+   "type": "lesson",
+   "difficulty": "intermediate",
+   "category": "rudiment",
+   "match_grade": "structured_lesson",
+   "has_notation_hint": false,
+   "has_sticking_hint": false,
+   "bpm_hint": null,
+   "onscreen_verified": {
+    "notation": false,
+    "sticking": false,
+    "bpm": false
+   },
+   "verified": {
+    "oembed": true,
+    "thumbnail": true,
+    "frameSample": true
+   }
+  }
+ ]
+}
