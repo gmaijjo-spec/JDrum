@@ -219,8 +219,8 @@ TRANSCRIBED = {
     "Bvl8vE6_kag": {
         "title": "사랑해요",
         "artist": "고은희,이정란",
-        "pdf": "documents/drum-standard/채보_사랑해요_Bvl8vE6_kag_v1.0.pdf",
-        "version": "v1.0 · 2026-12-29 · 유튜브 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 4쪽 · 68마디 · 10섹션 · 4마디 1줄 · ♩ = 72 · 슬로우 고고 · 마디별 가사 큐)",
+        "pdf": "documents/drum-standard/채보_사랑해요_Bvl8vE6_kag_v2.0.pdf",
+        "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 67마디 · 10섹션 · 4마디 1줄 · ♩ = 72 · 슬로우 고고 · 마디별 가사 큐)",
         "pages": 4,
         "prefix": "scores/Bvl8vE6_kag",
     },
@@ -247,8 +247,8 @@ TRANSCRIBED = {
     "30HsNvHgyoI": {
         "title": "EVERYTHING",
         "artist": "검정치마",
-        "pdf": "documents/drum-standard/채보_EVERYTHING_30HsNvHgyoI_v1.0.pdf",
-        "version": "v1.0 · 2026-12-29 · 유튜브 오버레이 전 구간 대조 · 전곡 완곡판 (A4 4쪽 · 66마디 · 8섹션 · 4마디 1줄 · ♩ = 60 · 마디별 가사 큐)",
+        "pdf": "documents/drum-standard/채보_EVERYTHING_30HsNvHgyoI_v2.0.pdf",
+        "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 66마디 · 8섹션 · 4마디 1줄 · ♩ = 60 · 마디별 가사 큐)",
         "pages": 4,
         "prefix": "scores/30HsNvHgyoI",
     },
@@ -256,9 +256,9 @@ TRANSCRIBED = {
     "t0HumHC2C8M": {
         "title": "고향역",
         "artist": "나훈아",
-        "pdf": "documents/drum-standard/채보_고향역_t0HumHC2C8M_v1.0.pdf",
-        "version": "v1.0 · 2026-12-29 · 유튜브 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 3쪽 · 60마디 · 9섹션 · 4마디 1줄 · ♩ = 124 · 16분 하이햇 · 마디별 가사 큐)",
-        "pages": 3,
+        "pdf": "documents/drum-standard/채보_고향역_t0HumHC2C8M_v2.0.pdf",
+        "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 60마디 · 9섹션 · 4마디 1줄 · ♩ = 124 · 마디별 가사 큐)",
+        "pages": 4,
         "prefix": "scores/t0HumHC2C8M",
     },
     # 1권 #21 (nCtwN7xubX4) — 허공 · 조용필
@@ -309,8 +309,8 @@ TRANSCRIBED = {
     "KHAE02wsKmk": {
         "title": "Listen",
         "artist": "Beyoncé",
-        "pdf": "documents/drum-standard/채보_Listen_KHAE02wsKmk_v1.0.pdf",
-        "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 9~55마디 대조 · 전곡 완곡판 (A4 3쪽 · 55마디 · 7섹션 · 4마디 1줄 · ♩ = 65 · 마디별 가사 큐)",
+        "pdf": "documents/drum-standard/채보_Listen_KHAE02wsKmk_v2.0.pdf",
+        "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 3쪽 · 54마디 · 9섹션 · 4마디 1줄 · ♩ = 65 · 마디별 가사 큐)",
         "pages": 3,
         "prefix": "scores/KHAE02wsKmk",
     },
