@@ -254,6 +254,17 @@ def main():
         pg.evaluate("document.getElementById('svClose').click()")
         pg.wait_for_timeout(200)
 
+        # 3-2d) 채보 완료한 50MSofrFuaA(세영드럼) 초록 PDF ✓ → 악보 뷰어 (scores/50MSofrFuaA.webp · 4쪽)
+        r_se = search_all("Endless")
+        r_se_hit = [x for x in r_se if x["id"] == "ch_50MSofrFuaA"]
+        check("검색 'Endless' → ch_50MSofrFuaA 1건 · 초록 PDF ✓", len(r_se_hit) == 1 and r_se_hit[0]["on"] and r_se_hit[0]["pdf"] == "PDF ✓" and "플라워" in r_se_hit[0]["title"], r_se)
+        pg.evaluate("document.querySelector('#pageList .row[data-id=\"ch_50MSofrFuaA\"] .chip.pdf.on').click()")
+        pg.wait_for_timeout(500)
+        sve = pg.evaluate("""() => { const sv=document.getElementById('scoreViewer'); const img=sv.querySelector('img'); return {open: !sv.hidden, imgs: sv.querySelectorAll('img').length, src: img?img.getAttribute('src'):'', page: document.getElementById('svPage').textContent}; }""")
+        check("Endless PDF ✓ 악보 뷰어 열림 (4쪽)", sve["open"] and sve["imgs"] == 4 and sve["src"] == "scores/50MSofrFuaA.webp" and sve["page"].startswith("1 / 4"), sve)
+        pg.evaluate("document.getElementById('svClose').click()")
+        pg.wait_for_timeout(200)
+
         # 3-3) 회색 PDF 버튼 → 요청 문구 즉시 복사 + 하단 시트 (미채보 곡 8pxr-qce13U 바람아 멈추어다오)
         search_all("바람아 멈추어다오")
         REQ_EXP = "JDrum 드럼악보 PDF 채보 요청: 바람아 멈추어다오 — 이지연 (https://youtu.be/8pxr-qce13U)"

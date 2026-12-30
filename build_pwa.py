@@ -388,8 +388,17 @@ TRANSCRIBED = {
         "pages": 7,
         "prefix": "scores/Ra_uCzyNRfE",
     },
+    # 세영드럼채널(세영드럼) — 사용자 JDrum PDF 요청 버튼으로 접수 (2026-12-31)
+    # 유튜브 1080p 인쇄 악보 스트립 17시스템(72마디) 1:1 판독 · 6연음(16분 트리플렛) 필인
+    "50MSofrFuaA": {
+        "title": "Endless",
+        "artist": "플라워",
+        "pdf": "documents/drum-standard/채보_Endless_50MSofrFuaA_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 판독(1080p 스트립 17시스템 · 72마디) · 전곡 완곡판 (A4 4쪽 · 72마디 · 18섹션 · 4마디 1줄 · ♩ ≈ 74 · 4/4 · 6연음(16분 트리플렛) 필인 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/50MSofrFuaA",
+    },
 }
-
 # [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
 # (매일 5곡 작업이 나중에 같은 곡을 하드코딩 사전에 정식으로 추가하면 그 내용이 이깁니다.)
