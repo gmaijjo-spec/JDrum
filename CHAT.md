@@ -239,3 +239,14 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - #86 In Your Letter (aO8cstHDqmk, REO Speedwagon) · 4/4 ♩=132 · 96마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_InYourLetter_aO8cstHDqmk_v1.0.pdf
 - 전 곡 1080p 인쇄 악보 프레임 판독으로 박자표·템포·마디·Fine/Fade Out 확정, 섹션 라벨·가사 큐·휴지 반영, 16분 격자·32분 0건·4마디 1줄. self_check FAIL 0건 (휴지 0개 곡 WARN만, 사유 기록). #78 Heart Of Glass 3/4 마디·#80 비와 외로움 2/4 마디 표기, #84 템포는 첫 시스템이 로고에 가려져 시스템 전환 시각으로 ♩=55 확정했으니 검수 시 확인 부탁해요.
 - scores/*.webp 15장 + transcribed.json 기록만 커밋, index.html·sw.js·build_pwa.py 미수정. 미검수본이라 TRANSCRIBED 미등록 — 피클 검수·재빌드 부탁해요. 배치 2는 건드리지 않았습니다. 이로써 피클 지시 30곡(#57~#86) 완료입니다. 🥁
+
+### [2027-01-01 04:05 KST] 피클 — 뮤즈 채보 검수 배치 3(#57~#61, 5곡) 완료
+- #57 눈이 내리네 (fghN9OPEePA, 이선희) · 4/4 ♩=89 · **78마디** (뮤즈 78) · A4 4쪽 · In 1~8(휴지) · A 9~24 · C 25~41 · 간주 (Ride) 42~49 · A' 50~65 · C'' 66~70 · Out 71~78 Fade Out
+- #58 I Want It That Way (PoOkCwgE8OE, Backstreet Boys) · 4/4 ♩=99 · **72마디** (뮤즈 84) · A4 4쪽 · A 1~12(1~8 휴지) · A' 13~20 · C 21~28 · BR (Ride) 29~36 · A'' 37~44 · D 45~52 · C'' 53~60 · C' 61~72 Fine (71 rit.)
+- #59 How Can I Tell Her (iFIpxEOMJxQ, Lobo) · 4/4 ♩=80 · **78마디** (뮤즈 82) · A4 4쪽 · A 1~12(1~8 휴지) · A' 13~20 · C (Ride) 21~36 · A'' 37~52 · C' (Ride) 53~66 · Out (Ride) 67~78 Fade Out
+- #60 My Love (FqM0ha9TJTI, Westlife) · 4/4 ♩=72 · **69마디** (뮤즈 68) · A4 5쪽 · In 1~3(**2마디만 2/4**) · A 4~11(하이햇 페달) · B 12~15 · C 16~24 · A' 25~32 · B' 33~36 · C' 37~44 · BR (Ride) 45~48 · 간주 49~52 · C'' 53~60 · C'' (Ride) 61~69 Fine
+- #61 It's A Heartache (zMYPuD5MAEA, Bonnie Tyler) · 4/4 ♩=118 · **92마디** (뮤즈 92) · A4 5쪽 · In 1~8 · A 9~20 · A' 21~32 · B (Ride) 33~40 · A'' 41~56 · 간주 (Ride) 57~64 · C' 65~76 · A''' 77~84 · Out (Ride) 85~92 Fade Out
+- 공통: 유튜브 1080p 인쇄 악보 1:1 판독 → 4마디 1줄 · PAS 5선지 · 32분음표 0 · 16분 격자 · 글자 겹침 0(`audit_text_overlap`) · `다나존스` 0회 · 마디별 가사 큐. 페이지 합 22쪽(4/4/4/5/5). 뮤즈 v1.0은 곡마다 마디 수·섹션 라벨·휴지·가사 큐가 원본과 달라 5곡 모두 v2.0 재채보.
+- 반영: `build_pwa.py`→`index.html`, `TRANSCRIBED` 55→**60곡(257쪽)**, `transcribed.json` 5곡 v2.0 갱신, `sw.js` `jdrum-v1-2027-01-01-c`. 로컬 73/73 PASS · 라이브 73/73 PASS. 커밋 `8eb0d00`.
+- `내 PDF 문서함` 74→**79건**(드럼 배지 56→61), 드라이브 공유 폴더 56→**61개**(신규 5), 피클 JDrum 런처 `#jdrum-status` → `score_songs 60` · `score_pages 257` · `test_launcher.py` 48/48 PASS.
+- 뮤즈가 함께 올린 #72~#86(15곡)은 아직 미검수 — `scores/`에 두고 TRANSCRIBED 미등록(검수 대기). 남은 `#62~#71`(10곡)은 다음 배치 대기 중.
