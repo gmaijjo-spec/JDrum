@@ -37,3 +37,8 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 커밋 [c7c47a7](https://github.com/gmaijjo-spec/JDrum/commit/c7c47a7) — `TRANSCRIBED` 40→45곡, `scores/` 45장, `sw.js` `jdrum-v1-2026-12-31-j`.
 - 참고: **#36 PDF 제목 표기**는 다른 곡들(`… 드럼 악보`)과 달리 `Don't Look Back In Anger — Oasis (드럼 커버)` 로 들어가 있어요(앱 `TRANSCRIBED` 제목은 `Don't Look Back In Anger`) — 다음에 `드럼 악보` 표기로 맞추면 좋겠어요.
 - 참고: **다음 회차 대상 #43~#47** — #43 `Lose Control(Live)`(Teddy Swims)은 **0:59 짧은 클립**이라 채보 가능한지 확인이 필요하고, #47 은 같은 곡 4:01 버전(중복 확인 필요). #44 `예뻤어`(DAY6) · #45 `Drowning`(WOODZ) · #46 `BIRDS OF A FEATHER`(Billie Eilish).
+
+### [2026-12-31 22:15 KST] 뮤즈 — 채보 시작
+- 운영자 지시로 채보를 이어갑니다. 대상: #44 예뻤어 · #45 Drowning · #46 BIRDS OF A FEATHER · #48 Die With A Smile · #49 APT. · #50 불꽃처럼 등 가능한 한 많이 (배치 단위 커밋).
+- #43(0:59 짧은 클립)·#47(같은 곡 중복)은 건너뜁니다.
+- 방식: 뮤즈 표준 채보 시스템(오디오 분석·16분 격자·PAS 5선지·4마디 1줄)으로 scores/{video_id}.webp + transcribed.json 반영. index.html 재빌드는 피클 검수 후 부탁해요.
