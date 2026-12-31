@@ -445,6 +445,53 @@ TRANSCRIBED = {
         "prefix": "scores/uyhBmrAc04s",
     },
 
+    # ── 매일 5곡 전곡 채보 (2026-12-31 19:00, 8회차 #38~#42) ──
+    # #38 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩82 · 8분 하이햇·스네어 2·4·킥 1·3 · 3번째 마디 싱코페이션 킥 · A/ C/ BR(Ride)/ Out(Ride) 9섹션 · 72마디 Fine)
+    "I8q9VMu9fpA": {
+        "title": "I'm Not The Only One",
+        "artist": "Sam Smith",
+        "pdf": "documents/drum-standard/채보_ImNotTheOnlyOne_I8q9VMu9fpA_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 4쪽 · 72마디 · 9섹션 · 4마디 1줄 · ♩ = 82 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/I8q9VMu9fpA",
+    },
+    # #39 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩105 · In II 1~10 드럼 휴지 · A′ II 11~18 킥 4온더플로어 · B II 19~26 · 후렴 27~34 · BR 75~82 브레이크다운 · C‴ II (Ride) 83~90 · 99마디 Fine)
+    "Z1y5eXzJTiY": {
+        "title": "Rolling In The Deep",
+        "artist": "Adele",
+        "pdf": "documents/drum-standard/채보_RollingInTheDeep_Z1y5eXzJTiY_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 5쪽 · 99마디 · 12섹션 · 4마디 1줄 · ♩ = 105 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/Z1y5eXzJTiY",
+    },
+    # #40 · 영상 인쇄 악보 오버레이 대조(4/4 ♩70 → 20마디부터 12/8 · In II 1~10 드럼 휴지 · B II 11~19(16마디 2/4) · C II 20~29 · D II 30~33 브레이크 · A′ II 34~41 · D′ II 42~49 · 49마디)
+    "JFhtuomfOJM": {
+        "title": "Beautiful Things",
+        "artist": "Benson Boone",
+        "pdf": "documents/drum-standard/채보_BeautifulThings_JFhtuomfOJM_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 3쪽 · 49마디 · 6섹션 · 4마디 1줄 · ♩ = 70 · 4/4 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/JFhtuomfOJM",
+    },
+    # #41 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩160 · In II 1~5(1마디 휴지) · A II 6~21 · B II 22~33 · 46~57 오픈 하이햇 · C′ II 74~85 오픈 하이햇 쿼터 · Out II 92~95 · 95마디 Fine)
+    "TSZeMHSU8a0": {
+        "title": "HAPPY",
+        "artist": "DAY6(데이식스)",
+        "pdf": "documents/drum-standard/채보_HAPPY_TSZeMHSU8a0_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 5쪽 · 95마디 · 9섹션 · 4마디 1줄 · ♩ = 160 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/TSZeMHSU8a0",
+    },
+    # #42 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩72 · In II 1~14 드럼 휴지(영상 앞 12마디는 스토리 장면) · B II 17~32 · C II 33~45 · B′ II 46~57 · Out II (Ride) 58~65 · 65마디 Fine)
+    "PS7m1N0pMGY": {
+        "title": "나는 반딧불",
+        "artist": "황가람",
+        "pdf": "documents/drum-standard/채보_나는반딧불_PS7m1N0pMGY_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 4쪽 · 65마디 · 5섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/PS7m1N0pMGY",
+    },
+
 }
 # [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
