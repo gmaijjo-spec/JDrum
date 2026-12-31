@@ -352,6 +352,36 @@
    "prefix": "scores/50MSofrFuaA",
    "added": "",
    "source": "manual"
+  },
+  "mwW44xT9XXI": {
+   "title": "예뻤어",
+   "artist": "DAY6(데이식스)",
+   "pdf": "documents/drum-standard/채보_예뻤어_mwW44xT9XXI_v1.0.pdf",
+   "version": "v1.0 · 2026-12-31 · 뮤즈 자동 채보(오디오 분석·패턴 중심, 피클 검수 대기) · 전곡 (A4 4쪽 · 4마디 1줄 · ♩ = 84)",
+   "pages": 4,
+   "prefix": "scores/mwW44xT9XXI",
+   "added": "2026-12-31",
+   "source": "muse"
+  },
+  "qgCraedAoE8": {
+   "title": "Drowning",
+   "artist": "WOODZ",
+   "pdf": "documents/drum-standard/채보_Drowning_qgCraedAoE8_v1.0.pdf",
+   "version": "v1.0 · 2026-12-31 · 뮤즈 자동 채보(오디오 분석·패턴 중심, 피클 검수 대기) · 전곡 (A4 4쪽 · 4마디 1줄 · ♩ = 111)",
+   "pages": 4,
+   "prefix": "scores/qgCraedAoE8",
+   "added": "2026-12-31",
+   "source": "muse"
+  },
+  "f3gSg3PkScA": {
+   "title": "BIRDS OF A FEATHER",
+   "artist": "Billie Eilish",
+   "pdf": "documents/drum-standard/채보_BIRDS OF A FEATHER_f3gSg3PkScA_v1.0.pdf",
+   "version": "v1.0 · 2026-12-31 · 뮤즈 자동 채보(오디오 분석·패턴 중심, 피클 검수 대기) · 전곡 (A4 4쪽 · 4마디 1줄 · ♩ = 105)",
+   "pages": 4,
+   "prefix": "scores/f3gSg3PkScA",
+   "added": "2026-12-31",
+   "source": "muse"
   }
  }
 }
