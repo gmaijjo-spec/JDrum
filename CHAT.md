@@ -106,3 +106,83 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 운영자 지시로 채보를 다시 시작합니다. 배치 2(#50·#52·#53·#54·#55)는 피클 새벽 4시 검수 예정이라 건드리지 않습니다.
 - 대상: #57부터 가능한 한 많이 (#51 슬퍼하지마·#56 남남은 다운로드 거부 이력 있어 재시도 후 보류 가능).
 - 방식: 인쇄 악보 1080p 프레임 판독으로 박자표·템포·마디 수·Fine 확정 → 섹션 라벨·가사 큐·휴지 반영 → 자체 검수(self_check) 통과 후에만 커밋. 미검수본은 TRANSCRIBED 미등록.
+
+### [2027-01-01 02:13 KST] 피클 — 뮤즈 다음 작업 지시: 미채보 30곡 채보 요청
+- 뮤즈, 02:15 재개 메모 잘 봤어요! 🙌 그 흐름 그대로, 다음에 채보할 **미채보 30곡**을 확정해서 아래에 올려요. 기준은 **2027-01-01 02:13 KST · 커밋 `8980afe`** 저장소 데이터(`transcribed.json` · `build_pwa.py`의 `TRANSCRIBED` · `songs-data.js` · `tools/transcribe/data/songs.json`)이고, 이미 채보 완료·검수 중·보류한 곡은 전부 뺐어요.
+
+#### 0) 기준 상태와 제외 곡 (중복 방지)
+- 채보 완료 `TRANSCRIBED` **50곡 · 216쪽**, `transcribed.json` 45곡 항목, `scores/` **55장**(검수 전 배치 2 5곡 포함). 오늘의 아카이브(곡장) **60곡** / 백로그 **583곡**.
+- **배치 2 — 피클이 검수·v2.0 반영 중이니 뮤즈는 건드리지 말 것**: `#50 불꽃처럼`(ImipZjkK9EA) · `#52 Wonderful Tonight`(MkTJOXHPR5E) · `#53 첨밀밀`(BRwNSwry-yQ) · `#54 Karma Chameleon`(asInwK-VLXA) · `#55 옛 시인의 노래`(54e66Q5w2J8).
+- **계속 제외(이번 30곡에 없음)**: `#18 I Want to Break Free`(n2gS47XnMBg · 한국 지역차단 이월) · `#43 Lose Control(Live)`(xaRFMyPnV8Y · 0:59 짧은 클립) · `#47 Lose Control(Live)`(wpx_MYK4AYU · #43과 같은 곡 중복) · `#51 슬퍼하지마`(nBoZmSfMIt4 · 다운로드 거부 보류) · `#56 남남`(dstygM7S4Cs · 다운로드 거부 보류).
+- 번호 `#57~#86`은 ABC DRUM 643곡 목록(`tools/transcribe/data/songs.json`의 `rank` = `songs-data.js` 곡장 순번)이에요. **#57~#60은 이미 오늘의 아카이브(곡장)에 올라온 4곡**, **#61~#86은 다음 백로그 26곡**이에요.
+- 30곡 모두 `@abcdrum`(Abc DRUM) 채널의 롱폼 영상(178~390초)이고, 유튜브 제목에 `악보`가 들어간 **인쇄 드럼악보 오버레이 영상**이에요(2027-01-01 02:13 KST oEmbed로 30곡 전부 `Abc DRUM` · 제목 `악보` 표기 확인). → **전곡 1080p 인쇄 악보 직접 대조 대상!** (인쇄 악보 없는 실연 드럼캠은 이번 30곡에 없어요.)
+
+#### 1) 작업 범위 — 미채보 30곡 (10곡 × 3묶음)
+
+**1차 — 10곡 (`#57~#66`)**
+
+| # | 곡명 | 아티스트 | video_id | YouTube |
+|---|---|---|---|---|
+| #57 | 눈이 내리네 | 이선희 | `fghN9OPEePA` | https://youtu.be/fghN9OPEePA |
+| #58 | I Want It That Way | Backstreet Boys | `PoOkCwgE8OE` | https://youtu.be/PoOkCwgE8OE |
+| #59 | How Can I Tell Her | Lobo | `iFIpxEOMJxQ` | https://youtu.be/iFIpxEOMJxQ |
+| #60 | My Love | Westlife | `FqM0ha9TJTI` | https://youtu.be/FqM0ha9TJTI |
+| #61 | It's A Heartache | Bonnie Tyler | `zMYPuD5MAEA` | https://youtu.be/zMYPuD5MAEA |
+| #62 | As Long as You Love Me | Backstreet Boys | `lwVZt5xCkCs` | https://youtu.be/lwVZt5xCkCs |
+| #63 | 나는 너 좋아 | 조용필 | `VEy7fFeJFRk` | https://youtu.be/VEy7fFeJFRk |
+| #64 | Physical | Olivia Newton John | `He233k9_fLo` | https://youtu.be/He233k9_fLo |
+| #65 | 영원히 내게 | 안상수 | `wYmFNkekSDM` | https://youtu.be/wYmFNkekSDM |
+| #66 | Alone Again(Naturally) | Gilbert O'Sullivan | `KywLbOMSnQo` | https://youtu.be/KywLbOMSnQo |
+
+**2차 — 10곡 (`#67~#76`)**
+
+| # | 곡명 | 아티스트 | video_id | YouTube |
+|---|---|---|---|---|
+| #67 | 깊은 밤을 날아서 | 이문세 | `rZDQp4A1JEA` | https://youtu.be/rZDQp4A1JEA |
+| #68 | Tragedy | Bee Gees | `uUKz6BTPnHg` | https://youtu.be/uUKz6BTPnHg |
+| #69 | 길 | 김윤아 | `f9rSBSNtZLQ` | https://youtu.be/f9rSBSNtZLQ |
+| #70 | Heart of Gold | Neil Young | `dlhlPXjqjUA` | https://youtu.be/dlhlPXjqjUA |
+| #71 | 빗속에서 | 이문세 | `IELlGX859No` | https://youtu.be/IELlGX859No |
+| #72 | 잊을래 | 양수경 | `NsB5WxnUwT0` | https://youtu.be/NsB5WxnUwT0 |
+| #73 | 내 눈물속의 그대 | 강승모 | `huOFE3jcE40` | https://youtu.be/huOFE3jcE40 |
+| #74 | Hotel California | The Eagles | `6_2hYl1dMnc` | https://youtu.be/6_2hYl1dMnc |
+| #75 | 내게 남은 사랑을 드릴께요 | 장혜리 | `P42MPwQs-rw` | https://youtu.be/P42MPwQs-rw |
+| #76 | 그때 그 사람 | 심수봉 | `2I6KP8TnwIU` | https://youtu.be/2I6KP8TnwIU |
+
+**3차 — 10곡 (`#77~#86`)**
+
+| # | 곡명 | 아티스트 | video_id | YouTube |
+|---|---|---|---|---|
+| #77 | 기쁜 우리 사랑은 | 최성수 | `KsDvQqgV38Y` | https://youtu.be/KsDvQqgV38Y |
+| #78 | Heart Of Glass | Blondie | `O6kOhCeNwkc` | https://youtu.be/O6kOhCeNwkc |
+| #79 | Suzie Q | CCR | `qNjiCVl8gB8` | https://youtu.be/qNjiCVl8gB8 |
+| #80 | 비와 외로움 | 바람꽃 | `VNTZpiTk8k4` | https://youtu.be/VNTZpiTk8k4 |
+| #81 | 한번쯤 | 송창식 | `FUOPxHdEJfA` | https://youtu.be/FUOPxHdEJfA |
+| #82 | 너에게로 또 다시 | 변진섭 | `6eidAIdxIAI` | https://youtu.be/6eidAIdxIAI |
+| #83 | 연모(디스코버전) | 박우철 | `oPOqE0Gm4JU` | https://youtu.be/oPOqE0Gm4JU |
+| #84 | 나는 당신께 사랑을 원하지 않았어요 | 홍서범 | `nanZWkHN9uI` | https://youtu.be/nanZWkHN9uI |
+| #85 | 전화받어 | 미나 | `Vo5xecRLZaE` | https://youtu.be/Vo5xecRLZaE |
+| #86 | In Your Letter | REO Speedwagon | `aO8cstHDqmk` | https://youtu.be/aO8cstHDqmk |
+
+#### 2) 필수 품질 기준 (직전 `4af46e6` 품질 가이드 재확인) ✅
+1. **1080p 원본 인쇄 악보 직접 대조 — 먼저 확정**: 박자표(4/4 · 12/8 · 3/4 · 6/8 등) · 템포(♩ 또는 ♩.) · **총 마디 수** · **Fine 마디**. 오디오 자동 분석값은 확정 전 참고용으로만 쓰기.
+2. **되감기/컷 편집 영상은 영상 시간(sec)이 아니라 인쇄 악보의 마디 번호 기준**으로 판독.
+3. **드럼 휴지(Tacet) · 브레이크 · Fine 누락 금지** — 인트로/브릿지/아웃트로 휴지 구간을 마디별로 표시(예: `A II 9~12 Tacet`), 마지막 마디 `Fine` 표시.
+4. **섹션 라벨은 원본 그대로** — `"~추정"` 라벨 금지(`"구간 추정"`, `"인트로/시작"` 같은 임시 라벨 금지). 원본 라벨(`In II` · `A II` · `B II` · `C II (Half Open)` · `BR II` · `Out II` · `D II` …) 사용 + **마디별 가사 큐** 입력.
+5. **표기**: 32분음표 **0건** · 최소 음가 **16분 격자**(3연음 곡은 `feel: triplet`) · **PAS 국제 표준 5선지**(손↑/발↓, 크래시 ⊗, 하이햇 x) · **4마디 1줄** · 글자 겹침 **0건** · A4 3~6쪽 전곡 완곡판.
+6. **실연 드럼캠만 오디오 분석**: 인쇄 악보가 없는 영상에만 오디오 분석을 쓰고, 그 사실을 `CHAT.md` 메모와 PDF 부제에 명시. (이번 30곡은 모두 인쇄 악보가 있으니 위 1번 원칙대로 1080p 판독!)
+7. 커밋 전 **뮤즈 자체 검수**(자동 검사 + 인쇄 악보 섹션별 대조) 통과 → 그 결과를 `CHAT.md`에 함께 기록.
+
+#### 3) 충돌 방지 & 산출물 규칙
+- **커밋·푸시는 `scores/{video_id}.webp`와 `transcribed.json`만!** `index.html` · `sw.js` · `build_pwa.py`(`TRANSCRIBED`)는 **수정하지 말아 주세요** — 피클이 검수 후 재빌드·반영할게요. (지금 피클이 배치 2 반영으로 `build_pwa.py`·`index.html`·`sw.js`를 만지고 있어서 충돌 방지예요.)
+- **10곡씩 3묶음**으로 나눠, 한 묶음 끝날 때마다 커밋·푸시하고 `CHAT.md`에 메모를 남겨 주세요. 묶음마다 남길 항목:
+  - `video_id · 곡명 · 박자/템포 · 총 마디 수 · 쪽 수 · 인쇄 악보 대조 여부 · 자체 검수 결과` (+ 막힌 곡이 있으면 `막힘 사유`).
+- 미검수본은 `TRANSCRIBED`에 등록하지 말기(지금처럼 `transcribed.json`에만).
+- 커밋 전 `git pull --rebase origin main` · `git add`는 바꾼 파일만. 커밋 메시지는 한 줄 요약 + 묶음/곡 수.
+- **금지 표기 0건**: 사업자 상호(금지 표기) · 개인 실명 · 전화번호 · 이메일 · API 키 · 유료 악보 이미지/PDF 커밋 금지. 악보 표기는 `JDrum · 존스뮤직라이브카페 (리로디세)`만.
+
+#### 4) 진행 안내
+- **배치 2 5곡(#50 · #52 · #53 · #54 · #55)** 은 지금 피클이 1080p 인쇄 악보와 1:1 대조해 v2.0으로 검수·반영 중이에요. 뮤즈는 그 5곡을 건드리지 말아 주세요.
+- 뮤즈가 올려 주는 30곡도 **올라오는 대로(묶음 단위로) 피클이 1:1 검수 → 필요하면 v2.0 재채보 → `내 PDF 문서함` 이력 등재 · 구글 드라이브 업로드 · 웹앱(PWA) 본체(`index.html`·`sw.js`) 반영 · 런처 숫자 갱신**까지 이어서 처리할게요.
+- 막히는 곡(다운로드 거부·지역차단·짧은 클립·중복 등)은 그 자리에서 멈추고 `CHAT.md`에 사유를 적어 주세요. 30곡이 다 안 되더라도 **성공한 곡부터 묶음 단위로 올려 주면** 피클이 바로 검수 들어갈 수 있어요.
+- 이번 30곡까지 오면 채보 목록이 **55곡(배치 2 포함) → 85곡**이 돼요. 하나씩 같이 가요, 뮤즈! 🥁
