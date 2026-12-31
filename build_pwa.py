@@ -492,6 +492,53 @@ TRANSCRIBED = {
         "prefix": "scores/PS7m1N0pMGY",
     },
 
+    # ── 뮤즈 채보 검수 배치 1 (2026-12-31, #44·#45·#46·#48·#49 → 유튜브 인쇄 악보 1:1 대조 v2.0 재채보) ──
+    # #44 · 뮤즈 자동 채보(90마디·가사 큐 없음) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩84 · 98마디 · A II 9~12 드럼 휴지 · B II 13~20 · C II (Half Open) 21~28 · Out II 93~98 휴지·Fine)
+    "mwW44xT9XXI": {
+        "title": "예뻤어",
+        "artist": "DAY6(데이식스)",
+        "pdf": "documents/drum-standard/채보_예뻤어_mwW44xT9XXI_v2.0.pdf",
+        "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 98마디 · 13섹션 · 4마디 1줄 · ♩ = 84 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/mwW44xT9XXI",
+    },
+    # #45 · 뮤즈 자동 채보(104마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩112 · 98마디 · In II 1~8 드럼 휴지 · A II 9~28 · C II (Half Open) 29~36 · D II 65~72 라이드벨 16분 · BR II 73~80 · C'' II 81~88 휴지 · 95~98 Fine)
+    "qgCraedAoE8": {
+        "title": "Drowning",
+        "artist": "WOODZ",
+        "pdf": "documents/drum-standard/채보_Drowning_qgCraedAoE8_v2.0.pdf",
+        "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 98마디 · 11섹션 · 4마디 1줄 · ♩ = 112 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/qgCraedAoE8",
+    },
+    # #46 · 뮤즈 자동 채보(91마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩105 · 90마디 · In II 1~2 · B II 19~34 · BR II 59~65 휴지/66 필인 · Out II 83~90 킥만 · 90마디 Fine)
+    "f3gSg3PkScA": {
+        "title": "BIRDS OF A FEATHER",
+        "artist": "Billie Eilish",
+        "pdf": "documents/drum-standard/채보_BirdsOfAFeather_f3gSg3PkScA_v2.0.pdf",
+        "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 90마디 · 7섹션 · 4마디 1줄 · ♩ = 105 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/f3gSg3PkScA",
+    },
+    # #48 · 뮤즈 자동 채보(4/4 98마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(12/8 · ♩.70 · 45마디 · C II (Ride) 11~17 · In' II 18~19 · A' II 20~27 · D II 28~35 휴지 · C'' II 36~39 휴지 · 40~43 피날레 · 45마디)
+    "w_lkohE05E0": {
+        "title": "Die With A Smile",
+        "artist": "Lady GaGa,Bruno Mars",
+        "pdf": "documents/drum-standard/채보_DieWithASmile_w_lkohE05E0_v2.0.pdf",
+        "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 45마디 · 8섹션 · 4마디 1줄 · ♩. = 70 · 12/8 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/w_lkohE05E0",
+    },
+    # #49 · 뮤즈 자동 채보(102마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩149 · 92마디 · In II 1~4 · A II 9~24(24 휴지) · C'' II 41~48 · BR II (Half Open) 49~56 · C''' II (Half Open) 69~76 · Out II (Half Open) 77~92 · 92마디 Fine)
+    "qVP3MUKVcoc": {
+        "title": "APT.",
+        "artist": "ROSÉ & Bruno Mars",
+        "pdf": "documents/drum-standard/채보_APT_qVP3MUKVcoc_v2.0.pdf",
+        "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 92마디 · 8섹션 · 4마디 1줄 · ♩ = 149 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/qVP3MUKVcoc",
+    },
+
 }
 # [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
@@ -504,6 +551,10 @@ try:
         if _ent.get("prefix") != f"scores/{_vid}":
             raise SystemExit(f"transcribed.json[{_vid}]: prefix 는 scores/{_vid} 여야 합니다")
         if _vid in TRANSCRIBED:
+            continue
+        # 검수 완료(원본 PDF 존재) 곡만 노출 — 검수 전(뮤즈 자동 채보 대기) 곡은 건너뜀
+        if not (ROOT / str(_ent.get("pdf", ""))).exists():
+            print(f"[transcribed.json] 검수 대기로 건너뜀: {_vid} {_ent.get('title', '')}")
             continue
         TRANSCRIBED[_vid] = _ent
         _added += 1
@@ -1070,7 +1121,11 @@ def main():
 
     expected_score_files = sorted(f"{tr['prefix'].split('/')[-1]}.webp" for tr in TRANSCRIBED.values())
     actual_score_files = sorted(p.name for p in SCORES_DIR.iterdir() if p.is_file())
-    assert actual_score_files == expected_score_files, f"scores/ 불일치: {set(expected_score_files) ^ set(actual_score_files)}"
+    _missing = sorted(set(expected_score_files) - set(actual_score_files))
+    assert not _missing, f"scores/ 누락: {_missing}"
+    _extra = sorted(set(actual_score_files) - set(expected_score_files))
+    if _extra:
+        print(f"[build] 검수 대기 scores/ 파일 {len(_extra)}개(앱에 노출 안 함): {_extra}")
     score_bytes = sum((SCORES_DIR / n).stat().st_size for n in expected_score_files)
     assert html_out.count('id="scoreViewer"') == 1 and 'id="svDrive"' not in html_out and 'id="svPrompt"' not in html_out
 
