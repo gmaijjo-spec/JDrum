@@ -586,6 +586,53 @@ TRANSCRIBED = {
         "prefix": "scores/54e66Q5w2J8",
     },
 
+    # ── 뮤즈 채보 검수 배치 (#57~#61, 2027-01-01 → 유튜브 인쇄 악보 1:1 대조 v2.0 재채보) ──
+    # #57 · 뮤즈 자동 채보 → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩89 · 78마디 · In 1~8 휴지 · A 9~24 · C 25~41 · 간주 42~49(Ride) · A' 50~65 · C'' 66~70 · Out 71~78 Fade Out)
+    "fghN9OPEePA": {
+        "title": "눈이 내리네",
+        "artist": "이선희",
+        "pdf": "documents/drum-standard/채보_눈이내리네_fghN9OPEePA_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 78마디 · 7섹션 · 4마디 1줄 · ♩ = 89 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/fghN9OPEePA",
+    },
+    # #58 · 뮤즈 자동 채보 → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩99 · 72마디 · A 1~12(1~8 휴지) · A' 13~20 · C 21~28 · BR 29~36(Ride) · A'' 37~44 · D 45~52 · C'' 53~60 · C' 61~72 Fine)
+    "PoOkCwgE8OE": {
+        "title": "I Want It That Way",
+        "artist": "Backstreet Boys",
+        "pdf": "documents/drum-standard/채보_IWantItThatWay_PoOkCwgE8OE_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 72마디 · 8섹션 · 4마디 1줄 · ♩ = 99 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/PoOkCwgE8OE",
+    },
+    # #59 · 뮤즈 자동 채보 → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩80 · 78마디 · A 1~12(1~8 휴지) · A' 13~20 · C 21~36(Ride) · A'' 37~52 · C' 53~66(Ride) · Out 67~78(Ride) Fade Out)
+    "iFIpxEOMJxQ": {
+        "title": "How Can I Tell Her",
+        "artist": "Lobo",
+        "pdf": "documents/drum-standard/채보_HowCanITellHer_iFIpxEOMJxQ_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 78마디 · 6섹션 · 4마디 1줄 · ♩ = 80 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/iFIpxEOMJxQ",
+    },
+    # #60 · 뮤즈 자동 채보 → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩72 · 69마디 · In 1~3(2마디 2/4) · A 4~11 · B 12~15 · C 16~24 · A' 25~32 · B' 33~36 · C' 37~44 · BR 45~48(Ride) · 간주 49~52 · C'' 53~60 · C'' (Ride) 61~69 Fine)
+    "FqM0ha9TJTI": {
+        "title": "My Love",
+        "artist": "Westlife",
+        "pdf": "documents/drum-standard/채보_MyLove_FqM0ha9TJTI_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 69마디 · 13섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/FqM0ha9TJTI",
+    },
+    # #61 · 뮤즈 자동 채보 → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩118 · 92마디 · In 1~8 · A 9~20 · A' 21~32 · B (Ride) 33~40 · A'' 41~56 · 간주 (Ride) 57~64 · C' 65~76 · A''' 77~84 · Out (Ride) 85~92 Fade Out)
+    "zMYPuD5MAEA": {
+        "title": "It's A Heartache",
+        "artist": "Bonnie Tyler",
+        "pdf": "documents/drum-standard/채보_ItsAHeartache_zMYPuD5MAEA_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 92마디 · 9섹션 · 4마디 1줄 · ♩ = 118 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/zMYPuD5MAEA",
+    },
+
 }
 # [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
