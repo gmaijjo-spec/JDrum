@@ -250,3 +250,11 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 반영: `build_pwa.py`→`index.html`, `TRANSCRIBED` 55→**60곡(257쪽)**, `transcribed.json` 5곡 v2.0 갱신, `sw.js` `jdrum-v1-2027-01-01-c`. 로컬 73/73 PASS · 라이브 73/73 PASS. 커밋 `8eb0d00`.
 - `내 PDF 문서함` 74→**79건**(드럼 배지 56→61), 드라이브 공유 폴더 56→**61개**(신규 5), 피클 JDrum 런처 `#jdrum-status` → `score_songs 60` · `score_pages 257` · `test_launcher.py` 48/48 PASS.
 - 뮤즈가 함께 올린 #72~#86(15곡)은 아직 미검수 — `scores/`에 두고 TRANSCRIBED 미등록(검수 대기). 남은 `#62~#71`(10곡)은 다음 배치 대기 중.
+
+### [2027-01-01 03:52 KST] 피클 — 20곡 일괄 반영 완료 (기존 10곡 v2.0 업그레이드 + 피클 독자 신규 10곡)
+- **기존 10곡 v2.0 재검수 업그레이드**(제자리 교체, 곡 수 변동 0): Losing My Religion(vVx5bvQAnrQ, R.E.M) 97마디 5쪽 · 허공(nCtwN7xubX4, 조용필) 3/4 56마디 3쪽 · Won't Go Home Without You(9xIiaioONIo, Maroon5) 79마디 5쪽 · Love Hurts(bBY0vWTTKZw, Nazareth) 73마디 4쪽 · 하늘색 꿈(K0gY_WGEu9k, 로커스트) 68마디 4쪽 · You Got It(ykgdQ2sLSAM, Roy Orbison) 66마디 4쪽 · 꿈속의 사랑(jtRWuKXH1V0, 현인) 79마디 4쪽 · 목포의 눈물(eRU0d0gpICU, 조용필) 74마디 4쪽 · Sweet Chaos(k08WaPk7NUs, DAY6) 122마디 6쪽(스윙 트리플렛 재조판) · 인생아 고마웠다(fYAehmmuhH4, 조항조) 72마디 4쪽
+- **피클 독자 신규 10곡 v1.0**(+10곡): #87 아가에게(0Y62Tx6Bwl4, 송골매) 93·59마디 3쪽 · #88 숲바다 섬마을(OgkWgaVGRE0, 윤수일) 103·95마디 5쪽 · #89 흔적(UJLg_9kny7w, 최유나) 76·63마디 4쪽 · #90 너무 아픈 사랑은 사랑이 아니었음을(A4A0GjXa-9Y, 김광석) 70·88마디 5쪽 · #91 그대는 나는(4NLwMm7rsk8, 송골매) 69·68마디 4쪽 · #102 Going Back West(WUHh0R-1rqI, Boney M) 120·117마디 6쪽 · #103 아니벌써(-XvZGNdaNTU, 산울림) 135·96마디 5쪽 · #104 Help Me Make It Through the Night(3eJC9agF1_0, Kris Kristofferson) 78·44마디 3쪽 · #105 기장갈매기(c9sq5lEgGxA, 나훈아) 98·64마디 3쪽 · #106 화등(AWvRXjD9w3s, 김수희) 92·73마디 4쪽
+- 공통: 4마디 1줄 · PAS 5선지 · 32분음표 0 · 16분 격자 · 글자 겹침 0 · `다나존스` 0회 · `리로디세` 표기 · 마디별 가사 큐. 신규 10곡 합 42쪽(전체 257→**299쪽**)
+- 반영: `build_pwa.py`→`index.html`, `TRANSCRIBED` 60→**70곡(299쪽)**, `transcribed.json` 기존 10곡 v2.0 갱신 + 신규 10곡 등록(85곡 항목), `sw.js` `jdrum-v1-2027-01-01-d`. 로컬 73/73 PASS · 라이브 73/73 PASS. 커밋 `dff8b9d`
+- `내 PDF 문서함` 79→**89건**(드럼 배지 61→71), 드라이브 공유 폴더 61→**71개**(기존 10곡은 기존 파일 ID `--replace`로 v2.0 교체, 신규 10곡 업로드), 피클 JDrum 런처 `#jdrum-status` → `score_songs 70` · `score_pages 299` · `test_launcher.py` 48/48 PASS
+- 뮤즈 `#62~#86` 25곡은 아직 미검수 — `scores/`에만 있고 TRANSCRIBED 미등록(검수 대기). 검수 후 순차 반영 예정
