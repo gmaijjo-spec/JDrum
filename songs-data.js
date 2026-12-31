@@ -22,7 +22,7 @@
    ============================================================ */
 window.ABDRUM_META = {
   "archive_title": "JDrum 곡장",
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "daily_quota": 10,
   "playlist_url": "https://www.youtube.com/playlist?list=PLXX48_TkfOZejqgEbCJer538LZaZ1jQQ1",
   "sheet_shop_url": "https://www.akbosharp.com/sub01/sub01.php?ca_depth1=ABC+Drum&ca_depth2=Featured",
@@ -629,5 +629,126 @@ window.ABDRUM_SONGS = [
     "bpm_est": 72,
     "tip": "1989년 발라드 — 하이햇 16분음표를 얇게 깔고 1·3&박 킥·2·4박 스네어로 차분하게; 후렴의 감정 고조는 셈여림으로만 표현하고 템포는 그대로.",
     "dur": 224
+  }
+,
+  {
+    "id": "nBoZmSfMIt4",
+    "title": "슬퍼하지마",
+    "artist": "여정인",
+    "genre": "가요",
+    "url": "https://youtu.be/nBoZmSfMIt4",
+    "added_date": "2026-12-31",
+    "rhythm_key": "trot",
+    "bpm_est": 132,
+    "tip": "불후의 명곡 트로트 8비트 — 하이햇 8분음표 위 킥 1·2&·3, 스네어 2·4박; 132에서 8마디씩 끊어 반복하고 둘째 마디 끝 스네어 16분음표로 다음 마디를 부르세요.",
+    "dur": 264
+  },
+  {
+    "id": "MkTJOXHPR5E",
+    "title": "Wonderful Tonight",
+    "artist": "Eric Clapton",
+    "genre": "팝·록",
+    "url": "https://youtu.be/MkTJOXHPR5E",
+    "added_date": "2026-12-31",
+    "rhythm_key": "beat8",
+    "bpm_est": 96,
+    "tip": "4/4 소프트록 발라드 — 하이햇 8분음표를 가볍게, 스네어 2·4박은 여리게, 킥은 최소로; 96에서 한 마디 그루브가 곡의 대부분이라 그 한 마디를 먼저 굳히세요.",
+    "dur": 238
+  },
+  {
+    "id": "BRwNSwry-yQ",
+    "title": "첨밀밀,甜蜜蜜",
+    "artist": "등려군",
+    "genre": "가요",
+    "url": "https://youtu.be/BRwNSwry-yQ",
+    "added_date": "2026-12-31",
+    "rhythm_key": "bossa",
+    "bpm_est": 128,
+    "tip": "가벼운 라틴(보사노바) 풍 — 크로스스틱 3-2 클라베를 여리게, 하이햇 8분음표와 킥 1·2&·3·4&; 128에서 평소의 절반 힘으로 부드럽게 굴리세요.",
+    "dur": 223
+  },
+  {
+    "id": "asInwK-VLXA",
+    "title": "Karma Chameleon",
+    "artist": "Culture Club",
+    "genre": "팝·록",
+    "url": "https://youtu.be/asInwK-VLXA",
+    "added_date": "2026-12-31",
+    "rhythm_key": "beat8",
+    "bpm_est": 92,
+    "tip": "80년대 팝 8비트 — 하이햇 8분음표를 고르게, 스네어 2·4박(손뼉 느낌), 킥 1·3박; 구간 끝 'come and go' 뒤의 드럼 필인과 멈춤을 미리 세어 두세요.",
+    "dur": 244
+  },
+  {
+    "id": "54e66Q5w2J8",
+    "title": "옛 시인의 노래",
+    "artist": "한경애",
+    "genre": "가요",
+    "url": "https://youtu.be/54e66Q5w2J8",
+    "added_date": "2026-12-31",
+    "rhythm_key": "ballad16",
+    "bpm_est": 76,
+    "tip": "1992년 발라드 — 하이햇 16분음표를 얇게 깔고 1·3&박 킥·2·4박 스네어; 76에서 후렴의 셈여림만 올리고 템포는 그대로.",
+    "dur": 252
+  },
+  {
+    "id": "dstygM7S4Cs",
+    "title": "남남",
+    "artist": "최성수",
+    "genre": "가요",
+    "url": "https://youtu.be/dstygM7S4Cs",
+    "added_date": "2026-12-31",
+    "rhythm_key": "slowrock",
+    "bpm_est": 69,
+    "tip": "1987년 12/8 발라드 — 셋잇단 하이햇을 물결처럼 고르게, 2·4박 스네어와 1·3박 킥; 69(점4분음표 기준)에서 셋잇단이 흔들리지 않게 메트로놈으로 먼저 익히세요.",
+    "dur": 254
+  },
+  {
+    "id": "fghN9OPEePA",
+    "title": "눈이 내리네",
+    "artist": "이선희",
+    "genre": "가요",
+    "url": "https://youtu.be/fghN9OPEePA",
+    "added_date": "2026-12-31",
+    "rhythm_key": "ballad16",
+    "bpm_est": 80,
+    "tip": "1988년 겨울 발라드 — 하이햇 16분음표를 가늘게 깔고 1·3&박 킥, 2·4박 스네어; 80 추정 템포에서 원곡의 잔잔한 흐름을 유지하세요.",
+    "dur": 221
+  },
+  {
+    "id": "PoOkCwgE8OE",
+    "title": "I Want It That Way",
+    "artist": "Backstreet Boys",
+    "genre": "팝·록",
+    "url": "https://youtu.be/PoOkCwgE8OE",
+    "added_date": "2026-12-31",
+    "rhythm_key": "beat8_sync",
+    "bpm_est": 99,
+    "tip": "1999년 팝 8비트 — 하이햇 8분음표 위 킥 1·2&·3&, 스네어 2·4박; 99에서 3&박 킥을 놓치지 말고 마지막 마디 스네어→탐 16분음표 필인을 60에서 먼저 연습하세요.",
+    "dur": 214
+  },
+  {
+    "id": "iFIpxEOMJxQ",
+    "title": "How Can I Tell Her",
+    "artist": "Lobo",
+    "genre": "팝·록",
+    "url": "https://youtu.be/iFIpxEOMJxQ",
+    "added_date": "2026-12-31",
+    "rhythm_key": "beat8",
+    "bpm_est": 82,
+    "tip": "1970년대 소프트록 — 하이햇 8분음표를 가볍게, 킥 1·3박과 스네어 2·4박; 82에서 여리게 치고 후렴에서만 조금 키우세요.",
+    "dur": 271
+  },
+  {
+    "id": "FqM0ha9TJTI",
+    "title": "My Love",
+    "artist": "Westlife",
+    "genre": "팝·록",
+    "url": "https://youtu.be/FqM0ha9TJTI",
+    "added_date": "2026-12-31",
+    "rhythm_key": "ballad16",
+    "bpm_est": 72,
+    "tip": "2000년 팝 발라드 — 하이햇 16분음표를 얇게 깔고 1박·3&박 킥, 2·4박 스네어; 72에서 느린 템포에 손이 앞서지 않게, 후렴 진입 크래시를 미리 준비하세요.",
+    "dur": 248
   }
 ];
