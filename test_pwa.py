@@ -304,8 +304,8 @@ def main():
         pg.wait_for_timeout(200)
         pg.evaluate("document.querySelector('.tab[data-tab=\"tab2\"]').click()")
         pg.wait_for_timeout(300)
-        cards = pg.evaluate("""() => { const cs=Array.from(document.querySelectorAll('#arcList .song')); const bad=cs.filter(c=>{const a=c.querySelector('a.stitle');return !a||!/^https:\\/\\/youtu\\.be\\/[A-Za-z0-9_-]{11}$/.test(a.getAttribute('href'))||a.target!=='_blank';}); return {n:cs.length,bad:bad.length, pdfOn:cs.filter(c=>c.querySelectorAll('.chip.pdf.on').length===1).length, pdfReq:cs.filter(c=>c.querySelectorAll('.chip.pdf.req').length===1).length, perCard:cs.filter(c=>c.querySelectorAll('.chip.pdf').length!==1).length}; }""")
-        check("오늘의 아카이브 카드 전부 직링크 · 카드마다 PDF 버튼 1개", cards["n"] >= 50 and cards["bad"] == 0 and cards["perCard"] == 0 and cards["pdfOn"] == 31 and cards["pdfReq"] == cards["n"] - 31, cards)
+        cards = pg.evaluate("""() => { const cs=Array.from(document.querySelectorAll('#arcList .song')); const bad=cs.filter(c=>{const a=c.querySelector('a.stitle');return !a||!/^https:\\/\\/youtu\\.be\\/[A-Za-z0-9_-]{11}$/.test(a.getAttribute('href'))||a.target!=='_blank';}); const scored=cs.filter(c=>{const id=c.getAttribute('data-id'); return !!(window.JDRUM_SCORES && window.JDRUM_SCORES[id]);}).length; return {n:cs.length,bad:bad.length,scored:scored, pdfOn:cs.filter(c=>c.querySelectorAll('.chip.pdf.on').length===1).length, pdfReq:cs.filter(c=>c.querySelectorAll('.chip.pdf.req').length===1).length, perCard:cs.filter(c=>c.querySelectorAll('.chip.pdf').length!==1).length}; }""")
+        check("오늘의 아카이브 카드 전부 직링크 · 카드마다 PDF 버튼 1개", cards["n"] >= 50 and cards["bad"] == 0 and cards["perCard"] == 0 and cards["pdfOn"] == cards["scored"] and cards["pdfReq"] == cards["n"] - cards["scored"], cards)
         pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_today.png"), full_page=False)
         # 오늘의 아카이브 검색: 띄어쓰기 무시
         arc_t = pg.evaluate("() => { const c=document.querySelector('#arcList .song:not([hidden])'); return c ? {id:c.getAttribute('data-id'), title:c.getAttribute('data-title')} : null; }")

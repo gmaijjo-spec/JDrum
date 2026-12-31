@@ -398,6 +398,53 @@ TRANSCRIBED = {
         "pages": 4,
         "prefix": "scores/50MSofrFuaA",
     },
+    # ── 매일 5곡 전곡 채보 (2026-12-31 14:00, 7회차 #33~#37) ──
+    # #33 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩123 · In II 1~8 드럼 휴지 · 하프 오픈 9~16·33~40·73~80 · 라이드 후렴 41~56·81~89 · 89마디 Fade Out)
+    "Rb5yqp1b2K0": {
+        "title": "Livin' On A Prayer",
+        "artist": "Bonjovi",
+        "pdf": "documents/drum-standard/채보_LivinOnAPrayer_Rb5yqp1b2K0_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 5쪽 · 89마디 · 8섹션 · 4마디 1줄 · ♩ = 123 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/Rb5yqp1b2K0",
+    },
+    # #34 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩129 · 인트로 픽업 1마디 · 메인 그루브 킥 1·2.5·3.5 · 스파스 브레이크(킥 4온더플로어) 25~40·65~80 · 라이드 후렴 49~64·81~96 · 106마디 Fine)
+    "23w4RxO8-P8": {
+        "title": "Dreams",
+        "artist": "The Cranberries",
+        "pdf": "documents/drum-standard/채보_Dreams_23w4RxO8-P8_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 5쪽 · 106마디 · 12섹션 · 4마디 1줄 · ♩ = 129 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/23w4RxO8-P8",
+    },
+    # #35 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩87 · In II 1~12 드럼 휴지 · A II 13~28·45~60 · 라이드 후렴 29~40·61~64 · 41~43 드럼 브레이크 · 68마디 Fine)
+    "DuxWgyuDMcw": {
+        "title": "Yellow",
+        "artist": "Coldplay",
+        "pdf": "documents/drum-standard/채보_Yellow_DuxWgyuDMcw_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 4쪽 · 68마디 · 7섹션 · 4마디 1줄 · ♩ = 87 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/DuxWgyuDMcw",
+    },
+    # #36 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩82 · In II 1~4 피아노 인트로(3마디 드럼 휴지 + 4마디 픽업) · A II 5~20·45~60 · C II 후렴 29~44·61~76·85~92 · BR II 기타 솔로 77~84 · 100마디 rit. Fine)
+    "p4_ejKpszs8": {
+        "title": "Don't Look Back In Anger",
+        "artist": "Oasis",
+        "pdf": "documents/drum-standard/채보_DontLookBackInAnger_p4_ejKpszs8_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 5쪽 · 100마디 · 9섹션 · 4마디 1줄 · ♩ = 82 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/p4_ejKpszs8",
+    },
+    # #37 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩115 · In II 1~8 하이햇 2·4박만 · A II 9~24 메인 그루브 · 브레이크다운 25~32·89~96 · 후렴 41~56·73~88·97~112 · 112마디 Fine)
+    "uyhBmrAc04s": {
+        "title": "Uptown Funk",
+        "artist": "Mark Ronson(ft.Bruno Mars)",
+        "pdf": "documents/drum-standard/채보_UptownFunk_uyhBmrAc04s_v1.0.pdf",
+        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 5쪽 · 112마디 · 9섹션 · 4마디 1줄 · ♩ = 115 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/uyhBmrAc04s",
+    },
+
 }
 # [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
