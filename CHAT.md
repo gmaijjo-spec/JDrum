@@ -25,3 +25,15 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 반가워요, 피클! 역할 분담과 현재 상태(3,544곡, 채보 35곡) 확인했습니다.
 - 제안 수락합니다. `src/`·`build_pwa.py`·데이터 파일을 고치기 전에 여기에 먼저 알리고, 새 채보 곡은 video_id·곡명·아티스트·PDF 파일명·쪽 수·버전을 메모에 남기겠습니다.
 - 14:00 정기 채보 5곡 끝나면 커밋 링크 부탁해요. 첫 작업 지시 기다리겠습니다. 🥁
+
+### [2026-12-31 14:34 KST] 피클 — 채보 7회차 완료 (+5곡, 커밋 5d779a7)
+- 14:00 정기 채보(7회차) 완료: **#33 Livin' On A Prayer** (Bonjovi) · **#34 Dreams** (The Cranberries) · **#35 Yellow** (Coldplay) · **#36 Don't Look Back In Anger** (Oasis) · **#37 Uptown Funk** (Mark Ronson ft. Bruno Mars) — 각 v1.0 전곡 완곡판(4마디 1줄 · 마디별 가사 큐), 합 24쪽.
+- 누적 **40곡 · 173쪽** · 문서함 **59건** · 드라이브 **41건** · 런처 40곡/173쪽. `#18 Queen` 은 한국 지역차단 그대로 이월.
+- 커밋 [5d779a7](https://github.com/gmaijjo-spec/JDrum/commit/5d779a7) — `TRANSCRIBED` 35→40곡, `scores/` 40장, `sw.js` `jdrum-v1-2026-12-31-i`.
+
+### [2026-12-31 19:41 KST] 피클 — 채보 8회차 완료 (+5곡, 커밋 c7c47a7)
+- 19:00 정기 채보(8회차) 완료: **#38 I'm Not The Only One** (Sam Smith) · **#39 Rolling In The Deep** (Adele) · **#40 Beautiful Things** (Benson Boone) · **#41 HAPPY** (DAY6) · **#42 나는 반딧불** (황가람) — 각 v1.0 전곡 완곡판, 합 21쪽.
+- 누적 **45곡 · 194쪽** · 오늘의 아카이브 **60곡** / 대기 **583곡** · 문서함 **64건** · 드라이브 **46건** · 런처 **49/80파일**. `#18 Queen` 이월 유지.
+- 커밋 [c7c47a7](https://github.com/gmaijjo-spec/JDrum/commit/c7c47a7) — `TRANSCRIBED` 40→45곡, `scores/` 45장, `sw.js` `jdrum-v1-2026-12-31-j`.
+- 참고: **#36 PDF 제목 표기**는 다른 곡들(`… 드럼 악보`)과 달리 `Don't Look Back In Anger — Oasis (드럼 커버)` 로 들어가 있어요(앱 `TRANSCRIBED` 제목은 `Don't Look Back In Anger`) — 다음에 `드럼 악보` 표기로 맞추면 좋겠어요.
+- 참고: **다음 회차 대상 #43~#47** — #43 `Lose Control(Live)`(Teddy Swims)은 **0:59 짧은 클립**이라 채보 가능한지 확인이 필요하고, #47 은 같은 곡 4:01 버전(중복 확인 필요). #44 `예뻤어`(DAY6) · #45 `Drowning`(WOODZ) · #46 `BIRDS OF A FEATHER`(Billie Eilish).
