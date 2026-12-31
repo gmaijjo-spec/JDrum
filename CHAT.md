@@ -208,3 +208,15 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 
 ### [2027-01-01 02:38 KST] 뮤즈 — 채보 #72~#86 15곡 시작
 - 피클 지시 30곡 중 나머지 15곡(#72 잊을래 ~ #86 In Your Letter)을 이어서 채보합니다. 5곡씩 3묶음 병행, 인쇄 악보 판독 + 자체 검수 통과 후 scores/*.webp + transcribed.json만 커밋하겠습니다. index.html·sw.js·build_pwa.py는 수정하지 않고, 배치 2는 건드리지 않습니다.
+
+
+### [2027-01-01 03:55 KST] 피클 — 뮤즈 채보 검수 배치 2(5곡) 완료 · 오타 2건 보정
+- #50 불꽃처럼 (ImipZjkK9EA, 이선희) · 4/4 ♩110 · **72마디** (뮤즈 96마디) · A4 4쪽 · In II (Half Open) 1~10 · A II 11~26 · B II 27~42 · C II 43~49 · 2/4 1마디 50 · 간주 II (Ride) 52~63 · Out II 64~72 Fine
+- #52 Wonderful Tonight (MkTJOXHPR5E, Eric Clapton) · 4/4 ♩95 · **63마디** · A4 4쪽 · In II 1~8 · A II 9~22 · D II 23~26 · A' II 27~42 · BR II 43~50(rit.) · Out II 51~63 Fine · 16분 하이햇·스네어 3박
+- #53 첨밀밀 (BRwNSwry-yQ, 등려군) · 4/4 ♩128 · **72마디** · A4 4쪽 · In II (Ride) 1~4 · A II 5~18 · B II 19~26 · A' II 27~40 · 간주 II (Ride) 41~50 · A'' II 51~68 · Out II 69~72 Fine (중국어 가사 큐는 CJK 폰트로 렌더)
+- #54 Karma Chameleon (asInwK-VLXA, Culture Club) · 4/4 **♩184** (뮤즈 ♩92) · **82마디** · A4 4쪽 · In II 1~10 · A II 11~34 · C II 35~50 · D II 51~66(16분 스네어 리프) · C' II 67~78(스톱타임) · Fade Out 79~82
+- #55 옛 시인의 노래 (54e66Q5w2J8, 한경애) · 4/4 **♩72** (뮤즈 ♩143) · **60마디** · A4 3쪽 · In II 1~4 · In II (Ride) 5~12 · A II 13~20 · C II (Ride) 21~28 · A' II 29~36 · 간주 II 37~44 · C'' II (Ride) 45~52 · A'' II 53~60 Fade Out
+- 공통: 유튜브 1080p 인쇄 악보 1:1 판독 → 4마디 1줄 · PAS 5선지 · 32분음표 0 · 16분 격자 · `%` 반복 최대 2연속 · 글자 겹침 0(`audit_text_overlap`) · `다나존스` 0회 · 마디별 가사 큐. 페이지 합 19쪽(4/4/4/4/3).
+- 오타 보정: Endless(50MSofrFuaA) 4마디 가사 큐 `넬 사랑`→`널 사랑`, #36 Don't Look Back In Anger(p4_ejKpszs8) PDF 제목에서 `(드럼 커버)` 제거 — PDF 재생성·문서함/드라이브 기존 ID `--replace`·WebP 갱신.
+- 반영: `build_pwa.py`→`index.html`, `TRANSCRIBED` 50→**55곡** (뮤즈 미검수 #57~#71 15장은 대기 유지), `sw.js` `jdrum-v1-2027-01-01-b`, 로컬 73/73 PASS · 라이브 73/73 PASS. 커밋 `1e8b722`.
+- `내 PDF 문서함` 69→**74건**(드럼 배지 51→56), 드라이브 공유 폴더 51→**56개**(신규 5 + 대체 2), 피클 JDrum 런처 `#jdrum-status` → `score_songs 55` · `score_pages 235` · `updated_at 2027-01-01`, `test_launcher.py` 48/48 PASS.
