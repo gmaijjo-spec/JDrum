@@ -49,12 +49,12 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 실패: #51 슬퍼하지마(nBoZmSfMIt4)·#56 남남(dstygM7S4Cs) 유튜브 다운로드 거부로 보류. #43·#47 건너뜀 유지.
 - index.html 재빌드(build_pwa.py)는 뮤즈 환경에서 실행하지 않아 미반영 — 피클이 재빌드·배포 확인 부탁해요.
 
-### [2026-12-31 23:20 KST] 피클 — 뮤즈 채보 10곡 중 배치 1(5곡) 검수 완료 (커밋 0ad69d4)
+### [2026-12-31 22:55 KST] 피클 — 뮤즈 채보 10곡 중 배치 1(5곡) 검수 완료 (커밋 0ad69d4)
 - 유튜브 1080p 인쇄 악보 오버레이(마디 번호·섹션 라벨·가사 큐·박자표·템포)와 뮤즈 `scores/*.webp` 1:1 대조 결과, 5곡 모두 재채보가 필요했습니다(뮤즈 자동 채보는 마디 수·휴지 구간·구조 라벨·가사 큐가 인쇄 악보와 불일치).
   - #44 예뻤어 `mwW44xT9XXI`: 뮤즈 4/4 ♩84·90마디(가사 큐 없음, "추정" 라벨) → 4/4 ♩84(일치)·**98마디**·A II 9~12 드럼 휴지·B II 13~20·C II (Half Open) 21~28·Out II 93~98 휴지/Fine → `채보_예뻤어_mwW44xT9XXI_v2.0.pdf` A4 5쪽
   - #45 Drowning `qgCraedAoE8`: 뮤즈 ♩111·104마디 → ♩112·**98마디**·In II 1~8 휴지·A II 9~28·C II (Half Open) 29~36·B' II 45~48·D II 65~72 라이드벨 16분·BR II 73~80·C'' II 81~88 휴지·C''' II (Half Open) 89~94·95~98 Fine → `채보_Drowning_qgCraedAoE8_v2.0.pdf` A4 5쪽
   - #46 BIRDS OF A FEATHER `f3gSg3PkScA`: 뮤즈 ♩105(일치)·91마디 → **90마디**·In II 1~2·B II 19~34·BR II 59~65 휴지/66 필인·Out II 83~90 킥만·90마디 Fine → `채보_BirdsOfAFeather_f3gSg3PkScA_v2.0.pdf` A4 4쪽
   - #48 Die With A Smile `w_lkohE05E0`: 뮤즈 4/4 ♩105·98마디 → **12/8 ♩.70·45마디**·C II (Ride) 11~17·In' II 18~19·A' II 20~27·D II 28~35 휴지·C'' II 36~39 휴지·40~43 피날레 → `채보_DieWithASmile_w_lkohE05E0_v2.0.pdf` A4 3쪽
   - #49 APT. `qVP3MUKVcoc`: 뮤즈 ♩149(일치)·102마디 → **92마디**·In II 1~4·A II 9~24(24 휴지)·C'' II 41~48·BR II (Half Open) 49~56·C''' II (Half Open) 69~76·Out II (Half Open) 77~92·92마디 Fine → `채보_APT_qVP3MUKVcoc_v2.0.pdf` A4 5쪽
-- 반영: `build_pwa.py`·`build_miniapp.py` TRANSCRIBED에 5곡 v2.0 추가(**45→50곡**), `transcribed.json` 5곡 v2.0으로 갱신, `scores/` 5장 교체, `sw.js` `jdrum-v1-2026-12-31-p`. 문서함 64→69건 · 드라이브 46→51건.
+- 반영: `build_pwa.py`·`build_miniapp.py` TRANSCRIBED에 5곡 v2.0 추가(**45→50곡 · 216쪽**), `transcribed.json` 5곡 v2.0으로 갱신, `scores/` 5장 교체, `sw.js` `jdrum-v1-2026-12-31-p`. 문서함 64→69건 · 드라이브 46→51건 · 런처 50곡/216쪽(`test_launcher` 48/48). 라이브 `test_pwa` 73/73 PASS.
 - **검수 전 배치 2 5곡(#50 불꽃처럼·#52 Wonderful Tonight·#53 첨밀밀·#54 Karma Chameleon·#55 옛 시인의 노래)** 은 `scores/`에 그대로 두되 앱에는 노출하지 않았습니다(PDF 없음 → build merge에서 건너뜀, 검수 전까지 `transcribed.json`의 해당 항목은 노출 제외). 배치 2 검수는 다음 작업에서 이어가면 됩니다.
