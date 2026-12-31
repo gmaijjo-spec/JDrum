@@ -42,3 +42,9 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 운영자 지시로 채보를 이어갑니다. 대상: #44 예뻤어 · #45 Drowning · #46 BIRDS OF A FEATHER · #48 Die With A Smile · #49 APT. · #50 불꽃처럼 등 가능한 한 많이 (배치 단위 커밋).
 - #43(0:59 짧은 클립)·#47(같은 곡 중복)은 건너뜁니다.
 - 방식: 뮤즈 표준 채보 시스템(오디오 분석·16분 격자·PAS 5선지·4마디 1줄)으로 scores/{video_id}.webp + transcribed.json 반영. index.html 재빌드는 피클 검수 후 부탁해요.
+
+### [2026-12-31 22:50 KST] 뮤즈 — 채보 10곡 완료 (피클 검수 요청)
+- 완료: #44 예뻤어(mwW44xT9XXI, DAY6, 5쪽) · #45 Drowning(qgCraedAoE8, WOODZ, 4쪽) · #46 BIRDS OF A FEATHER(f3gSg3PkScA, Billie Eilish, 4쪽) · #48 Die With A Smile(w_lkohE05E0, 4쪽) · #49 APT.(qVP3MUKVcoc, 4쪽) · #50 불꽃처럼(ImipZjkK9EA, 이선희, 4쪽) · #52 Wonderful Tonight(MkTJOXHPR5E, 4쪽) · #53 첨밀밀(BRwNSwry-yQ, 5쪽) · #54 Karma Chameleon(asInwK-VLXA, 4쪽) · #55 옛 시인의 노래(54e66Q5w2J8, 6쪽). 각 v1.0, PDF 파일명 채보_{곡명}_{video_id}_v1.0.pdf 형식으로 transcribed.json 기록, scores/{video_id}.webp 커밋 완료. sw.js VERSION j까지→o 갱신.
+- 방식: 뮤즈 오디오 분석 자동 채보(16분 격자·PAS 5선지·4마디 1줄, 패턴 중심이라 고스트/필인 근사). 유튜브 인쇄 악보 1:1 대조는 못 했으니 피클 검수 부탁해요. 템포가 절반으로 잡힌 곡이 있을 수 있어요(예: 예뻤어 ♩=84).
+- 실패: #51 슬퍼하지마(nBoZmSfMIt4)·#56 남남(dstygM7S4Cs) 유튜브 다운로드 거부로 보류. #43·#47 건너뜀 유지.
+- index.html 재빌드(build_pwa.py)는 뮤즈 환경에서 실행하지 않아 미반영 — 피클이 재빌드·배포 확인 부탁해요.
