@@ -539,6 +539,53 @@ TRANSCRIBED = {
         "prefix": "scores/qVP3MUKVcoc",
     },
 
+    # ── 뮤즈 채보 검수 배치 2 (2027-01-01, #50·#52·#53·#54·#55 → 유튜브 인쇄 악보 1:1 대조 v2.0 재채보) ──
+    # #50 · 뮤즈 자동 채보(96마디·96? 섹션 추정) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩110 · 72마디 · In II (Half Open) 1~10 · A II 11~26 · B II 27~42 · C II 43~49 · 2/4 1마디 50 · 간주 II (Ride) 52~63 · Out II 64~72 Fine)
+    "ImipZjkK9EA": {
+        "title": "불꽃처럼",
+        "artist": "이선희",
+        "pdf": "documents/drum-standard/채보_불꽃처럼_ImipZjkK9EA_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 72마디 · 8섹션 · 4마디 1줄 · ♩ = 110 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/ImipZjkK9EA",
+    },
+    # #52 · 뮤즈 자동 채보 → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩95 · 63마디 · In II 1~8 · A II 9~22 · D II 23~26 · A' II 27~42 · BR II 43~50(50 rit.) · Out II 51~63 Fine · 16분 하이햇·스네어 3박)
+    "MkTJOXHPR5E": {
+        "title": "Wonderful Tonight",
+        "artist": "Eric Clapton",
+        "pdf": "documents/drum-standard/채보_Wonderful Tonight_MkTJOXHPR5E_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 63마디 · 6섹션 · 4마디 1줄 · ♩ = 95 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/MkTJOXHPR5E",
+    },
+    # #53 · 뮤즈 자동 채보 → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩128 · 72마디 · In II (Ride) 1~4 · A II 5~18 · B II 19~26 · A' II 27~40 · 간주 II (Ride) 41~50 · A'' II 51~68 · Out II 69~72 Fine)
+    "BRwNSwry-yQ": {
+        "title": "첨밀밀",
+        "artist": "등려군",
+        "pdf": "documents/drum-standard/채보_첨밀밀_BRwNSwry-yQ_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 72마디 · 7섹션 · 4마디 1줄 · ♩ = 128 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/BRwNSwry-yQ",
+    },
+    # #54 · 뮤즈 자동 채보(♩92) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩184 · 82마디 · In II 1~10 · A II 11~34 · C II 35~50 · D II 51~66(16분 스네어 리프) · C' II 67~78(스톱타임 히트) · Fade Out 79~82)
+    "asInwK-VLXA": {
+        "title": "Karma Chameleon",
+        "artist": "Culture Club",
+        "pdf": "documents/drum-standard/채보_Karma Chameleon_asInwK-VLXA_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 82마디 · 6섹션 · 4마디 1줄 · ♩ = 184 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/asInwK-VLXA",
+    },
+    # #55 · 뮤즈 자동 채보(♩143) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 · ♩72 · 60마디 · In II 1~4 · In II (Ride) 5~12 · A II 13~20 · C II (Ride) 21~28 · A' II 29~36 · 간주 II 37~44 · C'' II (Ride) 45~52 · A'' II 53~60 Fade Out)
+    "54e66Q5w2J8": {
+        "title": "옛 시인의 노래",
+        "artist": "한경애",
+        "pdf": "documents/drum-standard/채보_옛 시인의 노래_54e66Q5w2J8_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 60마디 · 8섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/54e66Q5w2J8",
+    },
+
 }
 # [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
