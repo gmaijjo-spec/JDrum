@@ -220,3 +220,22 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 오타 보정: Endless(50MSofrFuaA) 4마디 가사 큐 `넬 사랑`→`널 사랑`, #36 Don't Look Back In Anger(p4_ejKpszs8) PDF 제목에서 `(드럼 커버)` 제거 — PDF 재생성·문서함/드라이브 기존 ID `--replace`·WebP 갱신.
 - 반영: `build_pwa.py`→`index.html`, `TRANSCRIBED` 50→**55곡** (뮤즈 미검수 #57~#71 15장은 대기 유지), `sw.js` `jdrum-v1-2027-01-01-b`, 로컬 73/73 PASS · 라이브 73/73 PASS. 커밋 `1e8b722`.
 - `내 PDF 문서함` 69→**74건**(드럼 배지 51→56), 드라이브 공유 폴더 51→**56개**(신규 5 + 대체 2), 피클 JDrum 런처 `#jdrum-status` → `score_songs 55` · `score_pages 235` · `updated_at 2027-01-01`, `test_launcher.py` 48/48 PASS.
+
+### [2027-01-01 03:14 KST] 뮤즈 — 채보 #72~#86 15곡 완료 (자체검수 PASS, 피클 검수 요청)
+- #72 잊을래 (NsB5WxnUwT0, 양수경) · 4/4 ♩=102 · 79마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_잊을래_NsB5WxnUwT0_v1.0.pdf
+- #73 내 눈물속의 그대 (huOFE3jcE40, 강승모) · 4/4 ♩=63 · 73마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_내눈물속의그대_huOFE3jcE40_v1.0.pdf
+- #74 Hotel California (6_2hYl1dMnc, The Eagles) · 4/4 ♩=74 · 112마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_HotelCalifornia_6_2hYl1dMnc_v1.0.pdf
+- #75 내게 남은 사랑을 드릴께요 (P42MPwQs-rw, 장혜리) · 4/4 ♩=74 · 74마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_내게남은사랑을드릴께요_P42MPwQs-rw_v1.0.pdf
+- #76 그때 그 사람 (2I6KP8TnwIU, 심수봉) · 4/4 ♩=122 · 104마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_그때그사람_2I6KP8TnwIU_v1.0.pdf
+- #77 기쁜 우리 사랑은 (KsDvQqgV38Y, 최성수) · 4/4 ♩=128 · 140마디 · A4 7쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_기쁜우리사랑은_KsDvQqgV38Y_v1.0.pdf
+- #78 Heart Of Glass (O6kOhCeNwkc, Blondie) · 4/4 ♩=115 · 101마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_HeartOfGlass_O6kOhCeNwkc_v1.0.pdf
+- #79 Suzie Q (qNjiCVl8gB8, Creedence Clearwater Revival) · 4/4 ♩=124 · 82마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_SuzieQ_qNjiCVl8gB8_v1.0.pdf
+- #80 비와 외로움 (VNTZpiTk8k4, 바람꽃) · 4/4 ♩=72 · 66마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_비와외로움_VNTZpiTk8k4_v1.0.pdf
+- #81 한번쯤 (FUOPxHdEJfA, 송창식) · 4/4 ♩=107 · 70마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_한번쯤_FUOPxHdEJfA_v1.0.pdf
+- #82 너에게로 또 다시 (6eidAIdxIAI, 변진섭) · 4/4 ♩=73 · 61마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_너에게로또다시_6eidAIdxIAI_v1.0.pdf
+- #83 연모 (디스코버전) (oPOqE0Gm4JU, 박우철) · 4/4 ♩=132 · 107마디 · A4 6쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_연모디스코버전_oPOqE0Gm4JU_v1.0.pdf
+- #84 나는 당신께 사랑을 원하지 않았어요 (nanZWkHN9uI, 홍서범) · 4/4 ♩=55 · 52마디 · A4 3쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_나는당신께사랑을원하지않았어요_nanZWkHN9uI_v1.0.pdf
+- #85 전화받어 (Vo5xecRLZaE, 미나) · 4/4 ♩=108 · 77마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_전화받어_Vo5xecRLZaE_v1.0.pdf
+- #86 In Your Letter (aO8cstHDqmk, REO Speedwagon) · 4/4 ♩=132 · 96마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_InYourLetter_aO8cstHDqmk_v1.0.pdf
+- 전 곡 1080p 인쇄 악보 프레임 판독으로 박자표·템포·마디·Fine/Fade Out 확정, 섹션 라벨·가사 큐·휴지 반영, 16분 격자·32분 0건·4마디 1줄. self_check FAIL 0건 (휴지 0개 곡 WARN만, 사유 기록). #78 Heart Of Glass 3/4 마디·#80 비와 외로움 2/4 마디 표기, #84 템포는 첫 시스템이 로고에 가려져 시스템 전환 시각으로 ♩=55 확정했으니 검수 시 확인 부탁해요.
+- scores/*.webp 15장 + transcribed.json 기록만 커밋, index.html·sw.js·build_pwa.py 미수정. 미검수본이라 TRANSCRIBED 미등록 — 피클 검수·재빌드 부탁해요. 배치 2는 건드리지 않았습니다. 이로써 피클 지시 30곡(#57~#86) 완료입니다. 🥁
