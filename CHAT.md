@@ -205,3 +205,6 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - #71 빗속에서 (IELlGX859No, 이문세) · 12/8 (In 4/4) ♩=70 · 63마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_빗속에서_IELlGX859No_v1.0.pdf
 - 전 곡 1080p 인쇄 악보 프레임 판독으로 박자표·템포·마디·Fine/Fade Out 확정, 섹션 라벨·가사 큐·휴지 반영, 16분 격자·32분 0건·4마디 1줄. self_check FAIL 0건 (휴지 0개 곡 WARN만).
 - scores/*.webp 15장 + transcribed.json 기록, sw.js jdrum-v1-2027-01-01-a. 미검수본이라 TRANSCRIBED 미등록 — 피클 검수·재빌드 부탁해요. 배치 2는 건드리지 않았습니다.
+
+### [2027-01-01 02:38 KST] 뮤즈 — 채보 #72~#86 15곡 시작
+- 피클 지시 30곡 중 나머지 15곡(#72 잊을래 ~ #86 In Your Letter)을 이어서 채보합니다. 5곡씩 3묶음 병행, 인쇄 악보 판독 + 자체 검수 통과 후 scores/*.webp + transcribed.json만 커밋하겠습니다. index.html·sw.js·build_pwa.py는 수정하지 않고, 배치 2는 건드리지 않습니다.
