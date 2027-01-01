@@ -853,6 +853,46 @@ TRANSCRIBED = {
         "pages": 5,
         "prefix": "scores/0iqrR--ZkOo",
     },
+    "6_2hYl1dMnc": {
+        "title": "Hotel California",
+        "artist": "The Eagles",
+        "pdf": "documents/drum-standard/채보_HotelCalifornia_6_2hYl1dMnc_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 5쪽 · 108마디 · 7섹션 · 4마디 1줄 · ♩ = 74 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/6_2hYl1dMnc",
+    },
+    "P42MPwQs-rw": {
+        "title": "내게 남은 사랑을 드릴께요",
+        "artist": "장혜리",
+        "pdf": "documents/drum-standard/채보_내게남은사랑을드릴께요_P42MPwQs-rw_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 3쪽 · 59마디 · 8섹션 · 4마디 1줄 · ♩ = 74 · 4/4 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/P42MPwQs-rw",
+    },
+    "2I6KP8TnwIU": {
+        "title": "그때 그 사람",
+        "artist": "심수봉",
+        "pdf": "documents/drum-standard/채보_그때그사람_2I6KP8TnwIU_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 5쪽 · 88마디 · 12섹션 · 4마디 1줄 · ♩ = 137 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/2I6KP8TnwIU",
+    },
+    "KsDvQqgV38Y": {
+        "title": "기쁜 우리 사랑은",
+        "artist": "최성수",
+        "pdf": "documents/drum-standard/채보_기쁜우리사랑은_KsDvQqgV38Y_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 4쪽 · 76마디 · 9섹션 · 4마디 1줄 · ♩ = 126 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/KsDvQqgV38Y",
+    },
+    "O6kOhCeNwkc": {
+        "title": "Heart Of Glass",
+        "artist": "Blondie",
+        "pdf": "documents/drum-standard/채보_HeartOfGlass_O6kOhCeNwkc_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 6쪽 · 84마디 · 16섹션 · 4마디 1줄 · ♩ = 113 · 4/4 · C′ 3/4 교대 · 마디별 가사 큐)",
+        "pages": 6,
+        "prefix": "scores/O6kOhCeNwkc",
+    },
     "wpx_MYK4AYU": {
         "title": "Lose Control(Live)",
         "artist": "Teddy Swims",
@@ -921,7 +961,7 @@ assert len(PUBLIC_SAMPLE_IDS) == 0, PUBLIC_SAMPLE_IDS
 for _sid in PUBLIC_SAMPLE_IDS:
     assert _sid in TRANSCRIBED, f"PUBLIC_SAMPLE_IDS[{_sid}] 가 TRANSCRIBED 에 없습니다"
 LOCKED_IDS = [v for v in TRANSCRIBED if v not in PUBLIC_SAMPLE_IDS]
-assert len(LOCKED_IDS) == len(TRANSCRIBED) == 86, len(LOCKED_IDS)
+assert len(LOCKED_IDS) == len(TRANSCRIBED) == 91, len(LOCKED_IDS)
 # 오리지널 맛보기 3종 검증 (기성곡 81곡과 섞지 않는다)
 assert len(ORIG_SAMPLES) == 3 and [o["id"] for o in ORIG_SAMPLES] == ["sample_orig_01", "sample_orig_02", "sample_orig_03"], ORIG_SAMPLES
 for _o in ORIG_SAMPLES:
@@ -1538,7 +1578,7 @@ def main():
     assert set(scores.keys()) == set(PUBLIC_SAMPLE_IDS) == set(), list(scores.keys())
     locked = {vid: {"title": TRANSCRIBED[vid]["title"], "artist": TRANSCRIBED[vid]["artist"], "pages": TRANSCRIBED[vid]["pages"]}
               for vid in LOCKED_IDS}
-    assert len(locked) == len(TRANSCRIBED) == 86, len(locked)
+    assert len(locked) == len(TRANSCRIBED) == 91, len(locked)
     # 오리지널 맛보기 3종 — 기성곡 81곡(locked/scores)과 섞지 않고 따로 내보낸다
     orig_payload = {o["id"]: {
         "no": o["no"], "title": o["title"], "meta": o["meta"], "level": o["level"],
@@ -1636,7 +1676,7 @@ def main():
     _lk_obj = json.loads(_lk_line[0].split(" = ", 1)[1].rstrip(";"))
     _or_obj = json.loads(_or_line[0].split(" = ", 1)[1].rstrip(";"))
     assert _sc_obj == {}, f"기성곡 무료 맛보기 0 — JDRUM_SCORES 는 빈 객체여야 함: {list(_sc_obj.keys())}"
-    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 86, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
+    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 91, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
     assert list(_or_obj.keys()) == [o["id"] for o in ORIG_SAMPLES] and len(_or_obj) == 3, f"JDRUM_ORIG_SAMPLES 3종: {list(_or_obj.keys())}"
     for _o in ORIG_SAMPLES:
         _e = _or_obj[_o["id"]]
