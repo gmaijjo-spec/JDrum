@@ -1213,8 +1213,13 @@
   function pdfReqBtnHTML(vid, title, artist) {
     if (window.JDRUM_SCORES && window.JDRUM_SCORES[vid]) {
       // build_pwa.py 가 정적 버튼 수를 세므로 완료 버튼 클래스 문자열을 둘로 나눠 만든다
-      var adone = title + ' 드럼악보 PDF 바로 보기';
-      return '<button class="chip pdf ' + 'on" type="button" data-pdf="done" data-score-open="' + esc(vid) + '" aria-label="' + esc(adone) + '">PDF ✓</button>';
+      var adone = title + ' 드럼악보 무료 맛보기 바로 보기';
+      return '<button class="chip pdf ' + 'on smp" type="button" data-pdf="sample" data-score-open="' + esc(vid) + '" aria-label="' + esc(adone) + '"><span class="cl1">무료 </span><span class="cl2">맛보기</span></button>';
+    }
+    if (window.JDRUM_LOCKED && window.JDRUM_LOCKED[vid]) {
+      // 검수 완료곡 중 맛보기 3곡을 뺸 나머지 — 악보 이미지 대신 레슨·회원 안내 모달만
+      var alock = title + ' 드럼악보 레슨·회원 전용 안내 보기';
+      return '<button class="chip pdf ' + 'lock" type="button" data-pdf="locked" data-member-gate="' + esc(vid) + '" aria-label="' + esc(alock) + '"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>';
     }
     var aria = title + ' 드럼악보 PDF 채보 요청 — 요청 문구 복사';
     return '<button class="chip pdf req" type="button" data-pdf="req" data-vid="' + esc(vid) + '" data-t="' + esc(title) + '" data-a="' + esc(artist) + '" aria-label="' + esc(aria) + '">PDF</button>';
@@ -1337,7 +1342,7 @@
         ad: '',
         bpm: null,
         added: false,
-        pdf: r.getAttribute('data-pdf') === 'done'
+        pdf: r.getAttribute('data-pdf') === 'sample'
       };
     }
     var arc = window.ABDRUM_SONGS || [];
@@ -2136,7 +2141,12 @@
   }
   function openScoreViewer(id) {
     var m = svMeta(id);
-    if (!m || !m.pages) return;
+    if (!m) {
+      // 맛보기 3곡이 아닌 검수 완료곡 — 이미지 대신 회원 안내 모달
+      if (window.JDRUM_LOCKED && window.JDRUM_LOCKED[id]) openMemberGate(id);
+      return;
+    }
+    if (!m.pages) return;
     svId = id;
     $('svTitle').textContent = m.title;
     var meta = [];
@@ -2184,6 +2194,36 @@
     document.body.classList.remove('svopen');
     $('svPages').innerHTML = '';
     svId = null;
+  }
+
+  /* ─────────── 🔒 레슨·회원 전용 안내 모달 (맛보기 3곡을 뺸 검수 완료곡) ─────────── */
+  var mgId = null;
+  function openMemberGate(id) {
+    var m = (window.JDRUM_LOCKED || {})[id];
+    var info = SONGINFO[id];
+    var title = (m && m.title) || (info && info.title) || '';
+    var artist = (m && m.artist) || (info && info.artist) || '';
+    var pages = m && m.pages;
+    var g = $('memberGate');
+    if (!g) return;
+    mgId = id;
+    $('mgTitle').textContent = title || '레슨·회원 전용 악보';
+    var meta = [];
+    if (artist) meta.push(artist);
+    if (pages) meta.push('A4 ' + pages + '쪽');
+    meta.push('PAS 표준 채보 악보');
+    $('mgMeta').textContent = meta.join(' · ');
+    g.hidden = false;
+    document.body.classList.add('svopen');
+    try { $('mgScroll').scrollTop = 0; } catch (e) {}
+    try { $('mgClose').focus({ preventScroll: true }); } catch (e2) { $('mgClose').focus(); }
+  }
+  function closeMemberGate() {
+    var g = $('memberGate');
+    if (!g || g.hidden) return;
+    g.hidden = true;
+    document.body.classList.remove('svopen');
+    mgId = null;
   }
 
   /* ─────────── 미채보 곡 PDF 요청(복사) 시트 ───────────
@@ -2917,6 +2957,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if ($('pdfSheet') && !$('pdfSheet').hidden) { closePdfReqSheet(); return; }
+      if ($('memberGate') && !$('memberGate').hidden) { closeMemberGate(); return; }
       if (!$('scoreViewer').hidden) closeScoreViewer();
     });
 
@@ -2938,6 +2979,8 @@
     $('svZoom100').addEventListener('click', function () { svSetZoom(100); });
     $('svZoom150').addEventListener('click', function () { svSetZoom(150); });
     $('svScroll').addEventListener('scroll', svUpdatePage);
+    // 🔒 레슨·회원 전용 안내 모달
+    if ($('mgClose')) $('mgClose').addEventListener('click', closeMemberGate);
 
     // 내 유튜브 아카이브: 미리보기 · 저장 · 검색 · 분류 · 시트
     $('ytUrl').addEventListener('input', ytUpdatePreview);
@@ -3009,15 +3052,22 @@
       }
     });
 
-    // 전역 위임: PDF ✓ 악보 보기(.pdf) · 연습 상태 칩(.st) · 리듬 배지(.rb)
+    // 전역 위임: 🔒 레슨·회원 전용 안내 · 맛보기 악보 보기 · 연습 상태 칩(.st) · 리듬 배지(.rb)
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+      var mg = t.closest('[data-member-gate]');
+      if (mg) { openMemberGate(mg.getAttribute('data-member-gate')); return; }
       var so = t.closest('[data-score-open]');
       if (so) { openScoreViewer(so.getAttribute('data-score-open')); return; }
       var pdfBtn = t.closest('.pdf');
       if (pdfBtn) {
         if (pdfBtn.classList.contains('req')) { openPdfReqSheet(pdfBtn); return; }
+        if (pdfBtn.classList.contains('lock')) {
+          var lockVid = pdfBtn.getAttribute('data-member-gate') || (pdfBtn.closest('[data-id]') ? pdfBtn.closest('[data-id]').getAttribute('data-id') : '');
+          if (lockVid) openMemberGate(lockVid);
+          return;
+        }
         var host = pdfBtn.closest('[data-id]');
         if (host) openScoreViewer(host.getAttribute('data-id'));
         return;

@@ -289,7 +289,7 @@
 {{ARCHIVE_CARDS}}
       </div>
       <p class="empty" id="arcEmpty" hidden>조건에 맞는 곡이 없어요. 검색어나 필터를 바꿔 보세요.</p>
-      <p class="legend">제목을 한 번 누르면 유튜브 영상이 바로 열리고, 리듬 배지를 누르면 리듬 연습 탭의 해당 5선 패턴으로 이동합니다. 초록 ‘PDF ✓’를 누르면 앱 안에서 바로 드럼악보가 열려요. 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
+      <p class="legend">제목을 한 번 누르면 유튜브 영상이 바로 열리고, 리듬 배지를 누르면 리듬 연습 탭의 해당 5선 패턴으로 이동합니다. 초록 ‘무료 맛보기’를 누르면 앱 안에서 바로 드럼악보가 열려요. ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
     </section>
 
     <!-- ───────── 연습실 탭 5: 연습 기록 ───────── -->
@@ -386,10 +386,10 @@
 
       <!-- 추천 채보 카드 (ABC채널을 골랐을 때만) -->
       <div class="card trcard" id="trCard" data-id="4odee6N7Ze0" hidden>
-        <p class="trk">추천 채보 · <span class="pdfbadge">PDF ✓</span></p>
+        <p class="trk">추천 채보 · <span class="pdfbadge lock">🔒 레슨·회원 전용</span></p>
         <h2 class="trtitle"><a href="https://youtu.be/4odee6N7Ze0" target="_blank" rel="noopener">Long Train Runnin' — Sina Drums</a></h2>
         <p class="trmeta">sina-drums · 3:38 · PAS 표준 드럼악보 자동 채보 v2.0 (A4 5쪽 · 100마디 · 4마디 1줄)</p>
-        <button class="btn primary trpdf" type="button" data-score-open="4odee6N7Ze0">악보 보기 · PDF ✓ (5쪽)</button>
+        <button class="btn primary trpdf" type="button" data-member-gate="4odee6N7Ze0">🔒 레슨·회원 전용 안내 보기 (5쪽)</button>
       </div>
 
       <div class="countrow" id="allCountRow">
@@ -401,7 +401,7 @@
       <ul class="vlist" id="pageList" data-total="{{CH_ALL_TOTAL}}" aria-label="곡 목록"></ul>
       <button class="btn morebtn" id="moreBtn" type="button" hidden>50곡 더 보기</button>
       <p class="empty" id="allEmpty" hidden>찾는 곡이 없어요. 검색어나 채널·상태 필터를 바꿔 보세요.</p>
-      <p class="legend" id="allLegend">제목을 한 번 누르면 유튜브 앱이나 브라우저로 바로 열려요. ‘연습 중’·‘완곡’ 표시는 이 기기에 자동 저장되고, 초록 ‘PDF ✓’를 누르면 앱 안에서 바로 드럼악보가 열려요. 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
+      <p class="legend" id="allLegend">제목을 한 번 누르면 유튜브 앱이나 브라우저로 바로 열려요. ‘연습 중’·‘완곡’ 표시는 이 기기에 자동 저장되고, 초록 ‘무료 맛보기’를 누르면 앱 안에서 드럼악보가 바로 열려요. ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
       <div class="links" id="allLinks">
         <a class="linkbtn" href="https://www.youtube.com/playlist?list=PLXX48_TkfOZejqgEbCJer538LZaZ1jQQ1" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>JDrum 재생목록 전체</a>
       </div>
@@ -484,6 +484,37 @@
   </footer>
 </div>
 
+<!-- ───────── 레슨·회원 전용 안내 모달 (🔒 레슨·회원 전용 → 악보 이미지 대신 회원 안내만) ───────── -->
+<div class="sv mg" id="memberGate" role="dialog" aria-modal="true" aria-labelledby="mgTitle" hidden>
+  <header class="svhead">
+    <div class="svheadtxt">
+      <p class="svkicker">🔒 레슨·회원 전용 악보</p>
+      <h2 id="mgTitle"></h2>
+      <p class="svmeta" id="mgMeta"></p>
+    </div>
+    <button class="svclosebtn" id="mgClose" type="button" aria-label="회원 전용 안내 닫기">닫기</button>
+  </header>
+  <div class="svscroll" id="mgScroll" tabindex="0" aria-label="레슨·회원 전용 안내">
+    <div class="mgbody">
+      <p class="mglead">전체 PAS 표준 채보 악보(<b>{{SCORE_TOTAL_SONGS}}곡·{{SCORE_TOTAL_PAGES}}쪽</b>)는 <b>존스뮤직라이브카페 레슨·수강 회원 전용</b>입니다.<br>오리지널 연습 교재·레슨 문의: <a class="mgtextlink" href="https://www.spacecloud.kr/space/83678" target="_blank" rel="noopener">존스뮤직라이브카페 안내</a></p>
+      <div class="mgbox">
+        <h3 class="mgh"><span class="mgtag">레슨회원</span></h3>
+        <p class="mgp">전체 PAS 표준 채보 악보({{SCORE_TOTAL_SONGS}}곡·{{SCORE_TOTAL_PAGES}}쪽) <b>무료 사용</b></p>
+      </div>
+      <div class="mgbox">
+        <h3 class="mgh"><span class="mgtag alt">악보회원</span></h3>
+        <p class="mgp"><b>계좌이체</b> 후 전체 악보 이용 가능</p>
+        <p class="mgp mgq">가입·입금 계좌 안내: 존스뮤직라이브카페 문의</p>
+      </div>
+      <a class="btn primary mglink" href="https://www.spacecloud.kr/space/83678" target="_blank" rel="noopener">존스뮤직라이브카페 안내 열기</a>
+      <p class="mgfoot">이 곡의 PAS 표준 채보 악보는 레슨·회원 전용입니다. 맛보기 3곡은 ‘무료 맛보기’ 배지에서 바로 열어 볼 수 있어요.</p>
+    </div>
+  </div>
+  <footer class="svfoot">
+    <p class="svcredit">JDrum · 존스뮤직라이브카페 (리로디세) — PAS 표준 드럼악보</p>
+  </footer>
+</div>
+
 <!-- ───────── 미채보 곡 PDF 요청(복사) 하단 시트 (회색 PDF 버튼 → 요청 문구 복사) ───────── -->
 <div class="scrim" id="pdfScrim" hidden></div>
 <section class="sheet" id="pdfSheet" role="dialog" aria-modal="true" aria-labelledby="pdfSheetTitle" hidden>
@@ -529,6 +560,9 @@ if ('serviceWorker' in navigator) {
 </script>
 <script>
 window.JDRUM_SCORES = {{SCORES_JSON}};
+</script>
+<script>
+window.JDRUM_LOCKED = {{LOCKED_JSON}};
 </script>
 <script>
 {{APP_JS}}
