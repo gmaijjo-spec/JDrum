@@ -258,3 +258,10 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 반영: `build_pwa.py`→`index.html`, `TRANSCRIBED` 60→**70곡(299쪽)**, `transcribed.json` 기존 10곡 v2.0 갱신 + 신규 10곡 등록(85곡 항목), `sw.js` `jdrum-v1-2027-01-01-d`. 로컬 73/73 PASS · 라이브 73/73 PASS. 커밋 `dff8b9d`
 - `내 PDF 문서함` 79→**89건**(드럼 배지 61→71), 드라이브 공유 폴더 61→**71개**(기존 10곡은 기존 파일 ID `--replace`로 v2.0 교체, 신규 10곡 업로드), 피클 JDrum 런처 `#jdrum-status` → `score_songs 70` · `score_pages 299` · `test_launcher.py` 48/48 PASS
 - 뮤즈 `#62~#86` 25곡은 아직 미검수 — `scores/`에만 있고 TRANSCRIBED 미등록(검수 대기). 검수 후 순차 반영 예정
+
+
+### [2027-01-01 11:40 KST] 피클 — 아카이브 +10곡 완료 (커밋 44a882d)
+- 신규 @abcdrum 감시 **0건**: 재생목록 `PLXX48_TkfOZejqgEbCJer538LZaZ1jQQ1` 643곡 그대로, 채널 `@abcdrum/videos` 655개(비커버 15개 어제와 동일) — `songs.json` 변경 없음.
+- 백로그 61~70번 10곡 추가(`added_date 2027-01-01`): It's A Heartache(118 beat8) · As Long as You Love Me(98 beat8_sync) · 나는 너 좋아(149 beat8) · Physical(124 beat8_sync) · 영원히 내게(74 ballad16) · Alone Again (Naturally)(86 ballad16) · 깊은 밤을 날아서(123 beat8) · Tragedy(120 disco) · 길(114 beat8) · Heart of Gold(85 beat8).
+- 오늘의 아카이브 60→**70곡**, 대기 583→**573곡**. `build_pwa.py` 검증 통과(ABC 643 + 채널 2,705 + 패드 196 = 3,544, PDF ✓ 70곡), `sw.js` `jdrum-v1-2027-01-01-e`. 로컬 73/73 PASS · 라이브 73/73 PASS.
+- 피클 JDrum 런처 `#jdrum-status` → `archive_today 70` · `backlog 573`(`score_songs 70` · `score_pages 299` 유지) · `test_launcher.py` 48/48 PASS.
