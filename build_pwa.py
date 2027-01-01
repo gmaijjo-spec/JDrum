@@ -658,25 +658,7 @@ TRANSCRIBED = {
         "prefix": "scores/zMYPuD5MAEA",
     },
 
-    # ── 피클 독자 채보 2027-01-01 (1차 #87~#91 · 2차 #102~#106, 신규 10곡) ──
-    # #87 아가에게 (0Y62Tx6Bwl4, 송골매) · 4/4 ♩=93 · 59마디 · 8섹션 · A4 3쪽 · Fade Out (59마디) · 인쇄 차트 판독
-    "0Y62Tx6Bwl4": {
-        "title": "아가에게",
-        "artist": "송골매",
-        "pdf": "documents/drum-standard/채보_아가에게_0Y62Tx6Bwl4_v1.0.pdf",
-        "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 3쪽 · 59마디 · 8섹션 · 4마디 1줄 · ♩ = 93 · 4/4 · 마디별 가사 큐)",
-        "pages": 3,
-        "prefix": "scores/0Y62Tx6Bwl4",
-    },
-    # #88 숲바다 섬마을 (OgkWgaVGRE0, 윤수일) · 4/4 ♩=103 · 95마디 · 11섹션 · A4 5쪽 · Fine (95마디) · 인쇄 차트 판독
-    "OgkWgaVGRE0": {
-        "title": "숲바다 섬마을",
-        "artist": "윤수일",
-        "pdf": "documents/drum-standard/채보_숲바다섬마을_OgkWgaVGRE0_v1.0.pdf",
-        "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 5쪽 · 95마디 · 11섹션 · 4마디 1줄 · ♩ = 103 · 4/4 · 마디별 가사 큐)",
-        "pages": 5,
-        "prefix": "scores/OgkWgaVGRE0",
-    },
+    # ── 피클 독자 채보 2027-01-01 (2차 #102~#106 등 — #87·#88은 2027-01-02 14회차 v1.0로 대체) ──
     # #89 흔적 (UJLg_9kny7w, 최유나) · 4/4 ♩=76 · 63마디 · 11섹션 · A4 4쪽 · Fine (63마디, rit.·페르마타) · 인쇄 차트 판독
     "UJLg_9kny7w": {
         "title": "흔적",
@@ -893,6 +875,46 @@ TRANSCRIBED = {
         "pages": 3,
         "prefix": "scores/oPOqE0Gm4JU",
     },
+    "nanZWkHN9uI": {
+        "title": "나는 당신께 사랑을 원하지 않았어요",
+        "artist": "홍서범",
+        "pdf": "documents/drum-standard/채보_나는당신께사랑을원하지않았어요_nanZWkHN9uI_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 3쪽 · 52마디 · 12섹션 · 4마디 1줄 · ♩ ≈ 55 · 4/4 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/nanZWkHN9uI",
+    },
+    "Vo5xecRLZaE": {
+        "title": "전화받어",
+        "artist": "미나",
+        "pdf": "documents/drum-standard/채보_전화받어_Vo5xecRLZaE_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 5쪽 · 78마디 · 18섹션 · 4마디 1줄 · ♩ = 108 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/Vo5xecRLZaE",
+    },
+    "aO8cstHDqmk": {
+        "title": "In Your Letter",
+        "artist": "REO Speedwagon",
+        "pdf": "documents/drum-standard/채보_InYourLetter_aO8cstHDqmk_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 5쪽 · 88마디 · 22섹션 · 4마디 1줄 · ♩ = 132 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/aO8cstHDqmk",
+    },
+    "0Y62Tx6Bwl4": {
+        "title": "아가에게",
+        "artist": "송골매",
+        "pdf": "documents/drum-standard/채보_아가에게_0Y62Tx6Bwl4_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 4쪽 · 59마디 · 14섹션 · 4마디 1줄 · ♩ = 93 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/0Y62Tx6Bwl4",
+    },
+    "OgkWgaVGRE0": {
+        "title": "숲바다 섬마을",
+        "artist": "윤수일",
+        "pdf": "documents/drum-standard/채보_숲바다섬마을_OgkWgaVGRE0_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 6쪽 · 94마디 · 24섹션 · 4마디 1줄 · ♩ = 103 · 4/4 · 마디별 가사 큐)",
+        "pages": 6,
+        "prefix": "scores/OgkWgaVGRE0",
+    },
     "6_2hYl1dMnc": {
         "title": "Hotel California",
         "artist": "The Eagles",
@@ -1001,7 +1023,7 @@ assert len(PUBLIC_SAMPLE_IDS) == 0, PUBLIC_SAMPLE_IDS
 for _sid in PUBLIC_SAMPLE_IDS:
     assert _sid in TRANSCRIBED, f"PUBLIC_SAMPLE_IDS[{_sid}] 가 TRANSCRIBED 에 없습니다"
 LOCKED_IDS = [v for v in TRANSCRIBED if v not in PUBLIC_SAMPLE_IDS]
-assert len(LOCKED_IDS) == len(TRANSCRIBED) == 96, len(LOCKED_IDS)
+assert len(LOCKED_IDS) == len(TRANSCRIBED) == 99, len(LOCKED_IDS)
 # 오리지널 맛보기 3종 검증 (기성곡 81곡과 섞지 않는다)
 assert len(ORIG_SAMPLES) == 3 and [o["id"] for o in ORIG_SAMPLES] == ["sample_orig_01", "sample_orig_02", "sample_orig_03"], ORIG_SAMPLES
 for _o in ORIG_SAMPLES:
@@ -1618,7 +1640,7 @@ def main():
     assert set(scores.keys()) == set(PUBLIC_SAMPLE_IDS) == set(), list(scores.keys())
     locked = {vid: {"title": TRANSCRIBED[vid]["title"], "artist": TRANSCRIBED[vid]["artist"], "pages": TRANSCRIBED[vid]["pages"]}
               for vid in LOCKED_IDS}
-    assert len(locked) == len(TRANSCRIBED) == 96, len(locked)
+    assert len(locked) == len(TRANSCRIBED) == 99, len(locked)
     # 오리지널 맛보기 3종 — 기성곡 81곡(locked/scores)과 섞지 않고 따로 내보낸다
     orig_payload = {o["id"]: {
         "no": o["no"], "title": o["title"], "meta": o["meta"], "level": o["level"],
@@ -1716,7 +1738,7 @@ def main():
     _lk_obj = json.loads(_lk_line[0].split(" = ", 1)[1].rstrip(";"))
     _or_obj = json.loads(_or_line[0].split(" = ", 1)[1].rstrip(";"))
     assert _sc_obj == {}, f"기성곡 무료 맛보기 0 — JDRUM_SCORES 는 빈 객체여야 함: {list(_sc_obj.keys())}"
-    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 96, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
+    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 99, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
     assert list(_or_obj.keys()) == [o["id"] for o in ORIG_SAMPLES] and len(_or_obj) == 3, f"JDRUM_ORIG_SAMPLES 3종: {list(_or_obj.keys())}"
     for _o in ORIG_SAMPLES:
         _e = _or_obj[_o["id"]]

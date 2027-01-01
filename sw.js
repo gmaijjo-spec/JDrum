@@ -4,7 +4,7 @@
    · 악보 이미지(scores/*.webp)는 캐시 우선 → 처음 본 곡은 받아 두고, 오프라인에서도 연다.
    · 나머지 같은 출처 파일(데이터 JS·아이콘·매니페스트)은 캐시 우선 + 뒤에서 조용히 새로 받기.
    · 유튜브 등 외부 출처 요청은 건드리지 않는다(앱 밖 탭으로 나감). */
-const VERSION = "jdrum-v1-2027-01-02-c";
+const VERSION = "jdrum-v1-2027-01-02-d";
 const SCOPE_PATH = new URL(self.registration.scope).pathname;   /* 예: /JDrum/ */
 const ASSETS = [
   "./",
