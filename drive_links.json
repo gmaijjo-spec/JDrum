@@ -1,6 +1,6 @@
 {
   "schema": "jdrum-drive-links/v1",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "folder_id": "1E2UPZ3u6XCl0_Y8qw-yZ-OWmdGCmEgcY",
   "folder_name": "JDrum 드럼악보 PDF 아카이브",
   "note": "구글 드라이브 폴더는 비공개(소유자 gmaijjo@gmail.com만 보기). video_id → 드라이브 PDF fileId 매핑 — 새 곡을 올리면 여기 함께 추가한다.",
@@ -408,6 +408,31 @@
     "0iqrR--ZkOo": {
       "fileId": "1hdkD2IhJY4IJ3p4EZEPJFferFX8SE06h",
       "name": "채보_꽃길만걷게해줄게_0iqrR--ZkOo_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "wpx_MYK4AYU": {
+      "fileId": "1c3HRf6OBr8hK-Fc0d17YASX59ZE-E5mR",
+      "name": "채보_LoseControl_wpx_MYK4AYU_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "nBoZmSfMIt4": {
+      "fileId": "1Qql08Q94Jds6Gk0jrk5V8s5S_P1JMYBw",
+      "name": "채보_슬퍼하지마_nBoZmSfMIt4_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "dstygM7S4Cs": {
+      "fileId": "1AY48UjJGHCXi2yoTBBxgDSezPrJrUCPt",
+      "name": "채보_남남_dstygM7S4Cs_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "NsB5WxnUwT0": {
+      "fileId": "1mxvjOnVORGzBpmJOGHJNFihINnEBr9Qi",
+      "name": "채보_잊을래_NsB5WxnUwT0_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "huOFE3jcE40": {
+      "fileId": "1TJGR7_QCFneY8LSzABYE-AsAznlWKMDe",
+      "name": "채보_내눈물속의그대_huOFE3jcE40_v1.0.pdf",
       "version": "v1.0"
     }
   }
