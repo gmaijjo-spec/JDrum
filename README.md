@@ -1,6 +1,6 @@
 # JDrum — 드럼 연습실 PWA
 
-**JDrum · 존스뮤직라이브카페 (리로디세)**
+**JDrum · JDrum 연습실**
 
 - 라이브: https://gmaijjo-spec.github.io/JDrum/ (저장소 이름이 `JDrum`이라 주소의 경로도 대소문자를 가립니다 — 소문자 `/jdrum/`은 404)
 - GitHub Pages 무료 정적 호스팅 · 서버 없음 · 계정 로그인 없음

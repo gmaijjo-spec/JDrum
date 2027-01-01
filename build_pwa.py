@@ -19,7 +19,7 @@
   · 링크 한도(서로 다른 a[href] 100개)가 없다 → 3,544곡 전부가 진짜 <a href="https://youtu.be/{id}" target="_blank" rel="noopener">.
   · prompt: 버튼·하단 시트 없음. 행 자체의 원탭 유튜브 열기 + 연습 상태(연습 중/완곡) + 채보 완료 곡의 PDF ✓ 악보 보기.
   · 유료 악보 구매 링크·구글 드라이브 PDF 다운로드 링크 없음.
-  · 표기: 'JDrum · 존스뮤직라이브카페 (리로디세)'. '다나존스' 금지. 개인 전화번호·이메일·키 없음.
+  · 표기: 'JDrum · JDrum 연습실' (2027-01-01 브랜드 분리 — 드럼 관련은 JDrum만, '존스뮤직라이브카페'는 2층 라이브카페 전용). '다나존스' 금지. 개인 전화번호·이메일·키 없음.
 """
 import datetime
 import html
@@ -1412,14 +1412,16 @@ def main():
     assert 'href="prompt:' not in html_out and "pickle://" not in html_out and "prompt:JDrum" not in html_out, "prompt:/pickle: 링크가 남아 있습니다"
     assert "피클" not in html_out and "정재오" not in html_out, "피클 전용 문구/이름이 남아 있습니다"
     assert "다나존스" not in html_out, "금지 표기(다나존스)"
+    assert "존스뮤직" not in html_out, "드럼 웹앱에 라이브카페 표기(존스뮤직라이브카페)가 남아 있습니다"
     for jt in ("songs-data.js", "channels-data.js", "pad-data.js"):
         t = (WORK / jt).read_text(encoding="utf-8")
         assert "다나존스" not in t, f"{jt}에 금지 표기"
+        assert "존스뮤직" not in t, f"{jt}에 라이브카페 표기(존스뮤직)"
     assert "drive.google" not in html_out and "akbosharp" not in html_out, "외부 PDF 다운로드/판매 링크가 남아 있습니다"
     assert "i.ytimg.com" not in html_out, "외부 이미지 URL"
     assert "{{" not in html_out, "치환되지 않은 템플릿 자리표시자"
     assert '<link rel="manifest" href="manifest.json">' in html_out and 'name="theme-color" content="#111111"' in html_out
-    assert "존스뮤직라이브카페 (리로디세)" in html_out
+    assert "JDrum 연습실" in html_out
     assert "window.JDRUM_SCORES = " in html_out and "window.JDRUM_LOCKED = " in html_out and "window.JDRUM_CHANNELS_FULL = " not in html_out and "window.JDRUM_PAD_VIDEOS = " not in html_out
     _sc_line = [l for l in html_out.splitlines() if l.startswith("window.JDRUM_SCORES = ")]
     _lk_line = [l for l in html_out.splitlines() if l.startswith("window.JDRUM_LOCKED = ")]
@@ -1453,7 +1455,7 @@ def main():
     assert len(_mg) == exp_lock + 1 and set(_mg) == _static_locked, f"data-member-gate 수 {len(_mg)} != {exp_lock + 1}"
     assert html_out.count('id="memberGate"') == 1 and 'id="mgTitle"' in html_out and 'id="mgClose"' in html_out
     assert html_out.count("https://www.spacecloud.kr/space/83678") >= 1, "레슨·회원 안내 링크 없음"
-    for _kw in ("레슨회원", "악보회원", "무료 사용", "계좌이체", "가입·입금 계좌 안내: 존스뮤직라이브카페 문의", "존스뮤직라이브카페 레슨·수강 회원 전용"):
+    for _kw in ("레슨회원", "악보회원", "무료 사용", "계좌이체", "가입·입금 계좌 안내: JDrum 연습실 문의", "JDrum 연습실 레슨·수강 회원 전용", "JDrum 연습실 안내"):
         assert _kw in html_out, f"회원 안내 문구 누락: {_kw}"
     # 미채보 곡 회색 'PDF' 요청(복사) 버튼 — ABC 행(643 안) + 오늘의 아카이브 카드
     exp_req = sum(1 for s in all_songs if s["id"] not in TRANSCRIBED) + sum(1 for a in archive if a["id"] not in TRANSCRIBED)

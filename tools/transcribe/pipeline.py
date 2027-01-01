@@ -6,7 +6,7 @@
   1) 입력 확인 (video_id 11자 · 제목/아티스트는 곡 목록에서 보완)
   2) 사전 점검 — 저장소가 지금 build_pwa.py 로 그대로 재빌드되는지 확인(데이터 스냅샷 지연 조기 발견)
   3) Gemini 로 전곡 JSON + PAS 표준 A4 PDF 생성 (gemini_to_pdf.py, 최대 3회 재시도)
-  4) JSON·PDF 품질 점검 — 4마디 1줄, 32분음표 0, 16분/3연음 격자, '존스뮤직라이브카페 (리로디세)', '다나존스' 0회
+  4) JSON·PDF 품질 점검 — 4마디 1줄, 32분음표 0, 16분/3연음 격자, 'JDrum 연습실' 포함, '다나존스'·'존스뮤직' 0회
   5) scores/{video_id}.webp 생성 (쪽 이어붙인 한 장, 폭 1200px · q86)
   6) transcribed.json 에 곡 추가 → sw.js VERSION 갱신 → build_pwa.py 재빌드
   7) 바뀐 파일만 커밋 → main 에 푸시 (GitHub Pages 자동 재배포)
@@ -128,8 +128,10 @@ def validate_score(score, raw_text):
     errs, warns = [], []
     if "다나존스" in raw_text:
         errs.append("금지 표기 '다나존스' 발견")
-    if "존스뮤직라이브카페 (리로디세)" not in raw_text:
-        errs.append("'존스뮤직라이브카페 (리로디세)' 표기 없음")
+    if "존스뮤직" in raw_text:
+        errs.append("금지 표기 '존스뮤직라이브카페' 발견(드럼은 JDrum 연습실)")
+    if "JDrum 연습실" not in raw_text:
+        errs.append("'JDrum 연습실' 표기 없음")
     if score.get("schema") != "drum-score/v1":
         warns.append(f"schema={score.get('schema')!r}")
     mps = score.get("measures_per_system")
@@ -206,8 +208,10 @@ def check_pdf(pdf_path):
         errs.append("PDF 쪽 수 0")
     if abs(w - 595.3) > 2 or abs(h - 841.9) > 2:
         errs.append(f"A4 아님: {w:.1f}×{h:.1f}pt")
-    if "존스뮤직라이브카페 (리로디세)" not in text:
-        errs.append("PDF 본문에 '존스뮤직라이브카페 (리로디세)' 없음")
+    if "JDrum 연습실" not in text:
+        errs.append("PDF 본문에 'JDrum 연습실' 없음")
+    if "존스뮤직" in text:
+        errs.append("PDF 본문에 금지 표기 '존스뮤직라이브카페'")
     if "다나존스" in text:
         errs.append("PDF 본문에 금지 표기 '다나존스'")
     if "\ufffd" in text:

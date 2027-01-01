@@ -61,7 +61,7 @@ Top-level JSON keys:
 - "title": Korean/English song title (e.g. "Ob-La-Di, Ob-La-Da — 드럼 악보")
 - "subtitle": short description: artist + "전곡 완곡판 v2.0 (Intro부터 Outro / Fine까지 <N>마디)" + tempo/form note
 - "composer": artist/band name
-- "arranger": "PAS Standard · 존스뮤직라이브카페 (리로디세)"
+- "arranger": "PAS Standard · JDrum 연습실"
 - "bpm": integer estimated tempo (quarter-note BPM)
 - "time_signature": e.g. "4/4" or "6/8"
 - "key_note": short note, e.g. "v2.0 전곡 완곡판 · 4마디/줄 · <N>마디"
@@ -89,7 +89,7 @@ Top-level JSON keys:
 === STRICT RULES ===
 1. Return ONLY valid JSON (no markdown fences, no commentary).
 2. Listen/watch carefully for the actual tempo, groove (8-beat, 16-beat, shuffle, ska off-beat hi-hat, etc.), kick-snare backbeat, open hi-hats, crash hits on section starts, drum breaks and actual fills.
-3. Do NOT use the word "다나존스". Use "존스뮤직라이브카페 (리로디세)".
+3. Do NOT use the word "다나존스" or "존스뮤직라이브카페" (that is the 2nd-floor live cafe). Use "JDrum 연습실" for the drum brand.
 4. Make the notation accurate, idiomatic, and immediately playable for a drummer — full song, start to finish, no placeholders.
 """
 

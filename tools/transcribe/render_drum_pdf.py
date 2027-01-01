@@ -1245,7 +1245,7 @@ def prepare_systems(eng, score, plans, x_left_mm, x_right_mm):
 # --------------------------------------------------------------------------
 class Book:
     def __init__(self, footer=None):
-        self.footer = footer or 'Standard Drum Notation Template v1.0 · 존스뮤직라이브카페 (리로디세)'
+        self.footer = footer or 'Standard Drum Notation Template v1.0 · JDrum 연습실'
         self.pages = []
         self.title_meta = None
 
@@ -1256,7 +1256,7 @@ class Book:
         register_fonts()
         c = rl_canvas.Canvas(out_path, pagesize=(PAGE_W_MM * mm, PAGE_H_MM * mm))
         c.setTitle(self.title_meta or 'PAS Standard Drum Notation')
-        c.setAuthor('존스뮤직라이브카페 (리로디세)')
+        c.setAuthor('JDrum 연습실')
         c.setSubject('PAS Drumset Notation Standard · Standard Drum Notation Template v1.0')
         c.setCreator('render_drum_pdf.py v1.0')
         total = len(self.pages)
@@ -1960,7 +1960,7 @@ class LegendPage:
             # ---------- 머리글 ----------
             T(c, x0, top + 2.4, spec.get('kicker', 'PAS DRUMSET NOTATION STANDARD  ·  LEGEND & READING GUIDE'),
               'SansB', 6.3, NAVY, cs=1.1)
-            T(c, x1, top + 2.4, '존스뮤직라이브카페 (리로디세)', 'SansB', 6.6, GREY, align='right')
+            T(c, x1, top + 2.4, 'JDrum 연습실', 'SansB', 6.6, GREY, align='right')
             title = spec.get('title', 'PAS 국제 표준 드럼 5선지 기준표')
             T(c, x0, top + 14.6, title, 'SerifSB', 22.8, INK)
             T(c, x0, top + 20.8, spec.get('subtitle',
@@ -2271,7 +2271,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='PAS 표준 드럼 악보 JSON → A4 벡터 PDF 조판 엔진')
     ap.add_argument('inputs', nargs='+', help='score JSON(drum-score/v1) 또는 book JSON(drum-book/v1)')
     ap.add_argument('-o', '--out', required=True, help='출력 PDF 경로')
-    ap.add_argument('--footer', default=None, help='꼬리글 문구 (기본: Standard Drum Notation Template v1.0 · 존스뮤직라이브카페 (리로디세))')
+    ap.add_argument('--footer', default=None, help='꼬리글 문구 (기본: Standard Drum Notation Template v1.0 · JDrum 연습실))')
     ap.add_argument('--legend-first', action='store_true', help='첫 장에 PAS 5선지 기준표(Legend)를 넣는다')
     ap.add_argument('--png-prefix', default=None, help='PNG 미리보기 경로 접두어 (예: preview → preview_p1.png …)')
     ap.add_argument('--dpi', type=int, default=150, help='PNG 미리보기 해상도 (기본 150)')
