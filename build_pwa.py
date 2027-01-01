@@ -830,8 +830,17 @@ TRANSCRIBED = {
         "prefix": "scores/IELlGX859No",
     },
 
-}
-# [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
+    # 요청곡(JDrum 웹앱 요청 · 2027-01-01) · 유튜브 1080p 인쇄 악보 1:1 대조 채보 v1.0 (4/4 ♩112 · 101마디 · In 1~5 · A 6~13 · B 14~21 · C 22~29 · D 30~37 · A′ 38~45 · B′ 46~53 · C′ 54~61 · D′ 62~69 · Br 70~80 · C″ 81~88 · D″ 89~92 · E 93~101)
+    "0iqrR--ZkOo": {
+        "title": "꽃길만 걷게 해줄게",
+        "artist": "데이브레이크 (DAYBREAK)",
+        "pdf": "documents/drum-standard/채보_꽃길만걷게해줄게_0iqrR--ZkOo_v1.0.pdf",
+        "version": "v1.0 · 2027-01-01 · JDrum 웹앱 요청곡 · 유튜브 1080p 인쇄 악보 1:1 대조 채보 · 전곡 완곡판 (A4 5쪽 · 101마디 · 13섹션 · 4마디 1줄 · ♩ = 112 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/0iqrR--ZkOo",
+    },
+
+}# [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
 # (매일 5곡 작업이 나중에 같은 곡을 하드코딩 사전에 정식으로 추가하면 그 내용이 이깁니다.)
 try:
