@@ -23,9 +23,10 @@
 
 ## PWA 설정
 
-- `manifest.json` — name `JDrum 드럼 연습실`, short_name `JDrum`, theme_color `#111111`, display `standalone`
-- `icons/icon-192.png`, `icons/icon-512.png` — `make_icons.py`(Pillow)로 생성
-- `sw.js` — 앱 셸 캐시(네트워크 우선 페이지 · 캐시 우선 악보 이미지 · 오프라인 안전)
+- `manifest.json` — name `JDrum 드럼 연습실`, short_name `JDrum`, theme_color `#111111`, display `standalone`, orientation `portrait`, icons 3종(any 192·512 + maskable 512)
+- `icons/icon-192.png`, `icons/icon-512.png`, `icons/icon-maskable-512.png` — `make_icons.py`(Pillow)로 생성(maskable은 글자 없이 가운데 무늬만)
+- `privacy.html` — 개인정보처리방침 정적 페이지(Play 스토어 등록 URL용 · 앱 푸터에서 링크) · https://gmaijjo-spec.github.io/JDrum/privacy.html
+- `sw.js` — 앱 셸 캐시(네트워크 우선 페이지 · 캐시 우선 악보 이미지 · 오프라인 안전). `privacy.html` 등 다른 페이지 이동은 `index.html` 캐시를 덮지 않는다
 - `<meta name="theme-color" content="#111111">`, `apple-touch-icon`, `apple-mobile-web-app-capable`
 
 ## 파일
@@ -40,7 +41,9 @@
 | `src/{template.html,app.css,app.js}` | 화면 원본 |
 | `build_pwa.py` | 빌더 + 검증 (643 + 2,705 + 196 = 3,544 · 직링크 개수 · 금지 표기 검사) |
 | `test_pwa.py` | Playwright 검증 68항목 (직링크 href · 탭 · 악보 뷰어 · PDF 요청 시트·클립보드 · 띄어쓰기 무시 검색 · 서비스 워커 · 320×568/390×844 레이아웃) |
-| `make_icons.py` | PWA 아이콘 생성 |
+| `make_icons.py` | PWA 아이콘 생성 (192 · 512 · maskable 512) |
+| `privacy.html` | 개인정보처리방침 (정적 페이지, Play 스토어 등록용) |
+| `manifest.json` | PWA 매니페스트 (아이콘 3종 — maskable 포함) |
 
 ## 빌드·배포
 

@@ -599,6 +599,12 @@ def main():
         check("서비스 워커 등록", sw in ("active", "installing", "waiting"), sw)
         manifest = pg.evaluate("fetch('manifest.json').then(r=>r.json()).then(j=>[j.name,j.short_name,j.theme_color,j.display,j.icons.length])")
         check("manifest", manifest == ["JDrum 드럼 연습실", "JDrum", "#111111", "standalone", 3], manifest)
+        mf_ic = pg.evaluate("fetch('manifest.json').then(r=>r.json()).then(j=>j.icons.map(i=>i.sizes+' '+i.purpose))")
+        check("manifest 아이콘 192·512 any + maskable 512", mf_ic == ["192x192 any", "512x512 any", "512x512 maskable"], mf_ic)
+        pr = pg.evaluate("fetch('privacy.html').then(r=>r.status).catch(e=>'err:'+e)")
+        check("개인정보처리방침 privacy.html 200", pr == 200, pr)
+        ftl = pg.evaluate("() => { const a=document.querySelector('footer.foot a.footlink'); return a ? [a.textContent.trim(), a.getAttribute('href')] : null }")
+        check("앱 푸터 개인정보처리방침 링크", ftl == ["개인정보처리방침", "privacy.html"], ftl)
 
         # 9) 콘솔 에러
         check("콘솔 에러 0", len(errors) == 0, errors[:5])
