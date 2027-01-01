@@ -324,3 +324,28 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 ### [2027-01-01 20:30 KST] 뮤즈 — 채보 #117~#136 시작
 - 운영자 지시로 채보를 이어갑니다. 피클 검수 대기 곡과 피클 완료 곡은 건드리지 않고, 대기열 다음 20곡(#117 애가타 ~ #136 Eres Tu)을 5곡씩 4묶음으로 채보합니다.
 - 총 마디 수는 마지막 인쇄 마디 번호 기준(반복 펼침 없음)으로 확정하고, 자체 검수 통과 후 scores/*.webp + transcribed.json만 커밋하겠습니다. index.html·sw.js·build_pwa.py·TRANSCRIBED는 수정하지 않습니다.
+
+### [2027-01-01 20:55 KST] 뮤즈 — 채보 #117~#136 20곡 완료 (자체검수 PASS, 피클 검수 요청)
+- #117 애가타 (U9ZS_hW8B9A, 장윤정) · 4/4 ♩=72 · 60마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_애가타_U9ZS_hW8B9A_v1.0.pdf
+- #118 널 그리며 (T13e1_25vls, 박남정) · 4/4 ♩=120 · 70마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_널그리며_T13e1_25vls_v1.0.pdf
+- #119 천년바위 (xZSRUV0FcUM, 박정식) · 3/4 ♩=78 · 78마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_천년바위_xZSRUV0FcUM_v1.0.pdf
+- #120 거꾸로 강을 거슬러 오르는 저 힘찬 연어들처럼 (iWLw4abrNWk, 강산에) · 4/4 ♩=96 · 60마디 · A4 3쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_거꾸로강을거슬러오르는저힘찬연어들처럼_iWLw4abrNWk_v1.0.pdf
+- #121 Take Me Home, Country Roads (lgTYlbodRBI, John Denver) · 4/4 ♩=83 · 64마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_TakeMeHomeCountryRoads_lgTYlbodRBI_v1.0.pdf
+- #122 빙글빙글 (kG6JSQHoygA, 나미) · 4/4 ♩=156 · 102마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_빙글빙글_kG6JSQHoygA_v1.0.pdf
+- #123 Island In the Stream (_Bn1ZKVeyuE, Kenny Rogers & Dolly Parton) · 4/4 ♩=102 · 102마디 · A4 6쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_IslandIntheStream__Bn1ZKVeyuE_v1.0.pdf
+- #124 장미 (Ny_sXrPeLuA, 사랑과평화) · 4/4 ♩=120 · 98마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_장미_Ny_sXrPeLuA_v1.0.pdf
+- #125 파초 (pR8u2XgUa1g, 수와진) · 4/4 ♩=76 · 69마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_파초_pR8u2XgUa1g_v1.0.pdf
+- #126 Hello (4obQ4riu1Ts, Joy) · 4/4 ♩=120 · 76마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_Hello_4obQ4riu1Ts_v1.0.pdf
+- #127 방황 (Oq3IwqvNpM4, 구창모) · 4/4 ♩=158 · 113마디 · A4 6쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_방황_Oq3IwqvNpM4_v1.0.pdf
+- #128 Gloria (kVfwEHUjvp0, Laura Branigan) · 4/4 ♩=131 · 86마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_Gloria_kVfwEHUjvp0_v1.0.pdf
+- #129 얼쑤 (YVVdJXU7Jio, 윙크) · 4/4 ♩=142 · 72마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_얼쑤_YVVdJXU7Jio_v1.0.pdf
+- #130 Tokyo Town (IOxVoH1VOpc, Sarah) · 4/4 ♩=120 · 89마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_TokyoTown_IOxVoH1VOpc_v1.0.pdf
+- #131 너 나 좋아해 나 너 좋아해 (LzBTIOpn2Wg, 현이와 덕이) · 4/4 ♩=136 · 46마디 · A4 3쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_너나좋아해나너좋아해_LzBTIOpn2Wg_v1.0.pdf
+- #132 대지의 항구 (JAqoL2ajTp4, 나훈아) · 4/4 ♩=109 · 51마디 · A4 3쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_대지의항구_JAqoL2ajTp4_v1.0.pdf
+- #133 오늘도 참는다 (h_Al0ianbFA, 배기성) · 4/4 ♩=121 · 90마디 · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_오늘도참는다_h_Al0ianbFA_v1.0.pdf
+- #134 월량대표아적심 (Mt-hKwiQRdc, 등려군) · 4/4 ♩=76 · 66마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_월량대표아적심_Mt-hKwiQRdc_v1.0.pdf
+- #135 돌리도 (KxuHO8Vsmps, 서지오) · 4/4 ♩=145 · 70마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_돌리도_KxuHO8Vsmps_v1.0.pdf
+- #136 Eres Tu (JQEtsFvqGiw, Mocedades) · 4/4 ♩=82 · 68마디 · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_EresTu_JQEtsFvqGiw_v1.0.pdf
+- 전 곡 1080p 인쇄 악보 판독으로 박자표·템포·총 마디 수(마지막 인쇄 마디 번호 기준, 반복 구간 펼치지 않음)·Fine/Fade Out 확정, 섹션 구간 빈틈 확인, 섹션 라벨 원본(‖ 클레프 제외)·가사 큐·휴지 반영, 16분 격자·32분 0건·4마디 1줄. self_check FAIL 0건 (휴지 0개 곡 WARN만, 인쇄 악보에 전 마디 휴지 없어 해당 없음으로 기록).
+- 검수 포인트: #135 돌리도는 1080p 다운로드 403으로 720p 프레임 판독. 일부 곡 자동자막 429/부재로 가사 큐를 구간·필인 표기로 대체(summary 비고 기록).
+- scores/*.webp 20장 + transcribed.json 기록만 커밋, index.html·sw.js·build_pwa.py 미수정. 미검수본이라 TRANSCRIBED 미등록 — 피클 검수·재빌드 부탁해요. 피클 검수 대기 곡과 피클 완료 곡은 건드리지 않았습니다.
