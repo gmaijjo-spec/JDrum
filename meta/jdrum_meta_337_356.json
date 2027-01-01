@@ -1,0 +1,1261 @@
+[
+ {
+  "rank": 337,
+  "title": "사랑의 기도",
+  "artist": "이창휘",
+  "video_id": "-3GtZWY8ZWE",
+  "youtube": "https://www.youtube.com/watch?v=-3GtZWY8ZWE",
+  "duration_sec": 219,
+  "resolution": "1080p",
+  "time_sig": "12/8",
+  "bpm": 67,
+  "bpm_mark": "♩=67",
+  "printed_bars": 33,
+  "sections": [
+   {
+    "bars": "1-8",
+    "label": "In",
+    "lyric_cue": "연주 (1-4 전쉼표, 5-8 그루브)"
+   },
+   {
+    "bars": "9-16",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "17-24",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "25-29",
+    "label": "D",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "30-33",
+    "label": "Out",
+    "lyric_cue": "연주, 32마디 페르마타, Fine (33마디)"
+   }
+  ],
+  "tacet": [
+   "1-4"
+  ],
+  "fine": "Fine (33마디)",
+  "rewind_edit": "있음: D(25-28) 연주 후 5마디로 되감겨 5-24를 재연주하고 D(25-29, 29마디 필인 포함)를 거쳐 Out(30)으로 진행. 총 마디 수는 인쇄 마지막 번호 기준 33(반복 펼치지 않음).",
+  "special": "전곡 12/8, 특이 박자 전환 없음. In 1-4마디 점쉼표 전쉼표(Tacet). B 섹션 없이 A 다음 C. D는 첫 패스 25-28(4마디), 두 번째 패스에서 29마디 필인이 붙어 Out 30으로 연결. Out 32마디 페르마타, 33마디 쉼표 Fine.",
+  "notes": "인쇄 악보 ♩=67 12/8, In1-8/A9-16/C17-24/D25-29/Out30-33 Fine. 섹션 구간 1-33 빈틈 없음. 자동자막 확보 실패로 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 338,
+  "title": "Stumblin'In",
+  "artist": "Smokie",
+  "video_id": "o5mbFDDFc7c",
+  "youtube": "https://www.youtube.com/watch?v=o5mbFDDFc7c",
+  "duration_sec": 237,
+  "resolution": "720p (1080p 프레임 추출 실패로 대체)",
+  "time_sig": "4/4",
+  "bpm": 128,
+  "bpm_mark": "♩=128",
+  "printed_bars": 104,
+  "sections": [
+   {
+    "bars": "1-16",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "17-36",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "37-52",
+    "label": "A'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "53-60",
+    "label": "간주",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "61-80",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "81-96",
+    "label": "A''",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "97-104",
+    "label": "Out",
+    "lyric_cue": "연주, Fade Out (104마디)"
+   }
+  ],
+  "tacet": [],
+  "fine": "Fade Out (104마디)",
+  "rewind_edit": "있음: Out(97-104)을 연주한 뒤 97마디로 되감겨 Out을 한 번 더 연주하며 Fade Out. 총 마디 수는 인쇄 마지막 번호 기준 104.",
+  "special": "특이 박자 전환 없음(전곡 4/4). In/B 섹션 없이 A로 시작해 C로 연결. Tacet 구간 없음(36·80마디 끝부분 쉼표 포함). Fine 표기 없이 Fade Out.",
+  "notes": "인쇄 악보 ♩=128 4/4, A1-16/C17-36/A'37-52/간주53-60/C'61-80/A''81-96/Out97-104 Fade Out. 섹션 구간 1-104 빈틈 없음. 자동자막 깨짐으로 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 339,
+  "title": "서쪽하늘",
+  "artist": "이승철",
+  "video_id": "LnlTb9_JiQk",
+  "youtube": "https://www.youtube.com/watch?v=LnlTb9_JiQk",
+  "duration_sec": 238,
+  "resolution": "1080p",
+  "time_sig": "4/4 (2/4 마디 포함)",
+  "bpm": 55,
+  "bpm_mark": "♩=55",
+  "printed_bars": 51,
+  "sections": [
+   {
+    "bars": "1-8",
+    "label": "(미확인: 영상에 악보 미표시, 앨범 커버)",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "9-13",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "14-22",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "23-26",
+    "label": "간주 (Ride)",
+    "lyric_cue": "연주 (가사 없음, 26마디 (H.H))"
+   },
+   {
+    "bars": "27-34",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "35-39",
+    "label": "BR (Half Open)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "40-48",
+    "label": "C'' (Ride)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "49-51",
+    "label": "(라벨 없음)",
+    "lyric_cue": "연주/휴지, 페르마타 쉼표, Fine (51마디)"
+   }
+  ],
+  "tacet": [
+   "49-51 (1-8은 영상 미표시로 미확인)"
+  ],
+  "fine": "Fine (51마디)",
+  "rewind_edit": "없음 (B부터 51마디까지 순서대로 진행).",
+  "special": "2/4 마디가 13, 22, 39, 48마디에 있고 각 다음 마디에 4/4 복귀 표기. 영상 앞부분(t<약 52s)은 앨범 커버만 표시되고 악보는 B(9마디로 추정: C14 직전 5마디 시스템)부터 나옴: 1-8마디 섹션 라벨·휴지 여부 미확인(추측하지 않음). 49-51마디는 라벨 없이 페르마타 쉼표로 Fine.",
+  "notes": "인쇄 악보 ♩=55 4/4(2/4 마디 13·22·39·48), (미확인)1-8/B9-13/C14-22/간주(Ride)23-26/C'27-34/BR(Half Open)35-39/C''(Ride)40-48/(라벨 없음)49-51 Fine. 섹션 구간 1-51 빈틈 없음. 자동자막 깨짐으로 가사 큐 미확인.",
+  "status": "done (1-8 라벨 미확인)"
+ },
+ {
+  "rank": 340,
+  "title": "미운사랑(댄스버전)",
+  "artist": "진미령",
+  "video_id": "8u-emS1xJKU",
+  "youtube": "https://www.youtube.com/watch?v=8u-emS1xJKU",
+  "duration_sec": 243,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 140,
+  "bpm_mark": "♩=70 (1-3마디), ♩=140 (4마디부터)",
+  "printed_bars": 101,
+  "sections": [
+   {
+    "bars": "1-5",
+    "label": "In (Ride)",
+    "lyric_cue": "연주 (4-5마디 (H.H), 5마디 롤 크레셴도)"
+   },
+   {
+    "bars": "6-13",
+    "label": "In'",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "14-29",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "30-45",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "46-53",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "54-61",
+    "label": "D",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "62-69",
+    "label": "간주",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "70-77",
+    "label": "In''",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "78-93",
+    "label": "D'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "94-101",
+    "label": "Out",
+    "lyric_cue": "연주, Fine (101마디)"
+   }
+  ],
+  "tacet": [],
+  "fine": "Fine (101마디)",
+  "rewind_edit": "있음: In''(70-77) 연주 후 B(30마디)로 되감겨 B-C(30-53)를 재연주한 뒤 D'(78)로 점프해 Out까지 진행. 총 마디 수는 인쇄 마지막 번호 기준 101(반복 펼치지 않음).",
+  "special": "특이 박자 전환 없음(전곡 4/4). 템포 전환: In 1-3마디 ♩=70, 4마디 (H.H)부터 ♩=140. Tacet 구간 없음. Fine은 Out 마지막 101마디.",
+  "notes": "인쇄 악보 4/4, ♩=70→140(4마디), In(Ride)1-5/In'6-13/A14-29/B30-45/C46-53/D54-61/간주62-69/In''70-77/D'78-93/Out94-101 Fine. 섹션 구간 1-101 빈틈 없음. 자동자막 깨짐으로 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 341,
+  "title": "Casablanca",
+  "artist": "Bertie Higgins",
+  "video_id": "o9gpJf5ma5Q",
+  "youtube": "https://www.youtube.com/watch?v=o9gpJf5ma5Q",
+  "duration_sec": 274,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 127,
+  "bpm_mark": "♩=127",
+  "printed_bars": 111,
+  "sections": [
+   {
+    "bars": "1-8",
+    "label": "In (Ride)",
+    "lyric_cue": "연주 (대부분 쉼표, 라이드 단음)"
+   },
+   {
+    "bars": "9-21",
+    "label": "A",
+    "lyric_cue": "9-13 전쉼표(Tacet, 인쇄 번호 기준), 14-21 희소 패턴. 가사 큐 미확인"
+   },
+   {
+    "bars": "22-37",
+    "label": "A' (H.H)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "38-51",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "52-55",
+    "label": "In' (Ride)",
+    "lyric_cue": "연주 (희소 패턴)"
+   },
+   {
+    "bars": "56-71",
+    "label": "간주 (Ride)",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "72-87",
+    "label": "A'' (H.H)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "88-104",
+    "label": "C' (Ride)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐/확보 실패)"
+   },
+   {
+    "bars": "105-107",
+    "label": "(라벨 없음)",
+    "lyric_cue": "연주 (희소 패턴, 107마디 (H.H))"
+   },
+   {
+    "bars": "108-111",
+    "label": "Out (Ride)",
+    "lyric_cue": "연주, 반복기호 구간, Fade Out (111마디)"
+   }
+  ],
+  "tacet": [
+   "9-13 (인쇄 번호 기준; 영상에서는 쉼표 시스템 2개=8마디가 보여 3마디 차이 있음, 검수 필요)"
+  ],
+  "fine": "Fade Out (111마디, 108-111 반복기호)",
+  "rewind_edit": "있음: C'(88-104) 연주 후 88마디로 되감겨 C'를 재연주한 뒤 105마디로 진행해 Out(108-111, 반복기호) Fade Out. 총 마디 수는 인쇄 마지막 번호 기준 111(반복 펼치지 않음).",
+  "special": "특이 박자 전환 없음(전곡 4/4). In/A 앞부분은 쉼표 위주. 주의: A 전쉼표 구간은 영상상 4마디 시스템 2개(8마디)가 보이나 다음 인쇄 번호가 14라 인쇄 기준으로는 9-13(5마디)으로 3마디 차이가 있음 - 인쇄 번호를 기준으로 구간을 잡았고 피클 검수 필요. Out 108-111은 반복 시작·종료 기호와 Fade Out 표기.",
+  "notes": "인쇄 악보 ♩=127 4/4, In(Ride)1-8/A9-21/A'(H.H)22-37/C38-51/In'(Ride)52-55/간주(Ride)56-71/A''(H.H)72-87/C'(Ride)88-104/(라벨 없음)105-107/Out(Ride)108-111 Fade Out. 섹션 구간 1-111 빈틈 없음(단 A 쉼표 마디 수 차이 special 참조). 자동자막 깨짐으로 가사 큐 미확인.",
+  "status": "done (A 쉼표 마디 수 차이 검수 필요)"
+ },
+ {
+  "artist": "Dschinghis Khan",
+  "bpm": 132,
+  "bpm_mark": "♩=132",
+  "duration_sec": 290,
+  "fine": "Fine (108마디)",
+  "notes": "인쇄 악보 ♩=132 4/4(58·79마디 2/4), In1-16/A(H.H)17-33/B34-42/C43-58/In'(Ride)59-62/BR63-71/C'72-79/In''(Ride)80-83/B'(H.H)84-92/C''93-108 Fine. 섹션 구간 1-108 빈틈 없음. 자동자막이 없어 가사 큐 미확인.",
+  "printed_bars": 108,
+  "rank": 342,
+  "resolution": "1080p",
+  "rewind_edit": "있음: In'(59-62) 연주 후 영상이 A(17마디)로 되감겨 A-B-C(17-58)를 재연주한 뒤 BR(63마디)로 진행. 총 마디 수는 인쇄 마지막 번호 108 기준(반복 펼치지 않음).",
+  "sections": [
+   {
+    "bars": "1-16",
+    "label": "In",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "17-33",
+    "label": "A (H.H)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "34-42",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "43-58",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "59-62",
+    "label": "In' (Ride)",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "63-71",
+    "label": "BR",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "72-79",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "80-83",
+    "label": "In'' (Ride)",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "84-92",
+    "label": "B' (H.H)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "93-108",
+    "label": "C''",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음), Fine (108마디)"
+   }
+  ],
+  "special": "2/4 마디가 58, 79마디에 있고 각 다음 마디(59, 80)에 4/4 복귀 표기. A17-33(17마디), B34-42·B'84-92(각 9마디), C43-58·C''93-108(각 16마디), C'72-79(8마디), BR63-71(9마디). Tacet 구간 없음. Fine은 108마디.",
+  "status": "done",
+  "tacet": [],
+  "time_sig": "4/4 (2/4 마디 포함)",
+  "title": "Moskau",
+  "video_id": "67COGbe1kVU",
+  "youtube": "https://www.youtube.com/watch?v=67COGbe1kVU"
+ },
+ {
+  "artist": "Blondie",
+  "bpm": 142,
+  "bpm_mark": "♩=142",
+  "duration_sec": 219,
+  "fine": "Fade Out (118마디, Fine 표기 없음)",
+  "notes": "인쇄 악보 ♩=142 12/8(72·92마디 6/8), In1-9/A10-21/C22-33/A'34-46/C'47-58/BR59-78/BR'79-98/C''99-118 Fade Out. 섹션 구간 1-118 빈틈 없음. 자동자막이 없어 가사 큐 미확인.",
+  "printed_bars": 118,
+  "rank": 343,
+  "resolution": "1080p",
+  "rewind_edit": "없음 (1마디부터 118마디까지 순서대로 진행).",
+  "sections": [
+   {
+    "bars": "1-9",
+    "label": "In",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "10-21",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "22-33",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "34-46",
+    "label": "A'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "47-58",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "59-78",
+    "label": "BR",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "79-98",
+    "label": "BR'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "99-118",
+    "label": "C''",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음), Fade Out (118마디)"
+   }
+  ],
+  "special": "전곡 12/8, 6/8 마디가 72, 92마디에 있고 각 다음 마디(73, 93)에 12/8 복귀 표기. In1-9(1-5 5마디 시스템+6-9), A'34-46(13마디, 42-46 5마디 시스템), BR59-78·BR'79-98·C''99-118(각 20마디). Tacet 구간 없음. Fine 표기 없이 Fade Out으로 종료.",
+  "status": "done",
+  "tacet": [],
+  "time_sig": "12/8 (6/8 마디 포함)",
+  "title": "Call Me",
+  "video_id": "hxA4BDnmAcM",
+  "youtube": "https://www.youtube.com/watch?v=hxA4BDnmAcM"
+ },
+ {
+  "artist": "Boney M",
+  "bpm": 130,
+  "bpm_mark": "♩=130",
+  "duration_sec": 216,
+  "fine": "Fine (106마디)",
+  "notes": "인쇄 악보 ♩=130 4/4, In1-8/(Ride)9-16/A(H.H)17-43/B44-66/간주67-79/C80-102/Out103-106 Fine. 섹션 구간 1-106 빈틈 없음. 자동자막이 없어 가사 큐 미확인.",
+  "printed_bars": 106,
+  "rank": 344,
+  "resolution": "1080p",
+  "rewind_edit": "없음 (1마디부터 106마디까지 순서대로 진행).",
+  "sections": [
+   {
+    "bars": "1-8",
+    "label": "In",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "9-16",
+    "label": "(Ride)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "17-43",
+    "label": "A (H.H)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "44-66",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "67-79",
+    "label": "간주",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "80-102",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "103-106",
+    "label": "Out",
+    "lyric_cue": "연주, Fine (106마디)"
+   }
+  ],
+  "special": "특이 박자 전환 없음(전곡 4/4). (Ride)9-16은 섹션명 없이 (Ride) 표기만 있음. A17-43(27마디), B44-66(23마디), 간주67-79(13마디, 67-69 3마디·78-79 2마디 시스템 포함), C80-102(23마디). Tacet 구간 없음. Fine은 Out 마지막 106마디.",
+  "status": "done",
+  "tacet": [],
+  "time_sig": "4/4",
+  "title": "Bahama Mama",
+  "video_id": "rkUPzGhE83k",
+  "youtube": "https://www.youtube.com/watch?v=rkUPzGhE83k"
+ },
+ {
+  "artist": "이상은",
+  "bpm": 135,
+  "bpm_mark": "♩=135",
+  "duration_sec": 187,
+  "fine": "Fade Out (62마디, Fine 표기 없음)",
+  "notes": "인쇄 악보 ♩=135 4/4, In(Ride)1-8/C(H.H)9-16/A(H.H)17-33/B34-46/C'(Ride)47-54/C''(Ride)55-62 Fade Out. 섹션 구간 1-62 빈틈 없음. 한국어 자동자막은 429로 확보 실패해 가사 큐 미확인.",
+  "printed_bars": 62,
+  "rank": 345,
+  "resolution": "1080p (137·136 https 403으로 m3u8 270 대체)",
+  "rewind_edit": "있음: C'(47-54) 연주 후 영상이 A(17마디)로 되감겨 A-B(17-46)를 재연주한 뒤 C''(55마디)로 점프. 총 마디 수는 인쇄 마지막 번호 62 기준(반복 펼치지 않음).",
+  "sections": [
+   {
+    "bars": "1-8",
+    "label": "In (Ride)",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "9-16",
+    "label": "C (H.H)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 429로 확보 실패)"
+   },
+   {
+    "bars": "17-33",
+    "label": "A (H.H)",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "34-46",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "47-54",
+    "label": "C' (Ride)",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "55-62",
+    "label": "C'' (Ride)",
+    "lyric_cue": "가사 큐 미확인, Fade Out (62마디)"
+   }
+  ],
+  "special": "특이 박자 전환 없음(전곡 4/4). A17-33(17마디), B34-46(13마디), C9-16·C'47-54·C''55-62(각 8마디). Tacet 구간 없음. Fine 표기 없이 Fade Out으로 종료.",
+  "status": "done",
+  "tacet": [],
+  "time_sig": "4/4",
+  "title": "담다디",
+  "video_id": "6CTUV5YyffI",
+  "youtube": "https://www.youtube.com/watch?v=6CTUV5YyffI"
+ },
+ {
+  "artist": "ABBA",
+  "bpm": 118,
+  "bpm_mark": "♩=118",
+  "duration_sec": 304,
+  "fine": "없음 (106마디 최종 마디선, Fine·Fade Out 표기 없음)",
+  "notes": "인쇄 악보 ♩=118 4/4(5·80마디 2/4), In1-5/In'6-15/A16-24/B25-30/C31-38/간주39-49/A'50-58/B'59-64/C'65-72/C''73-82/BR83-94/(라벨 없음)95-98/Out99-106. 섹션 구간 1-106 빈틈 없음. 자동자막이 없어 가사 큐 미확인.",
+  "printed_bars": 106,
+  "rank": 346,
+  "resolution": "1080p",
+  "rewind_edit": "있음: BR(83-94, 87-90 시스템 반복 표시) 연주 후 영상이 B'(59마디)로 되감겨 B'-C'-C''(59-76)를 재연주한 뒤 95마디로 점프해 Out까지 진행. 총 마디 수는 인쇄 마지막 번호 106 기준(반복 펼치지 않음).",
+  "sections": [
+   {
+    "bars": "1-5",
+    "label": "In",
+    "lyric_cue": "연주 (1-4 전쉼표 반복 기호, 5마디 2/4)"
+   },
+   {
+    "bars": "6-15",
+    "label": "In'",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "16-24",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "25-30",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "31-38",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "39-49",
+    "label": "간주",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "50-58",
+    "label": "A'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "59-64",
+    "label": "B'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "65-72",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "73-82",
+    "label": "C''",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "83-94",
+    "label": "BR",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "95-98",
+    "label": "(라벨 없음)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "99-106",
+    "label": "Out",
+    "lyric_cue": "연주, Fine·Fade Out 표기 없음 (106마디)"
+   }
+  ],
+  "special": "2/4 마디가 5, 80마디에 있고 각 다음 마디(6, 81)에 4/4 복귀 표기. In1-4는 전쉼표(Tacet)에 반복 기호가 있어 2회 연주된 뒤 5마디(2/4)로 진행. 15, 49마디는 크래시+쉼표+픽업 음표. BR 중 87-90으로 보이는 번호 없는 시스템이 영상에서 반복 표시됨(t≈194-222s). (라벨 없음)95-98은 섹션명 없음. Fine·Fade Out 표기 없이 106마디에서 종료.",
+  "status": "done",
+  "tacet": [
+   "1-4 (반복 기호로 2회 연주)"
+  ],
+  "time_sig": "4/4 (2/4 마디 포함)",
+  "title": "Gimme! Gimme! Gimme!",
+  "video_id": "ntD7DVaKPxI",
+  "youtube": "https://www.youtube.com/watch?v=ntD7DVaKPxI"
+ },
+ {
+  "rank": 347,
+  "title": "Dschinghis Khan,징기스칸",
+  "artist": "Dschinghis Khan",
+  "video_id": "bj0-gHAYlAI",
+  "youtube": "https://www.youtube.com/watch?v=bj0-gHAYlAI",
+  "duration_sec": 203,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 142,
+  "bpm_mark": "♩=142",
+  "printed_bars": 63,
+  "fine": "Fine (63마디)",
+  "tacet": [
+   "26",
+   "63"
+  ],
+  "sections": [
+   {
+    "bars": "1-10",
+    "label": "In",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "11-26",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "27-43",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "44-59",
+    "label": "A'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "60-63",
+    "label": "Out",
+    "lyric_cue": "연주, Fine (63마디)"
+   }
+  ],
+  "rewind_edit": "있음: C(27-43)를 연주한 뒤 C(27)로 되감아 재연주, A'(44-59) 후 다시 C(27-43), 또 C(27-38)까지 연주한 뒤 39-43을 건너뛰고 Out(60)으로 진행. 총 마디 수는 인쇄 마지막 번호 63 기준(반복 펼치지 않음).",
+  "special": "특이 박자 전환 없음(전곡 4/4). In 마지막 9-10마디는 2마디 시스템의 성긴 패턴, C 마지막 39-43마디는 번호 없는 5마디 시스템. 26마디와 Fine 63마디는 쉼표 마디.",
+  "notes": "인쇄 악보 ♩=142 4/4, In1-10/A11-26/C27-43/A'44-59/Out60-63 Fine. 섹션 구간 1-63 빈틈 없음. 자동자막이 없어 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 348,
+  "title": "Lost Stars",
+  "artist": "Adam Levine",
+  "video_id": "a0e7NYiiao4",
+  "youtube": "https://www.youtube.com/watch?v=a0e7NYiiao4",
+  "duration_sec": 270,
+  "resolution": "1080p",
+  "time_sig": "미확인 (악보가 9마디부터 표시되어 1마디 박자표를 읽을 수 없음)",
+  "bpm": null,
+  "bpm_mark": "미확인 (영상에 악보가 9마디부터 표시되어 1마디 템포 표기를 읽을 수 없음)",
+  "printed_bars": 74,
+  "fine": "Fine (74마디)",
+  "tacet": [
+   "74"
+  ],
+  "sections": [
+   {
+    "bars": "1-8",
+    "label": "(미확인: 영상 미표시)",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "9-12",
+    "label": "B",
+    "lyric_cue": "쉼표 위주 (각 마디 끝 x 음표), 가사 큐 미확인"
+   },
+   {
+    "bars": "13-18",
+    "label": "C (Ride)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "19-22",
+    "label": "A' (H.H)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "23-30",
+    "label": "B'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "31-40",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "41-48",
+    "label": "BR (Ride)",
+    "lyric_cue": "연주 구간 포함, 가사 큐 미확인"
+   },
+   {
+    "bars": "49-58",
+    "label": "C'' (Half Open)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "59-64",
+    "label": "BR' (Ride)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "65-74",
+    "label": "Out (Ride)",
+    "lyric_cue": "연주, Fine (74마디)"
+   }
+  ],
+  "rewind_edit": "되감기 편집 없음. 인쇄 반복기호로 B(9-12), C(13-16), A'(19-22)를 각각 두 번씩 연주한 뒤 다음 구간으로 진행. 총 마디 수는 인쇄 마지막 번호 74 기준(반복 펼치지 않음).",
+  "special": "영상 앞부분(t<38s)은 악보 없이 영화 장면만 표시되고 악보는 B 9마디부터 나옴: 1-8마디 라벨·박자표·BPM 미확인(추측하지 않음). B(9-12)는 쉼표 위주에 마디 끝 x 음표만 있음. 17-18, 39-40, 57-58, 63-64, 73-74마디는 2마디 시스템. 48마디에 6잇단 필인. Fine 74마디는 쉼표 마디.",
+  "notes": "인쇄 악보 9마디부터 판독, (미확인)1-8/B9-12/C(Ride)13-18/A'(H.H)19-22/B'23-30/C'31-40/BR(Ride)41-48/C''(Half Open)49-58/BR'(Ride)59-64/Out(Ride)65-74 Fine. 섹션 구간 1-74 빈틈 없음. 자동자막이 없어 가사 큐 미확인.",
+  "status": "done (BPM·박자표·1-8 라벨 미확인)"
+ },
+ {
+  "rank": 349,
+  "title": "Have You Ever Seen the Rain",
+  "artist": "CCR",
+  "video_id": "kPWEPPOEldM",
+  "youtube": "https://www.youtube.com/watch?v=kPWEPPOEldM",
+  "duration_sec": 177,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 116,
+  "bpm_mark": "♩=116",
+  "printed_bars": 74,
+  "fine": "Fine (74마디)",
+  "tacet": [
+   "74"
+  ],
+  "sections": [
+   {
+    "bars": "1-6",
+    "label": "In",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "7-22",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "23-34",
+    "label": "C (Half Open)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "35-50",
+    "label": "A'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "51-62",
+    "label": "C' (Half Open)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 없음)"
+   },
+   {
+    "bars": "63-74",
+    "label": "C'' (Half Open)",
+    "lyric_cue": "가사 큐 미확인, Fine (74마디)"
+   }
+  ],
+  "rewind_edit": "없음 (1마디부터 74마디까지 순서대로 진행).",
+  "special": "특이 박자 전환 없음(전곡 4/4). In 마지막 5-6마디는 2마디 시스템의 성긴 패턴. C 33-34마디와 C'' 73-74마디 위에 (H.H) 표기. A' 마지막 49-50마디는 오픈 하이햇 필인. Fine 74마디는 쉼표 마디.",
+  "notes": "인쇄 악보 ♩=116 4/4, In1-6/A7-22/C(Half Open)23-34/A'35-50/C'(Half Open)51-62/C''(Half Open)63-74 Fine. 섹션 구간 1-74 빈틈 없음. 자동자막이 없어 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 350,
+  "title": "비오는 날의 수채화",
+  "artist": "강인원,권인하,김현식",
+  "video_id": "TrD2R0Htoss",
+  "youtube": "https://www.youtube.com/watch?v=TrD2R0Htoss",
+  "duration_sec": 246,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 64,
+  "bpm_mark": "♩=64 (In 1-4마디) → ♩=130 (A 5마디부터)",
+  "printed_bars": 112,
+  "fine": "Fine (112마디)",
+  "tacet": [
+   "1-4"
+  ],
+  "sections": [
+   {
+    "bars": "1-4",
+    "label": "In",
+    "lyric_cue": "연주/휴지 (전쉼표)"
+   },
+   {
+    "bars": "5-21",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐)"
+   },
+   {
+    "bars": "22-37",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "38-53",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "54-62",
+    "label": "간주",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "63-78",
+    "label": "B'",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "79-95",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "96-104",
+    "label": "A'",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "105-112",
+    "label": "Out",
+    "lyric_cue": "연주, Fine (112마디)"
+   }
+  ],
+  "rewind_edit": "있음: A'(96-104 구간)를 연주한 뒤 A' 처음으로 되감아 재연주하되 두 번째에는 마지막 마디가 필인으로 바뀌어 Out(105)으로 진행. 총 마디 수는 인쇄 마지막 번호 112 기준(반복 펼치지 않음).",
+  "special": "템포 전환 있음: In(1-4) ♩=64 전쉼표(Tacet) 후 A(5)부터 ♩=130. 특이 박자 전환 없음(전곡 4/4). 17-21, 58-62, 91-95마디는 5마디 시스템. A' 시작 마디 번호는 인쇄되어 있지 않아 C' 마지막 91-95 시스템과 Out 105 번호로 96-104로 확정했으나, 103/104마디의 인쇄 배치(반복 끝마디 형태)는 영상에서 확인되지 않음.",
+  "notes": "인쇄 악보 4/4, In1-4(♩=64)/A5-21(♩=130)/B22-37/C38-53/간주54-62/B'63-78/C'79-95/A'96-104/Out105-112 Fine. 섹션 구간 1-112 빈틈 없음. 한국어 자동자막이 깨져 가사 큐 미확인.",
+  "status": "done (A' 103/104 인쇄 배치 미확인)"
+ },
+ {
+  "rank": 351,
+  "title": "내 이름은 구름이여",
+  "artist": "조용필",
+  "video_id": "N2itVO0-V2E",
+  "youtube": "https://www.youtube.com/watch?v=N2itVO0-V2E",
+  "duration_sec": 215,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 78,
+  "bpm_mark": "♩=78",
+  "printed_bars": 60,
+  "fine": "Fade Out (60마디, Fine 표기 없음)",
+  "tacet": [
+   "1-4"
+  ],
+  "sections": [
+   {
+    "bars": "1-12",
+    "label": "In",
+    "lyric_cue": "연주/휴지 (1-4 전쉼표, 5-12 하이햇만)"
+   },
+   {
+    "bars": "13-20",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 깨짐)"
+   },
+   {
+    "bars": "21-28",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "29-36",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "37-44",
+    "label": "간주",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "45-52",
+    "label": "B'",
+    "lyric_cue": "가사 큐 미확인"
+   },
+   {
+    "bars": "53-60",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인, Fade Out (60마디)"
+   }
+  ],
+  "rewind_edit": "없음 (1마디부터 60마디까지 순서대로 진행).",
+  "special": "특이 박자 전환 없음(전곡 4/4). In 1-4마디 전쉼표(Tacet), 5-12마디는 하이햇 패턴만 있고 아래 성부는 쉼표. 간주 마지막 44마디에 6잇단 필인. 마지막 57-60 시스템 끝에 Fade Out 표기, Fine 없음.",
+  "notes": "인쇄 악보 ♩=78 4/4, In1-12/A13-20/B21-28/C29-36/간주37-44/B'45-52/C'53-60 Fade Out. 섹션 구간 1-60 빈틈 없음. 한국어 자동자막이 깨져 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 352,
+  "title": "가지마",
+  "artist": "진성",
+  "video_id": "s2s8f6U6Uxc",
+  "youtube": "https://www.youtube.com/watch?v=s2s8f6U6Uxc",
+  "duration_sec": 208,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 138,
+  "bpm_mark": "♩=138",
+  "printed_bars": 80,
+  "fine": "Fine (80마디)",
+  "tacet": [],
+  "sections": [
+   {
+    "bars": "1-2",
+    "label": "(라벨 없음)",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "3-14",
+    "label": "In",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "15-30",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "31-38",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "39-46",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "47-58",
+    "label": "간주",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "59-62",
+    "label": "(라벨 없음)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "63-70",
+    "label": "B'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "71-80",
+    "label": "C'",
+    "lyric_cue": "Fine (80마디), 가사 큐 미확인"
+   }
+  ],
+  "rewind_edit": "있음: 간주(47-58) 연주 후 A(15마디)로 되감겨 A-B-C(39-42)를 재연주한 뒤 59마디로 점프해 (라벨 없음)59-62/B'/C' 진행. 총 마디 수는 인쇄 마지막 번호 80 기준(반복 펼치지 않음).",
+  "special": "특이 박자 전환 없음(전곡 4/4). 1-2마디와 59-62마디는 섹션 라벨 없음. Tacet 구간 없음. Fine은 C' 마지막 80마디(79-80 2마디 시스템).",
+  "notes": "인쇄 악보 ♩=138 4/4, (라벨 없음)1-2/In3-14/A15-30/B31-38/C39-46/간주47-58/(라벨 없음)59-62/B'63-70/C'71-80 Fine. 섹션 구간 1-80 빈틈 없음. 한국어 자동자막 429로 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 353,
+  "title": "You're My Heart, You're My Soul",
+  "artist": "Modern Talking",
+  "video_id": "3kyvStuFV5c",
+  "youtube": "https://www.youtube.com/watch?v=3kyvStuFV5c",
+  "duration_sec": 229,
+  "resolution": "1080p",
+  "time_sig": "4/4 (2/4 마디 포함)",
+  "bpm": 118,
+  "bpm_mark": "♩=118",
+  "printed_bars": 71,
+  "fine": "Fade Out (71마디)",
+  "tacet": [],
+  "sections": [
+   {
+    "bars": "1-8",
+    "label": "In",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "9-17",
+    "label": "In' (Ride)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "18-25",
+    "label": "A (H.H)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "26-33",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "34-42",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "43-51",
+    "label": "D",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "52-59",
+    "label": "간주 (Ride)",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "60-63",
+    "label": "(라벨 없음)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "64-71",
+    "label": "D'",
+    "lyric_cue": "Fade Out (71마디), 가사 큐 미확인"
+   }
+  ],
+  "rewind_edit": "있음: 간주(52-59) 연주 후 A(18마디)로 되감겨 A-B-C-D(43-46)를 재연주한 뒤 60마디로 점프해 (라벨 없음)60-63/D' 진행. 총 마디 수는 인쇄 마지막 번호 71 기준(반복 펼치지 않음).",
+  "special": "17마디가 2/4이고 18마디 A 시작에 4/4 복귀 표기. C는 34-42(9마디, 38-42 5마디 시스템), D는 43-51(9마디, 47-51 5마디 시스템). Tacet 구간 없음. Fine 표기 없이 D' 71마디 Fade Out.",
+  "notes": "인쇄 악보 ♩=118 4/4(17마디 2/4), In1-8/In'(Ride)9-17/A(H.H)18-25/B26-33/C34-42/D43-51/간주(Ride)52-59/(라벨 없음)60-63/D'64-71 Fade Out. 섹션 구간 1-71 빈틈 없음. 자동자막이 없어 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 354,
+  "title": "Brother Louie",
+  "artist": "Modern Talking",
+  "video_id": "nqIjPHCZq44",
+  "youtube": "https://www.youtube.com/watch?v=nqIjPHCZq44",
+  "duration_sec": 228,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 109,
+  "bpm_mark": "♩=109",
+  "printed_bars": 52,
+  "fine": "Fade Out (52마디)",
+  "tacet": [],
+  "sections": [
+   {
+    "bars": "1-8",
+    "label": "In (Ride)",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "9-24",
+    "label": "A (H.H)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "25-40",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "41-48",
+    "label": "Out (Ride)",
+    "lyric_cue": "연주, 가사 큐 미확인"
+   },
+   {
+    "bars": "49-52",
+    "label": "(H.H)",
+    "lyric_cue": "Fade Out (52마디)"
+   }
+  ],
+  "rewind_edit": "있음: C(25-40) 연주 후 In(1마디)으로 되감겨 In-A-C를 재연주한 뒤 Out(41마디)으로 진행. 총 마디 수는 인쇄 마지막 번호 52 기준(반복 펼치지 않음).",
+  "special": "특이 박자 전환 없음(전곡 4/4). B 라벨 없이 A(9-24) 다음이 C(25-40). 마지막 49-52는 섹션명 없이 (H.H) 표기만 있음. Tacet 구간 없음. Fine 표기 없이 52마디 Fade Out.",
+  "notes": "인쇄 악보 ♩=109 4/4, In(Ride)1-8/A(H.H)9-24/C25-40/Out(Ride)41-48/(H.H)49-52 Fade Out. 섹션 구간 1-52 빈틈 없음. 자동자막 확보 실패(429)로 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 355,
+  "title": "Rasputin",
+  "artist": "Boney M",
+  "video_id": "DfThryeXX4E",
+  "youtube": "https://www.youtube.com/watch?v=DfThryeXX4E",
+  "duration_sec": 239,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 124,
+  "bpm_mark": "♩=124",
+  "printed_bars": 113,
+  "fine": "Fine (113마디)",
+  "tacet": [],
+  "sections": [
+   {
+    "bars": "1-11",
+    "label": "In",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "12-35",
+    "label": "In'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "36-43",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "44-51",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "52-60",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "61-68",
+    "label": "D",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "69-80",
+    "label": "D'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "81-88",
+    "label": "A'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "89-96",
+    "label": "B'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "97-105",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "106-113",
+    "label": "C''",
+    "lyric_cue": "Fine (113마디), 가사 큐 미확인"
+   }
+  ],
+  "rewind_edit": "없음 (1마디부터 113마디까지 인쇄 번호 순서대로 진행).",
+  "special": "특이 박자 전환 없음(전곡 4/4). In 1마디는 6연음(섹스투플렛) 표기가 있는 넓은 1마디 시스템, In은 1-11(11마디), In'은 12-35(24마디). C 52-60과 C' 97-105는 9마디(5마디 시스템 포함). D 61-68은 크래시+쉼표 중심의 성긴 구간이나 전쉼표 Tacet은 아님. Fine은 113마디.",
+  "notes": "인쇄 악보 ♩=124 4/4, In1-11/In'12-35/A36-43/B44-51/C52-60/D61-68/D'69-80/A'81-88/B'89-96/C'97-105/C''106-113 Fine. 섹션 구간 1-113 빈틈 없음. 자동자막이 없어 가사 큐 미확인.",
+  "status": "done"
+ },
+ {
+  "rank": 356,
+  "title": "불나비",
+  "artist": "장윤정",
+  "video_id": "LbxUPgbFFbo",
+  "youtube": "https://www.youtube.com/watch?v=LbxUPgbFFbo",
+  "duration_sec": 242,
+  "resolution": "1080p",
+  "time_sig": "4/4",
+  "bpm": 142,
+  "bpm_mark": "♩=142",
+  "printed_bars": 82,
+  "fine": "Fine (82마디)",
+  "tacet": [],
+  "sections": [
+   {
+    "bars": "1-4",
+    "label": "(라벨 없음)",
+    "lyric_cue": "연주 (가사 없음)"
+   },
+   {
+    "bars": "5-8",
+    "label": "In",
+    "lyric_cue": "연주 (가사 없음, 반복기호 있음)"
+   },
+   {
+    "bars": "9-10",
+    "label": "(라벨 없음)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "11-26",
+    "label": "A",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "27-34",
+    "label": "B",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "35-50",
+    "label": "C",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "51-54",
+    "label": "(라벨 없음)",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "55-70",
+    "label": "C'",
+    "lyric_cue": "가사 큐 미확인 (자동자막 확보 실패/없음)"
+   },
+   {
+    "bars": "71-82",
+    "label": "Out",
+    "lyric_cue": "Fine (82마디), 가사 큐 미확인"
+   }
+  ],
+  "rewind_edit": "있음: C(35-50) 연주 후 In(5마디)으로 되감겨 In(5-8, 반복기호로 2회 연주)-9-10-A-B-C(35-46)를 재연주한 뒤 51마디로 점프해 (라벨 없음)51-54/C'/Out 진행. 총 마디 수는 인쇄 마지막 번호 82 기준(반복 펼치지 않음).",
+  "special": "특이 박자 전환 없음(전곡 4/4). In 5-8마디에 반복기호(|: :|)가 인쇄돼 있음. 1-4, 9-10, 51-54마디는 섹션 라벨 없음. Tacet 구간 없음. Fine은 Out 마지막 82마디(79-82 4마디 시스템, 마지막 마디 쉼표).",
+  "notes": "인쇄 악보 ♩=142 4/4, (라벨 없음)1-4/In5-8(반복기호)/(라벨 없음)9-10/A11-26/B27-34/C35-50/(라벨 없음)51-54/C'55-70/Out71-82 Fine. 섹션 구간 1-82 빈틈 없음. 한국어 자동자막 429로 가사 큐 미확인.",
+  "status": "done"
+ }
+]
