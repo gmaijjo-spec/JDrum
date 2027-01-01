@@ -1002,6 +1002,56 @@
    "prefix": "scores/uS1QjIiLfaI",
    "added": "2027-01-01",
    "source": "muse"
+  },
+  "ZxAN_s4otjI": {
+   "title": "모르고",
+   "artist": "나훈아",
+   "pdf": "documents/drum-standard/채보_모르고_ZxAN_s4otjI_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 59마디(인쇄 43마디) · 4마디 1줄 · 4/4 ♩ = 106 · 마디별 가사 큐)",
+   "pages": 4,
+   "prefix": "scores/ZxAN_s4otjI",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "9StxXaMo_2s": {
+   "title": "가져가",
+   "artist": "최진희",
+   "pdf": "documents/drum-standard/채보_가져가_9StxXaMo_2s_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 70마디(인쇄 52마디) · 4마디 1줄 · 4/4 ♩ = 95 · 마디별 가사 큐)",
+   "pages": 4,
+   "prefix": "scores/9StxXaMo_2s",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "e1qKJAEtrP8": {
+   "title": "별빛 같은 나의 사랑아",
+   "artist": "임영웅",
+   "pdf": "documents/drum-standard/채보_별빛같은나의사랑아_e1qKJAEtrP8_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 66마디(인쇄 54마디) · 4마디 1줄 · 12/8 ♩ = 74 · 마디별 가사 큐)",
+   "pages": 4,
+   "prefix": "scores/e1qKJAEtrP8",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "P1h28iyrPV0": {
+   "title": "하늘이여",
+   "artist": "김학래",
+   "pdf": "documents/drum-standard/채보_하늘이여_P1h28iyrPV0_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 109마디(인쇄 99마디) · 4마디 1줄 · 4/4 ♩ = 113 · 마디별 가사 큐)",
+   "pages": 6,
+   "prefix": "scores/P1h28iyrPV0",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "zyQoDNoZtoI": {
+   "title": "It's My Life",
+   "artist": "Bon Jovi",
+   "pdf": "documents/drum-standard/채보_It'sMyLife_zyQoDNoZtoI_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 111마디(인쇄 86마디) · 4마디 1줄 · 4/4 ♩ = 120 · 마디별 가사 큐)",
+   "pages": 6,
+   "prefix": "scores/zyQoDNoZtoI",
+   "added": "2027-01-01",
+   "source": "muse"
   }
  }
 }
