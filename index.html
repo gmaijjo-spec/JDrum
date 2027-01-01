@@ -593,7 +593,22 @@ button.hit:active{opacity:.65}
 }
 .chip.pdf:active{transform:scale(.97)}
 .chip.pdf.on{background:var(--green);color:var(--on-green);box-shadow:none}
-/* 2027-01-01 공개 정책: 맛보기 3곡 '무료 맛보기' · 나머지 검수곡 '🔒 레슨·회원 전용' — 두 줄 배지 */
+/* 2027-01-01 공개 정책: 기성곡 81곡 전원 '🔒 레슨·회원 전용' · 무료 맛보기는 오리지널 연습곡 3종 */
+.origsec{margin:2px 0 12px}
+.origgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
+.origcard{
+  appearance:none;-webkit-appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  width:100%;min-width:0;border:0;border-radius:18px;background:var(--card);color:var(--text);text-align:left;
+  padding:11px 14px 12px;min-height:44px;font:inherit;transition:transform 120ms ease-out;
+}
+.origcard:active{transform:scale(.985)}
+.origcard:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+.origbadge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:0;color:var(--on-green);background:var(--green);border-radius:999px;padding:2px 8px;line-height:1.35}
+.origtitle{font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.origno{font-size:12px;font-weight:800;color:var(--quiet);margin-right:2px}
+.origmeta{font-size:12.5px;font-weight:600;color:var(--quiet);line-height:1.4}
+.origopen{margin-top:2px;font-size:12px;font-weight:700;color:var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
+/* 2027-01-01 공개 정책: 기성곡 '🔒 레슨·회원 전용' 배지 — 두 줄 */
 .chip.pdf.smp,.chip.pdf.lock{flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.14;font-size:11px;letter-spacing:-.02em;padding:2px 7px;text-align:center}
 .chip.pdf .cl1,.chip.pdf .cl2{display:block}
 .chip.pdf.lock{font-weight:800}
@@ -2028,7 +2043,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
           <div class="sctl">
             <button class="chip st" type="button" data-st="doing" aria-pressed="false">연습 중</button>
             <button class="chip st" type="button" data-st="done" aria-pressed="false">완곡</button>
-            <button class="chip pdf on smp" type="button" data-pdf="sample" data-score-open="dLhU9HIj67w" aria-label="Ob-La-Di,Ob-La-Da 드럼악보 무료 맛보기 바로 보기"><span class="cl1">무료 </span><span class="cl2">맛보기</span></button>
+            <button class="chip pdf lock" type="button" data-pdf="locked" data-member-gate="dLhU9HIj67w" aria-label="Ob-La-Di,Ob-La-Da 드럼악보 레슨·회원 전용 안내 보기"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>
             <label class="goalbox"><span>목표</span><input class="goal" type="text" inputmode="numeric" maxlength="3" placeholder="BPM" aria-label="목표 BPM"></label>
           </div>
           <input class="memo" type="text" maxlength="120" placeholder="메모 — 예: 후렴 필인 천천히" aria-label="연습 메모">
@@ -2082,7 +2097,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
           <div class="sctl">
             <button class="chip st" type="button" data-st="doing" aria-pressed="false">연습 중</button>
             <button class="chip st" type="button" data-st="done" aria-pressed="false">완곡</button>
-            <button class="chip pdf on smp" type="button" data-pdf="sample" data-score-open="S9soXN5u-Dk" aria-label="서울의 달 드럼악보 무료 맛보기 바로 보기"><span class="cl1">무료 </span><span class="cl2">맛보기</span></button>
+            <button class="chip pdf lock" type="button" data-pdf="locked" data-member-gate="S9soXN5u-Dk" aria-label="서울의 달 드럼악보 레슨·회원 전용 안내 보기"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>
             <label class="goalbox"><span>목표</span><input class="goal" type="text" inputmode="numeric" maxlength="3" placeholder="BPM" aria-label="목표 BPM"></label>
           </div>
           <input class="memo" type="text" maxlength="120" placeholder="메모 — 예: 후렴 필인 천천히" aria-label="연습 메모">
@@ -2377,7 +2392,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
         </article>
       </div>
       <p class="empty" id="arcEmpty" hidden>조건에 맞는 곡이 없어요. 검색어나 필터를 바꿔 보세요.</p>
-      <p class="legend">제목을 한 번 누르면 유튜브 영상이 바로 열리고, 리듬 배지를 누르면 리듬 연습 탭의 해당 5선 패턴으로 이동합니다. 초록 ‘무료 맛보기’를 누르면 앱 안에서 바로 드럼악보가 열려요. ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
+      <p class="legend">제목을 한 번 누르면 유튜브 영상이 바로 열리고, 리듬 배지를 누르면 리듬 연습 탭의 해당 5선 패턴으로 이동합니다. ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요. 무료로 바로 보는 악보는 ‘JDrum 아카이브’ 맨 위의 ‘무료 맛보기’ 오리지널 연습곡 3종이에요.</p>
     </section>
 
     <!-- ───────── 연습실 탭 5: 연습 기록 ───────── -->
@@ -2408,6 +2423,32 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
 
   <!-- ═══════════ 영역 2: JDrum 아카이브 ═══════════ -->
   <section id="areaArchive" role="tabpanel" aria-labelledby="areabtn-archive" hidden>
+    <!-- ───────── 무료 맛보기: JDrum 연습실 오리지널 연습곡 3종 (2027-01-01 · 저작권 리스크 0%) ───────── -->
+    <section class="origsec" id="origSamples" aria-labelledby="origHead">
+      <h2 class="sechead" id="origHead">무료 맛보기 <span class="sechead-c">오리지널 맛보기 3종</span></h2>
+      <p class="secsub">JDrum 연습실이 직접 만든 <b>오리지널 드럼 연습곡 3종</b>이에요. 카드를 누르면 앱 안에서 악보가 바로 열려요. 기성곡 채보 악보 81곡은 ‘🔒 레슨·회원 전용’이에요.</p>
+      <div class="origgrid" role="group" aria-label="오리지널 맛보기 3종">
+        <button class="origcard" type="button" data-orig-open="sample_orig_01" aria-label="기본 8비트 그루브 &amp; 4마디 필인 드럼악보 무료 맛보기 바로 보기">
+          <span class="origbadge">JDrum 연습실 오리지널</span>
+          <span class="origtitle"><span class="origno">01</span> 기본 8비트 그루브 &amp; 4마디 필인</span>
+          <span class="origmeta">초급 · 4/4 · ♩=90 · 16마디</span>
+          <span class="origopen">악보 보기 · A4 1쪽</span>
+        </button>
+        <button class="origcard" type="button" data-orig-open="sample_orig_02" aria-label="16비트 펑크 &amp; 리듬 변형 연습 드럼악보 무료 맛보기 바로 보기">
+          <span class="origbadge">JDrum 연습실 오리지널</span>
+          <span class="origtitle"><span class="origno">02</span> 16비트 펑크 &amp; 리듬 변형 연습</span>
+          <span class="origmeta">중급 · 4/4 · ♩=100 · 16마디</span>
+          <span class="origopen">악보 보기 · A4 1쪽</span>
+        </button>
+        <button class="origcard" type="button" data-orig-open="sample_orig_03" aria-label="12/8 슬로우 록 &amp; 셔플 연습 드럼악보 무료 맛보기 바로 보기">
+          <span class="origbadge">JDrum 연습실 오리지널</span>
+          <span class="origtitle"><span class="origno">03</span> 12/8 슬로우 록 &amp; 셔플 연습</span>
+          <span class="origmeta">입문~중급 · 12/8 · ♩.=66 · 16마디</span>
+          <span class="origopen">악보 보기 · A4 1쪽</span>
+        </button>
+      </div>
+    </section>
+
     <!-- 1단계 · 큰 분류 (6개 세그먼트, 한 줄 가로 스크롤 — 2027-01-01 가요 / 팝·록 분리) -->
     <div class="seg segarc scrollseg" id="segArcTabs" role="tablist" aria-label="아카이브 큰 분류" aria-orientation="horizontal">
       <button class="segbtn" id="segCatAll" type="button" role="tab" aria-selected="true" data-cat="all" aria-controls="archBody">
@@ -2549,14 +2590,14 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
       <ul class="vlist" id="pageList" data-total="6,291" aria-label="곡 목록"></ul>
       <button class="btn morebtn" id="moreBtn" type="button" hidden>50곡 더 보기</button>
       <p class="empty" id="allEmpty" hidden>찾는 곡이 없어요. 검색어나 채널·상태 필터를 바꿔 보세요.</p>
-      <p class="legend" id="allLegend">제목을 한 번 누르면 유튜브 앱이나 브라우저로 바로 열려요. ‘연습 중’·‘완곡’ 표시는 이 기기에 자동 저장되고, 초록 ‘무료 맛보기’를 누르면 앱 안에서 드럼악보가 바로 열려요. ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
+      <p class="legend" id="allLegend">제목을 한 번 누르면 유튜브 앱이나 브라우저로 바로 열려요. ‘연습 중’·‘완곡’ 표시는 이 기기에 자동 저장되고, ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요. 무료 맛보기는 맨 위 ‘무료 맛보기’ 오리지널 연습곡 3종에서 바로 열 수 있어요.</p>
       <div class="links" id="allLinks">
         <a class="linkbtn" href="https://www.youtube.com/playlist?list=PLXX48_TkfOZejqgEbCJer538LZaZ1jQQ1" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>JDrum 재생목록 전체</a>
       </div>
 
       <!-- ABC채널 643곡 정적 원본 (이동식 풀 · a[href] 링크 85개를 그대로 유지) -->
       <ul class="vlist" id="vlist" hidden aria-hidden="true">
-    <li class="row" data-id="dLhU9HIj67w" data-g="팝·록" data-r="1" data-vol="1" data-d="199" data-q="1 ob-la-di,ob-la-da the beatles 팝·록" data-title="Ob-La-Di,Ob-La-Da" data-artist="The Beatles" data-pdf="sample">
+    <li class="row" data-id="dLhU9HIj67w" data-g="팝·록" data-r="1" data-vol="1" data-d="199" data-q="1 ob-la-di,ob-la-da the beatles 팝·록" data-title="Ob-La-Di,Ob-La-Da" data-artist="The Beatles" data-pdf="locked">
       <span class="rank">1</span>
       <a class="hit" href="https://youtu.be/dLhU9HIj67w" target="_blank" rel="noopener" aria-label="Ob-La-Di,Ob-La-Da — The Beatles (유튜브에서 열기)">
         <span class="stitle">Ob-La-Di,Ob-La-Da</span>
@@ -2564,7 +2605,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
       </a>
       <button class="chip st" type="button" data-st="doing" aria-pressed="false" aria-label="Ob-La-Di,Ob-La-Da 연습 중으로 표시">연습 중</button>
       <button class="chip st" type="button" data-st="done" aria-pressed="false" aria-label="Ob-La-Di,Ob-La-Da 완곡으로 표시">완곡</button>
-      <button class="chip pdf on smp" type="button" data-pdf="sample" data-score-open="dLhU9HIj67w" aria-label="Ob-La-Di,Ob-La-Da 드럼악보 무료 맛보기 바로 보기"><span class="cl1">무료 </span><span class="cl2">맛보기</span></button>
+      <button class="chip pdf lock" type="button" data-pdf="locked" data-member-gate="dLhU9HIj67w" aria-label="Ob-La-Di,Ob-La-Da 드럼악보 레슨·회원 전용 안내 보기"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>
     </li>
     <li class="row" data-id="jwi9P5NL8rU" data-g="트로트" data-r="2" data-vol="1" data-d="234" data-q="2 사랑이 비를 맞아요 배금성 트로트" data-title="사랑이 비를 맞아요" data-artist="배금성" data-pdf="locked">
       <span class="rank">2</span>
@@ -2586,7 +2627,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
       <button class="chip st" type="button" data-st="done" aria-pressed="false" aria-label="사랑했지만 완곡으로 표시">완곡</button>
       <button class="chip pdf lock" type="button" data-pdf="locked" data-member-gate="XPsVfi_uJ-c" aria-label="사랑했지만 드럼악보 레슨·회원 전용 안내 보기"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>
     </li>
-    <li class="row" data-id="S9soXN5u-Dk" data-g="가요" data-r="4" data-vol="1" data-d="228" data-q="4 서울의 달 김건모 가요" data-title="서울의 달" data-artist="김건모" data-pdf="sample">
+    <li class="row" data-id="S9soXN5u-Dk" data-g="가요" data-r="4" data-vol="1" data-d="228" data-q="4 서울의 달 김건모 가요" data-title="서울의 달" data-artist="김건모" data-pdf="locked">
       <span class="rank">4</span>
       <a class="hit" href="https://youtu.be/S9soXN5u-Dk" target="_blank" rel="noopener" aria-label="서울의 달 — 김건모 (유튜브에서 열기)">
         <span class="stitle">서울의 달</span>
@@ -2594,7 +2635,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
       </a>
       <button class="chip st" type="button" data-st="doing" aria-pressed="false" aria-label="서울의 달 연습 중으로 표시">연습 중</button>
       <button class="chip st" type="button" data-st="done" aria-pressed="false" aria-label="서울의 달 완곡으로 표시">완곡</button>
-      <button class="chip pdf on smp" type="button" data-pdf="sample" data-score-open="S9soXN5u-Dk" aria-label="서울의 달 드럼악보 무료 맛보기 바로 보기"><span class="cl1">무료 </span><span class="cl2">맛보기</span></button>
+      <button class="chip pdf lock" type="button" data-pdf="locked" data-member-gate="S9soXN5u-Dk" aria-label="서울의 달 드럼악보 레슨·회원 전용 안내 보기"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>
     </li>
     <li class="row" data-id="oXfl07kBv3w" data-g="가요" data-r="5" data-vol="1" data-d="204" data-q="5 나는 못난이 딕훼밀리 가요" data-title="나는 못난이" data-artist="딕훼밀리" data-pdf="locked">
       <span class="rank">5</span>
@@ -3256,7 +3297,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
       <button class="chip st" type="button" data-st="done" aria-pressed="false" aria-label="Heart of Gold 완곡으로 표시">완곡</button>
       <button class="chip pdf lock" type="button" data-pdf="locked" data-member-gate="dlhlPXjqjUA" aria-label="Heart of Gold 드럼악보 레슨·회원 전용 안내 보기"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>
     </li>
-    <li class="row" data-id="IELlGX859No" data-g="가요" data-r="71" data-vol="1" data-d="240" data-q="71 빗속에서 이문세 가요" data-title="빗속에서" data-artist="이문세" data-pdf="sample">
+    <li class="row" data-id="IELlGX859No" data-g="가요" data-r="71" data-vol="1" data-d="240" data-q="71 빗속에서 이문세 가요" data-title="빗속에서" data-artist="이문세" data-pdf="locked">
       <span class="rank">71</span>
       <a class="hit" href="https://youtu.be/IELlGX859No" target="_blank" rel="noopener" aria-label="빗속에서 — 이문세 (유튜브에서 열기)">
         <span class="stitle">빗속에서</span>
@@ -3264,7 +3305,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
       </a>
       <button class="chip st" type="button" data-st="doing" aria-pressed="false" aria-label="빗속에서 연습 중으로 표시">연습 중</button>
       <button class="chip st" type="button" data-st="done" aria-pressed="false" aria-label="빗속에서 완곡으로 표시">완곡</button>
-      <button class="chip pdf on smp" type="button" data-pdf="sample" data-score-open="IELlGX859No" aria-label="빗속에서 드럼악보 무료 맛보기 바로 보기"><span class="cl1">무료 </span><span class="cl2">맛보기</span></button>
+      <button class="chip pdf lock" type="button" data-pdf="locked" data-member-gate="IELlGX859No" aria-label="빗속에서 드럼악보 레슨·회원 전용 안내 보기"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>
     </li>
     <li class="row" data-id="NsB5WxnUwT0" data-g="가요" data-r="72" data-vol="1" data-d="211" data-q="72 잊을래 양수경 가요" data-title="잊을래" data-artist="양수경" data-pdf="none">
       <span class="rank">72</span>
@@ -9101,7 +9142,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
         <p class="mgp mgq">이용 형태: 건별 / 월정액 · 상세 요금·접수는 JDrum 연습실 문의</p>
       </div>
       <a class="btn primary mglink" href="https://www.spacecloud.kr/space/83678" target="_blank" rel="noopener">JDrum 연습실 안내 열기</a>
-      <p class="mgfoot">이 곡의 PAS 표준 채보 악보는 레슨·회원 전용입니다. 맛보기 3곡은 ‘무료 맛보기’ 배지에서 바로 열어 볼 수 있어요.</p>
+      <p class="mgfoot">이 곡의 PAS 표준 채보 악보는 레슨·회원 전용입니다. 오리지널 연습곡 3종은 ‘무료 맛보기’에서 바로 열어 볼 수 있어요.</p>
       <p class="mgadmin" id="mgAdmin" hidden>
         <a class="mgadminlink" id="mgAdminPdf" href="#" target="_blank" rel="noopener">🔑 관리자 PDF 열기</a>
         <span class="mgadminnote">비공개 드라이브 · 소유자 구글 계정 전용</span>
@@ -9157,10 +9198,13 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
-window.JDRUM_SCORES = {"dLhU9HIj67w": {"title": "Ob-La-Di, Ob-La-Da", "artist": "The Beatles", "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 71마디 · 7섹션 · 4마디 1줄 · ♩ = 112 · 마디별 가사 큐)", "pages": 4, "prefix": "scores/dLhU9HIj67w", "src": "scores/dLhU9HIj67w.webp"}, "S9soXN5u-Dk": {"title": "서울의 달", "artist": "김건모", "version": "v2.0 · 2026-12-28 · 12/8 수정판 · 전곡 완곡판 (A4 4쪽 · 68마디 · 8섹션 · 4마디 1줄 · 12/8 · ♩. = 82 · 마디별 가사 큐)", "pages": 4, "prefix": "scores/S9soXN5u-Dk", "src": "scores/S9soXN5u-Dk.webp"}, "IELlGX859No": {"title": "빗속에서", "artist": "이문세", "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 56마디 · 8섹션 · 4마디 1줄 · ♩. = 70 · 12/8 (1~4마디 4/4) · 마디별 가사 큐)", "pages": 3, "prefix": "scores/IELlGX859No", "src": "scores/IELlGX859No.webp"}};
+window.JDRUM_SCORES = {};
 </script>
 <script>
-window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brothers); Drum cover by Sina", "artist": "sina-drums", "pages": 5}, "jwi9P5NL8rU": {"title": "사랑이 비를 맞아요", "artist": "배금성", "pages": 2}, "XPsVfi_uJ-c": {"title": "사랑했지만", "artist": "김광석", "pages": 4}, "oXfl07kBv3w": {"title": "나는 못난이", "artist": "딕훼밀리", "pages": 4}, "DfGmAqzeGyo": {"title": "You Give Love A Bad Name", "artist": "Bonjovi", "pages": 5}, "SMxbu_5U6S8": {"title": "달빛 창가에서", "artist": "도시아이들", "pages": 4}, "NYYkFP-WF7w": {"title": "남자의 인생", "artist": "나훈아", "pages": 5}, "0D8QjtPOJAo": {"title": "Diana", "artist": "Paul anka", "pages": 3}, "iFXbAJizZeQ": {"title": "Good Goodbye", "artist": "화사(HWASA)", "pages": 4}, "C4lvishF9HI": {"title": "입춘", "artist": "한로로", "pages": 4}, "638BDPkSpf8": {"title": "빗속의 여인", "artist": "김건모", "pages": 5}, "fYAehmmuhH4": {"title": "인생아 고마웠다", "artist": "조항조", "pages": 4}, "ykgdQ2sLSAM": {"title": "You Got It", "artist": "Roy Orbison", "pages": 4}, "Bvl8vE6_kag": {"title": "사랑해요", "artist": "고은희,이정란", "pages": 4}, "vVx5bvQAnrQ": {"title": "Losing My Religion", "artist": "R.E.M", "pages": 5}, "jtRWuKXH1V0": {"title": "꿈속의 사랑", "artist": "현인", "pages": 4}, "30HsNvHgyoI": {"title": "EVERYTHING", "artist": "검정치마", "pages": 4}, "t0HumHC2C8M": {"title": "고향역", "artist": "나훈아", "pages": 4}, "nCtwN7xubX4": {"title": "허공", "artist": "조용필", "pages": 3}, "bBY0vWTTKZw": {"title": "Love Hurts", "artist": "Nazareth", "pages": 4}, "p7txARLADFE": {"title": "살다보면", "artist": "권진원", "pages": 5}, "yU8VO_ii1e4": {"title": "고백", "artist": "델리스파이스", "pages": 6}, "eRU0d0gpICU": {"title": "목포의 눈물", "artist": "조용필", "pages": 4}, "KHAE02wsKmk": {"title": "Listen", "artist": "Beyoncé", "pages": 3}, "k08WaPk7NUs": {"title": "Sweet Chaos", "artist": "DAY6(데이식스)", "pages": 6}, "SUFGSmWC7jM": {"title": "Golden", "artist": "HUNTR/X(헌트릭스)", "pages": 5}, "x0QnnuP1PDE": {"title": "새벽기차", "artist": "다섯손가락", "pages": 4}, "K0gY_WGEu9k": {"title": "하늘색 꿈", "artist": "로커스트", "pages": 4}, "9xIiaioONIo": {"title": "Won't Go Home Without You", "artist": "Maroon5", "pages": 5}, "jlitkHABQ1I": {"title": "Congratulations", "artist": "DAY6(데이식스)", "pages": 4}, "98AsWOh-Nug": {"title": "멈추지 말아요", "artist": "무당", "pages": 3}, "Ra_uCzyNRfE": {"title": "빛으로 비추시네", "artist": "만나워십", "pages": 7}, "50MSofrFuaA": {"title": "Endless", "artist": "플라워", "pages": 4}, "Rb5yqp1b2K0": {"title": "Livin' On A Prayer", "artist": "Bonjovi", "pages": 5}, "23w4RxO8-P8": {"title": "Dreams", "artist": "The Cranberries", "pages": 5}, "DuxWgyuDMcw": {"title": "Yellow", "artist": "Coldplay", "pages": 4}, "p4_ejKpszs8": {"title": "Don't Look Back In Anger", "artist": "Oasis", "pages": 5}, "uyhBmrAc04s": {"title": "Uptown Funk", "artist": "Mark Ronson(ft.Bruno Mars)", "pages": 5}, "I8q9VMu9fpA": {"title": "I'm Not The Only One", "artist": "Sam Smith", "pages": 4}, "Z1y5eXzJTiY": {"title": "Rolling In The Deep", "artist": "Adele", "pages": 5}, "JFhtuomfOJM": {"title": "Beautiful Things", "artist": "Benson Boone", "pages": 3}, "TSZeMHSU8a0": {"title": "HAPPY", "artist": "DAY6(데이식스)", "pages": 5}, "PS7m1N0pMGY": {"title": "나는 반딧불", "artist": "황가람", "pages": 4}, "mwW44xT9XXI": {"title": "예뻤어", "artist": "DAY6(데이식스)", "pages": 5}, "qgCraedAoE8": {"title": "Drowning", "artist": "WOODZ", "pages": 5}, "f3gSg3PkScA": {"title": "BIRDS OF A FEATHER", "artist": "Billie Eilish", "pages": 4}, "w_lkohE05E0": {"title": "Die With A Smile", "artist": "Lady GaGa,Bruno Mars", "pages": 3}, "qVP3MUKVcoc": {"title": "APT.", "artist": "ROSÉ & Bruno Mars", "pages": 5}, "ImipZjkK9EA": {"title": "불꽃처럼", "artist": "이선희", "pages": 4}, "MkTJOXHPR5E": {"title": "Wonderful Tonight", "artist": "Eric Clapton", "pages": 4}, "BRwNSwry-yQ": {"title": "첨밀밀", "artist": "등려군", "pages": 4}, "asInwK-VLXA": {"title": "Karma Chameleon", "artist": "Culture Club", "pages": 4}, "54e66Q5w2J8": {"title": "옛 시인의 노래", "artist": "한경애", "pages": 3}, "fghN9OPEePA": {"title": "눈이 내리네", "artist": "이선희", "pages": 4}, "PoOkCwgE8OE": {"title": "I Want It That Way", "artist": "Backstreet Boys", "pages": 4}, "iFIpxEOMJxQ": {"title": "How Can I Tell Her", "artist": "Lobo", "pages": 4}, "FqM0ha9TJTI": {"title": "My Love", "artist": "Westlife", "pages": 5}, "zMYPuD5MAEA": {"title": "It's A Heartache", "artist": "Bonnie Tyler", "pages": 5}, "0Y62Tx6Bwl4": {"title": "아가에게", "artist": "송골매", "pages": 3}, "OgkWgaVGRE0": {"title": "숲바다 섬마을", "artist": "윤수일", "pages": 5}, "UJLg_9kny7w": {"title": "흔적", "artist": "최유나", "pages": 4}, "A4A0GjXa-9Y": {"title": "너무 아픈 사랑은 사랑이 아니었음을", "artist": "김광석", "pages": 5}, "4NLwMm7rsk8": {"title": "그대는 나는", "artist": "송골매", "pages": 4}, "WUHh0R-1rqI": {"title": "Going Back West", "artist": "Boney M", "pages": 6}, "-XvZGNdaNTU": {"title": "아니벌써", "artist": "산울림", "pages": 5}, "3eJC9agF1_0": {"title": "Help Me Make It Through the Night", "artist": "Kris Kristofferson", "pages": 3}, "c9sq5lEgGxA": {"title": "기장갈매기", "artist": "나훈아", "pages": 3}, "AWvRXjD9w3s": {"title": "화등", "artist": "김수희", "pages": 4}, "lwVZt5xCkCs": {"title": "As Long as You Love Me", "artist": "Backstreet Boys", "pages": 4}, "VEy7fFeJFRk": {"title": "나는 너 좋아", "artist": "조용필", "pages": 5}, "He233k9_fLo": {"title": "Physical", "artist": "Olivia Newton John", "pages": 4}, "wYmFNkekSDM": {"title": "영원히 내게", "artist": "안상수", "pages": 3}, "KywLbOMSnQo": {"title": "Alone Again (Naturally)", "artist": "Gilbert O'Sullivan", "pages": 4}, "rZDQp4A1JEA": {"title": "깊은 밤을 날아서", "artist": "이문세", "pages": 3}, "uUKz6BTPnHg": {"title": "Tragedy", "artist": "Bee Gees", "pages": 5}, "f9rSBSNtZLQ": {"title": "길", "artist": "김윤아", "pages": 4}, "dlhlPXjqjUA": {"title": "Heart of Gold", "artist": "Neil Young", "pages": 4}, "0iqrR--ZkOo": {"title": "꽃길만 걷게 해줄게", "artist": "데이브레이크 (DAYBREAK)", "pages": 5}};
+window.JDRUM_ORIG_SAMPLES = {"sample_orig_01": {"no": "01", "title": "기본 8비트 그루브 & 4마디 필인", "meta": "초급 · 4/4 · ♩=90 · 16마디", "level": "초급", "meter": "4/4", "bpm": "♩=90", "bars": 16, "pages": 1, "src": "scores/sample_orig_01.webp", "badge": "JDrum 연습실 오리지널", "artist": "JDrum 연습실 오리지널"}, "sample_orig_02": {"no": "02", "title": "16비트 펑크 & 리듬 변형 연습", "meta": "중급 · 4/4 · ♩=100 · 16마디", "level": "중급", "meter": "4/4", "bpm": "♩=100", "bars": 16, "pages": 1, "src": "scores/sample_orig_02.webp", "badge": "JDrum 연습실 오리지널", "artist": "JDrum 연습실 오리지널"}, "sample_orig_03": {"no": "03", "title": "12/8 슬로우 록 & 셔플 연습", "meta": "입문~중급 · 12/8 · ♩.=66 · 16마디", "level": "입문~중급", "meter": "12/8", "bpm": "♩.=66", "bars": 16, "pages": 1, "src": "scores/sample_orig_03.webp", "badge": "JDrum 연습실 오리지널", "artist": "JDrum 연습실 오리지널"}};
+</script>
+<script>
+window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brothers); Drum cover by Sina", "artist": "sina-drums", "pages": 5}, "dLhU9HIj67w": {"title": "Ob-La-Di, Ob-La-Da", "artist": "The Beatles", "pages": 4}, "jwi9P5NL8rU": {"title": "사랑이 비를 맞아요", "artist": "배금성", "pages": 2}, "XPsVfi_uJ-c": {"title": "사랑했지만", "artist": "김광석", "pages": 4}, "S9soXN5u-Dk": {"title": "서울의 달", "artist": "김건모", "pages": 4}, "oXfl07kBv3w": {"title": "나는 못난이", "artist": "딕훼밀리", "pages": 4}, "DfGmAqzeGyo": {"title": "You Give Love A Bad Name", "artist": "Bonjovi", "pages": 5}, "SMxbu_5U6S8": {"title": "달빛 창가에서", "artist": "도시아이들", "pages": 4}, "NYYkFP-WF7w": {"title": "남자의 인생", "artist": "나훈아", "pages": 5}, "0D8QjtPOJAo": {"title": "Diana", "artist": "Paul anka", "pages": 3}, "iFXbAJizZeQ": {"title": "Good Goodbye", "artist": "화사(HWASA)", "pages": 4}, "C4lvishF9HI": {"title": "입춘", "artist": "한로로", "pages": 4}, "638BDPkSpf8": {"title": "빗속의 여인", "artist": "김건모", "pages": 5}, "fYAehmmuhH4": {"title": "인생아 고마웠다", "artist": "조항조", "pages": 4}, "ykgdQ2sLSAM": {"title": "You Got It", "artist": "Roy Orbison", "pages": 4}, "Bvl8vE6_kag": {"title": "사랑해요", "artist": "고은희,이정란", "pages": 4}, "vVx5bvQAnrQ": {"title": "Losing My Religion", "artist": "R.E.M", "pages": 5}, "jtRWuKXH1V0": {"title": "꿈속의 사랑", "artist": "현인", "pages": 4}, "30HsNvHgyoI": {"title": "EVERYTHING", "artist": "검정치마", "pages": 4}, "t0HumHC2C8M": {"title": "고향역", "artist": "나훈아", "pages": 4}, "nCtwN7xubX4": {"title": "허공", "artist": "조용필", "pages": 3}, "bBY0vWTTKZw": {"title": "Love Hurts", "artist": "Nazareth", "pages": 4}, "p7txARLADFE": {"title": "살다보면", "artist": "권진원", "pages": 5}, "yU8VO_ii1e4": {"title": "고백", "artist": "델리스파이스", "pages": 6}, "eRU0d0gpICU": {"title": "목포의 눈물", "artist": "조용필", "pages": 4}, "KHAE02wsKmk": {"title": "Listen", "artist": "Beyoncé", "pages": 3}, "k08WaPk7NUs": {"title": "Sweet Chaos", "artist": "DAY6(데이식스)", "pages": 6}, "SUFGSmWC7jM": {"title": "Golden", "artist": "HUNTR/X(헌트릭스)", "pages": 5}, "x0QnnuP1PDE": {"title": "새벽기차", "artist": "다섯손가락", "pages": 4}, "K0gY_WGEu9k": {"title": "하늘색 꿈", "artist": "로커스트", "pages": 4}, "9xIiaioONIo": {"title": "Won't Go Home Without You", "artist": "Maroon5", "pages": 5}, "jlitkHABQ1I": {"title": "Congratulations", "artist": "DAY6(데이식스)", "pages": 4}, "98AsWOh-Nug": {"title": "멈추지 말아요", "artist": "무당", "pages": 3}, "Ra_uCzyNRfE": {"title": "빛으로 비추시네", "artist": "만나워십", "pages": 7}, "50MSofrFuaA": {"title": "Endless", "artist": "플라워", "pages": 4}, "Rb5yqp1b2K0": {"title": "Livin' On A Prayer", "artist": "Bonjovi", "pages": 5}, "23w4RxO8-P8": {"title": "Dreams", "artist": "The Cranberries", "pages": 5}, "DuxWgyuDMcw": {"title": "Yellow", "artist": "Coldplay", "pages": 4}, "p4_ejKpszs8": {"title": "Don't Look Back In Anger", "artist": "Oasis", "pages": 5}, "uyhBmrAc04s": {"title": "Uptown Funk", "artist": "Mark Ronson(ft.Bruno Mars)", "pages": 5}, "I8q9VMu9fpA": {"title": "I'm Not The Only One", "artist": "Sam Smith", "pages": 4}, "Z1y5eXzJTiY": {"title": "Rolling In The Deep", "artist": "Adele", "pages": 5}, "JFhtuomfOJM": {"title": "Beautiful Things", "artist": "Benson Boone", "pages": 3}, "TSZeMHSU8a0": {"title": "HAPPY", "artist": "DAY6(데이식스)", "pages": 5}, "PS7m1N0pMGY": {"title": "나는 반딧불", "artist": "황가람", "pages": 4}, "mwW44xT9XXI": {"title": "예뻤어", "artist": "DAY6(데이식스)", "pages": 5}, "qgCraedAoE8": {"title": "Drowning", "artist": "WOODZ", "pages": 5}, "f3gSg3PkScA": {"title": "BIRDS OF A FEATHER", "artist": "Billie Eilish", "pages": 4}, "w_lkohE05E0": {"title": "Die With A Smile", "artist": "Lady GaGa,Bruno Mars", "pages": 3}, "qVP3MUKVcoc": {"title": "APT.", "artist": "ROSÉ & Bruno Mars", "pages": 5}, "ImipZjkK9EA": {"title": "불꽃처럼", "artist": "이선희", "pages": 4}, "MkTJOXHPR5E": {"title": "Wonderful Tonight", "artist": "Eric Clapton", "pages": 4}, "BRwNSwry-yQ": {"title": "첨밀밀", "artist": "등려군", "pages": 4}, "asInwK-VLXA": {"title": "Karma Chameleon", "artist": "Culture Club", "pages": 4}, "54e66Q5w2J8": {"title": "옛 시인의 노래", "artist": "한경애", "pages": 3}, "fghN9OPEePA": {"title": "눈이 내리네", "artist": "이선희", "pages": 4}, "PoOkCwgE8OE": {"title": "I Want It That Way", "artist": "Backstreet Boys", "pages": 4}, "iFIpxEOMJxQ": {"title": "How Can I Tell Her", "artist": "Lobo", "pages": 4}, "FqM0ha9TJTI": {"title": "My Love", "artist": "Westlife", "pages": 5}, "zMYPuD5MAEA": {"title": "It's A Heartache", "artist": "Bonnie Tyler", "pages": 5}, "0Y62Tx6Bwl4": {"title": "아가에게", "artist": "송골매", "pages": 3}, "OgkWgaVGRE0": {"title": "숲바다 섬마을", "artist": "윤수일", "pages": 5}, "UJLg_9kny7w": {"title": "흔적", "artist": "최유나", "pages": 4}, "A4A0GjXa-9Y": {"title": "너무 아픈 사랑은 사랑이 아니었음을", "artist": "김광석", "pages": 5}, "4NLwMm7rsk8": {"title": "그대는 나는", "artist": "송골매", "pages": 4}, "WUHh0R-1rqI": {"title": "Going Back West", "artist": "Boney M", "pages": 6}, "-XvZGNdaNTU": {"title": "아니벌써", "artist": "산울림", "pages": 5}, "3eJC9agF1_0": {"title": "Help Me Make It Through the Night", "artist": "Kris Kristofferson", "pages": 3}, "c9sq5lEgGxA": {"title": "기장갈매기", "artist": "나훈아", "pages": 3}, "AWvRXjD9w3s": {"title": "화등", "artist": "김수희", "pages": 4}, "lwVZt5xCkCs": {"title": "As Long as You Love Me", "artist": "Backstreet Boys", "pages": 4}, "VEy7fFeJFRk": {"title": "나는 너 좋아", "artist": "조용필", "pages": 5}, "He233k9_fLo": {"title": "Physical", "artist": "Olivia Newton John", "pages": 4}, "wYmFNkekSDM": {"title": "영원히 내게", "artist": "안상수", "pages": 3}, "KywLbOMSnQo": {"title": "Alone Again (Naturally)", "artist": "Gilbert O'Sullivan", "pages": 4}, "rZDQp4A1JEA": {"title": "깊은 밤을 날아서", "artist": "이문세", "pages": 3}, "uUKz6BTPnHg": {"title": "Tragedy", "artist": "Bee Gees", "pages": 5}, "f9rSBSNtZLQ": {"title": "길", "artist": "김윤아", "pages": 4}, "dlhlPXjqjUA": {"title": "Heart of Gold", "artist": "Neil Young", "pages": 4}, "IELlGX859No": {"title": "빗속에서", "artist": "이문세", "pages": 3}, "0iqrR--ZkOo": {"title": "꽃길만 걷게 해줄게", "artist": "데이브레이크 (DAYBREAK)", "pages": 5}};
 </script>
 <script>
 window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "dLhU9HIj67w": "1qLUTnUCT-gHzTWnRsfMFIY2ctPTw2Y8Z", "jwi9P5NL8rU": "10ulR9VmoxtsJLkDpJ3evVXj621mTAFIw", "XPsVfi_uJ-c": "1m3tpUxuJjpigpsdJm27Z7f6Top-PdXLc", "S9soXN5u-Dk": "1_u6PCTjqt-G8jvVmV7XuGIoRRnX3vxb2", "oXfl07kBv3w": "1bd0SA5ZG4s7_oikK8Ai7myaoMNfq7lN4", "DfGmAqzeGyo": "15PTR2_lIxrNGRGdiunHEzUOlbocpgkXC", "SMxbu_5U6S8": "1l4AaQfddDsUorMAUaZ5dpYt-jVXUSU3e", "NYYkFP-WF7w": "1r05Q_Hk4UGthJaf6OXdQ67oFhMIIJXsR", "0D8QjtPOJAo": "1BcH0VxwK3XwJpTAvh775-9PW3zWcVhuJ", "iFXbAJizZeQ": "13PiKwuitnSyUnlWnYsvOiKRQySVJXDbU", "C4lvishF9HI": "1W51orgmC7chTe5zs8pJCCQJHBR-9AXAv", "638BDPkSpf8": "1yQNSBORp83ZH3be5AASak4eWZurIuQHc", "fYAehmmuhH4": "1IGIbfSZ5FJT4LYx9vQqzcZQSk-gKEIxL", "ykgdQ2sLSAM": "1hgINjolE1M4aGPI1DznVZacK9sMs7Grk", "Bvl8vE6_kag": "1aW0Gj0p2LdKLXpOGkCoZzvgsHnker9BN", "vVx5bvQAnrQ": "1HWBe3KQRQ8re_YX0x16Etv47SoaMLVxn", "jtRWuKXH1V0": "1LHB4a5OwGHbbPfEBlkTSieI6RRDYt8C8", "30HsNvHgyoI": "1tkDpE6ifVZHRpGWr6Fwcl_YafaKPtu3r", "t0HumHC2C8M": "1xzC51OOpxFuLWrfZnuSZnkKHjL9POFwf", "nCtwN7xubX4": "14b7FnkWRaK9qSx1lyIGJn92TzZa3jHrS", "bBY0vWTTKZw": "1t5SxRa2_Xg_sO2fT75gkJt9930Tsljk5", "p7txARLADFE": "13XhSoHZg5IG5YC8PpXP5QNBwF3HH5Oeb", "yU8VO_ii1e4": "1LDpdVoI97S9xdzg2MpYek0nHGnKrAKkI", "eRU0d0gpICU": "1E9zSAzVdZXsh_5Mji2gHerSaB7LvLBRU", "KHAE02wsKmk": "1ryMf408bvYCMa-8pQeRcUgPnJGFLjCTZ", "k08WaPk7NUs": "1kMYfmh3SH6vnfy0hF5qaG3vlkWJygy2z", "SUFGSmWC7jM": "1wQf6OOZtq2noyYWqJTqoDYBpmxjEdAF3", "x0QnnuP1PDE": "1H_WFPrvcXapppog7VQ3R-eAW6M3l2roI", "K0gY_WGEu9k": "1P0n1SzxJY3it0c3cdJIrXTRG1DT5a18w", "9xIiaioONIo": "1D-Tomn3xK4udV9Y-mdmnuoGQp9AEqF10", "jlitkHABQ1I": "1NduVr19p0y5kWcL3NFlhKj2i1p8m99Hf", "98AsWOh-Nug": "16FcWl_14-JrmTmq6C4GroVGiJUmwZ5kg", "Ra_uCzyNRfE": "1T4783NP2KvZe8WqkpK6Z14iz_0plPXKm", "50MSofrFuaA": "1wME0xLdl3DxsUfdkeNDQwRm3RCYdSunQ", "Rb5yqp1b2K0": "1gPC9-p6nF8kQxLklRTN9bxfZ42bb3rb6", "23w4RxO8-P8": "1B1qJVdByHxAGJjQcMjrajGLD95DFMU9R", "DuxWgyuDMcw": "1Quk0S6PrUnhQsdmfKdEwh2oCQwz6Q2J0", "p4_ejKpszs8": "1WNr6YZZSZZgZR4T4eu1t7MPsHCoKR8Gs", "uyhBmrAc04s": "1cOzr66PoF2XA_ALaBiY0GWLILteEKcK7", "I8q9VMu9fpA": "1tiagcVFgw6P5HKB1RS4_gkIVeTGRny_O", "Z1y5eXzJTiY": "1HKIv0HBBS0QX2nBHgolWqNzYcQstalhO", "JFhtuomfOJM": "1jmQ0rBaQ8OKfWw2uA4k4-2046cTXyYsy", "TSZeMHSU8a0": "1mod08A1LKQf5aCs6Ir680_WG1WlYRsUt", "PS7m1N0pMGY": "1M5PjkG7dnO4EjZKjD3EvpocYeNYndFmr", "mwW44xT9XXI": "10lSrYOD8lzvJxm7w8Lhwjmp_dnt46VZm", "qgCraedAoE8": "1KyS30nxIFfNIsT1eYqDWrrFQ7ANPtWHl", "f3gSg3PkScA": "16SUgPbio3rwO_MD1mYW-0yr6loulcgC7", "w_lkohE05E0": "1N42yqSpyT6HXiR5mBxnI1NY9a2SeyoSG", "qVP3MUKVcoc": "1xt_a1hEBJqEk-RQTYVHrVVvKkGZGNgdN", "ImipZjkK9EA": "1dK6R4x-kN0OUEyMfCS6t5P3z7GZZv7uS", "MkTJOXHPR5E": "1I9Hh4uNTcnfzYIUMUuxjp56rdrvjWKGn", "BRwNSwry-yQ": "1fOkF-1JhYGp4MTudVkuGO9ZwPk1rhyd8", "asInwK-VLXA": "1cVgaA0hdSP0g7bPNkMEmYZ6WnDgn0B-B", "54e66Q5w2J8": "10rO9IZoaP94ksL-jd7-5aur-3x53y-D4", "fghN9OPEePA": "1wvQrFMMpo_x-HfUk-COJKCMDohe1c9vk", "PoOkCwgE8OE": "15AIS5NhiHOITw9y_gR5BrGjWmhEOXOzu", "iFIpxEOMJxQ": "1foH82oroUpfrZNxAqKJTvw9UYIYlYnzw", "FqM0ha9TJTI": "1BWqAoJOiz2RC2I-_fX4EucKmiFCxJlbd", "zMYPuD5MAEA": "1yake5AQF3udZY3yqKuxOfqYNB67vWxO1", "0Y62Tx6Bwl4": "1D-DDyK8nsbMV1dkoZXQSodzzWfD3DTk-", "OgkWgaVGRE0": "1eXYgLq8Pc8-m9Pn-JfpeJZkIF9Z5tFDB", "UJLg_9kny7w": "1v7Y-VjKu5yWXzh0hS8f9fyNKX8QSNTc_", "A4A0GjXa-9Y": "1M1ILsksemHIqYk9mgs4eYZwEeO0nE6lF", "4NLwMm7rsk8": "1gwJSLIKI2NENoUtAFfKICQGH7mMc2BnN", "WUHh0R-1rqI": "11xqBJ8MxpKdwwei_aSS1QYWJHI5amXG4", "-XvZGNdaNTU": "1HebEfiBjSwQDYEZ5YQeHlN-Mj8Ry1anK", "3eJC9agF1_0": "1FXjg6amRcY7aw1ukeWBWoZ4m6Z7ijTMM", "c9sq5lEgGxA": "1ORJ_RtIs7aIfFujWhG12u6BIHfOkIn_U", "AWvRXjD9w3s": "1J0jHtNob5CmX2NacMqK_LF6y4Ha8weYq", "lwVZt5xCkCs": "1JWN12DAuckmBhuidAWBfzcOTpkJEWux2", "VEy7fFeJFRk": "13gbTlDMdKnUDOokkmaXbPgW41e8l_Kgj", "He233k9_fLo": "1bIPXVMmUu-rikQaFfLKwfA4HggZdq06T", "wYmFNkekSDM": "1r1f2d4Oq8_dl7nJt1YZmjJe8Z1fI_9Fq", "KywLbOMSnQo": "18cVCSOTzA0bIGIIBEyFrQ0S4sHNYQ47L", "rZDQp4A1JEA": "1pWPn9cBhi26zduvLiGNpABezIvGYCaNF", "uUKz6BTPnHg": "12qRd2SHQnw4W9JunSjdqnoYpX_SLeMee", "f9rSBSNtZLQ": "14U1N2TPx7QZLTa4kqcwsrFz6QvmZaozB", "dlhlPXjqjUA": "1F3sZxx0zNGHepXEqyB7OmrlRh8RU7XQB", "IELlGX859No": "1ZELEm1ksYaqiupeD55hyf2cPACPmYkrk", "0iqrR--ZkOo": "1hdkD2IhJY4IJ3p4EZEPJFferFX8SE06h"};
@@ -10385,7 +10429,7 @@ window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "d
       return '<button class="chip pdf ' + 'on smp" type="button" data-pdf="sample" data-score-open="' + esc(vid) + '" aria-label="' + esc(adone) + '"><span class="cl1">무료 </span><span class="cl2">맛보기</span></button>';
     }
     if (window.JDRUM_LOCKED && window.JDRUM_LOCKED[vid]) {
-      // 검수 완료곡 중 맛보기 3곡을 뺸 나머지 — 악보 이미지 대신 레슨·회원 안내 모달만
+      // 기성곡 검수 완료곡(2027-01-01 81/81) — 악보 이미지 대신 레슨·회원 안내 모달만
       var alock = title + ' 드럼악보 레슨·회원 전용 안내 보기';
       return '<button class="chip pdf ' + 'lock" type="button" data-pdf="locked" data-member-gate="' + esc(vid) + '" aria-label="' + esc(alock) + '"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>';
     }
@@ -11346,6 +11390,19 @@ window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "d
   /* ─────────── 풀스크린 악보 뷰어 모달 (PDF ✓ → 앱 안에서 바로 보기) ─────────── */
   var svId = null;
   function svMeta(id) {
+    var og = (window.JDRUM_ORIG_SAMPLES || {})[id];
+    if (og) {
+      return {
+        title: og.title || '',
+        artist: og.badge || 'JDrum 연습실 오리지널',
+        version: og.meta || '',
+        pages: og.pages || 1,
+        prefix: 'scores/' + id,
+        src: og.src || ('scores/' + id + '.webp'),
+        orig: true,
+        url: ''
+      };
+    }
     var sc = (window.JDRUM_SCORES || {})[id];
     if (!sc) return null;
     var info = SONGINFO[id];
@@ -11395,7 +11452,7 @@ window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "d
   function openScoreViewer(id) {
     var m = svMeta(id);
     if (!m) {
-      // 맛보기 3곡이 아닌 검수 완료곡 — 이미지 대신 회원 안내 모달
+      // 오리지널 맛보기 3종이 아닌 검수 완료곡 — 이미지 대신 회원 안내 모달(2027-01-01 기성곡 81/81 잠금)
       if (window.JDRUM_LOCKED && window.JDRUM_LOCKED[id]) openMemberGate(id);
       return;
     }
@@ -11403,8 +11460,13 @@ window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "d
     svId = id;
     $('svTitle').textContent = m.title;
     var meta = [];
-    if (m.artist) meta.push(m.artist);
-    if (m.version) meta.push(m.version.split(' · ').slice(0, 2).join(' · '));
+    if (m.orig) {
+      if (m.artist) meta.push(m.artist);
+      if (m.version) meta.push(m.version);
+    } else {
+      if (m.artist) meta.push(m.artist);
+      if (m.version) meta.push(m.version.split(' · ').slice(0, 2).join(' · '));
+    }
     meta.push('A4 ' + m.pages + '쪽');
     $('svMeta').textContent = meta.join(' · ');
     var pages = $('svPages');
@@ -11449,7 +11511,7 @@ window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "d
     svId = null;
   }
 
-  /* ─────────── 🔒 레슨·회원 전용 안내 모달 (맛보기 3곡을 뺸 검수 완료곡) ─────────── */
+  /* ─────────── 🔒 레슨·회원 전용 안내 모달 (기성곡 검수 완료곡 81곡 전원) ─────────── */
   var mgId = null;
   function openMemberGate(id) {
     var m = (window.JDRUM_LOCKED || {})[id];
@@ -12334,6 +12396,8 @@ window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "d
       if (!t || !t.closest) return;
       var mg = t.closest('[data-member-gate]');
       if (mg) { openMemberGate(mg.getAttribute('data-member-gate')); return; }
+      var ogb = t.closest('[data-orig-open]');
+      if (ogb) { openScoreViewer(ogb.getAttribute('data-orig-open')); return; }
       var so = t.closest('[data-score-open]');
       if (so) { openScoreViewer(so.getAttribute('data-score-open')); return; }
       var pdfBtn = t.closest('.pdf');

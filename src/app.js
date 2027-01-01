@@ -1217,7 +1217,7 @@
       return '<button class="chip pdf ' + 'on smp" type="button" data-pdf="sample" data-score-open="' + esc(vid) + '" aria-label="' + esc(adone) + '"><span class="cl1">무료 </span><span class="cl2">맛보기</span></button>';
     }
     if (window.JDRUM_LOCKED && window.JDRUM_LOCKED[vid]) {
-      // 검수 완료곡 중 맛보기 3곡을 뺸 나머지 — 악보 이미지 대신 레슨·회원 안내 모달만
+      // 기성곡 검수 완료곡(2027-01-01 81/81) — 악보 이미지 대신 레슨·회원 안내 모달만
       var alock = title + ' 드럼악보 레슨·회원 전용 안내 보기';
       return '<button class="chip pdf ' + 'lock" type="button" data-pdf="locked" data-member-gate="' + esc(vid) + '" aria-label="' + esc(alock) + '"><span class="cl1">🔒 레슨·</span><span class="cl2">회원 전용</span></button>';
     }
@@ -2178,6 +2178,19 @@
   /* ─────────── 풀스크린 악보 뷰어 모달 (PDF ✓ → 앱 안에서 바로 보기) ─────────── */
   var svId = null;
   function svMeta(id) {
+    var og = (window.JDRUM_ORIG_SAMPLES || {})[id];
+    if (og) {
+      return {
+        title: og.title || '',
+        artist: og.badge || 'JDrum 연습실 오리지널',
+        version: og.meta || '',
+        pages: og.pages || 1,
+        prefix: 'scores/' + id,
+        src: og.src || ('scores/' + id + '.webp'),
+        orig: true,
+        url: ''
+      };
+    }
     var sc = (window.JDRUM_SCORES || {})[id];
     if (!sc) return null;
     var info = SONGINFO[id];
@@ -2227,7 +2240,7 @@
   function openScoreViewer(id) {
     var m = svMeta(id);
     if (!m) {
-      // 맛보기 3곡이 아닌 검수 완료곡 — 이미지 대신 회원 안내 모달
+      // 오리지널 맛보기 3종이 아닌 검수 완료곡 — 이미지 대신 회원 안내 모달(2027-01-01 기성곡 81/81 잠금)
       if (window.JDRUM_LOCKED && window.JDRUM_LOCKED[id]) openMemberGate(id);
       return;
     }
@@ -2235,8 +2248,13 @@
     svId = id;
     $('svTitle').textContent = m.title;
     var meta = [];
-    if (m.artist) meta.push(m.artist);
-    if (m.version) meta.push(m.version.split(' · ').slice(0, 2).join(' · '));
+    if (m.orig) {
+      if (m.artist) meta.push(m.artist);
+      if (m.version) meta.push(m.version);
+    } else {
+      if (m.artist) meta.push(m.artist);
+      if (m.version) meta.push(m.version.split(' · ').slice(0, 2).join(' · '));
+    }
     meta.push('A4 ' + m.pages + '쪽');
     $('svMeta').textContent = meta.join(' · ');
     var pages = $('svPages');
@@ -2281,7 +2299,7 @@
     svId = null;
   }
 
-  /* ─────────── 🔒 레슨·회원 전용 안내 모달 (맛보기 3곡을 뺸 검수 완료곡) ─────────── */
+  /* ─────────── 🔒 레슨·회원 전용 안내 모달 (기성곡 검수 완료곡 81곡 전원) ─────────── */
   var mgId = null;
   function openMemberGate(id) {
     var m = (window.JDRUM_LOCKED || {})[id];
@@ -3166,6 +3184,8 @@
       if (!t || !t.closest) return;
       var mg = t.closest('[data-member-gate]');
       if (mg) { openMemberGate(mg.getAttribute('data-member-gate')); return; }
+      var ogb = t.closest('[data-orig-open]');
+      if (ogb) { openScoreViewer(ogb.getAttribute('data-orig-open')); return; }
       var so = t.closest('[data-score-open]');
       if (so) { openScoreViewer(so.getAttribute('data-score-open')); return; }
       var pdfBtn = t.closest('.pdf');

@@ -59,22 +59,25 @@ def main():
         check("본문에 '피클' 0회", "피클" not in body_txt)
         check("본문에 '존스뮤직라이브카페' 0회 (드럼 브랜드 분리)", "존스뮤직" not in body_txt)
         check("prompt: 링크 0개", pg.evaluate("document.querySelectorAll('a[href^=\"prompt:\"], a[href^=\"pickle:\"]').length") == 0)
-        # 🔒 공개 정책: 맛보기 3곡만 무료 공개 + 나머지 78곡은 레슨·회원 전용(이미지 경로 없음)
-        pol = pg.evaluate("() => ({sc: Object.keys(window.JDRUM_SCORES||{}).sort(), lk: Object.keys(window.JDRUM_LOCKED||{}).length, chLock: Object.keys(window.JDRUM_LOCKED||{}).filter(k=>window.JDRUM_LOCKED[k].src||window.JDRUM_LOCKED[k].prefix).length, drv: Object.keys(window.JDRUM_DRIVE_PDF||{}).length, drvMiss: Object.keys(window.JDRUM_LOCKED||{}).filter(k=>!(window.JDRUM_DRIVE_PDF||{})[k]||!/^[A-Za-z0-9_-]{20,}$/.test(window.JDRUM_DRIVE_PDF[k])).length})")
-        check("JDRUM_SCORES = 맛보기 3곡만 · JDRUM_LOCKED 78곡(이미지 경로 0)", pol["sc"] == ["IELlGX859No", "S9soXN5u-Dk", "dLhU9HIj67w"] and pol["lk"] == 78 and pol["chLock"] == 0, pol)
-        check("JDRUM_DRIVE_PDF 81곡(fileId) · 잠금 78곡 전부 매핑", pol["drv"] == 81 and pol["drvMiss"] == 0, pol)
+        # 🔒 공개 정책(2027-01-01 저작권 리스크 0% 전환): 기성곡 81곡 전원 레슨·회원 전용 + 무료 맛보기는 오리지널 연습곡 3종
+        pol = pg.evaluate("() => ({sc: Object.keys(window.JDRUM_SCORES||{}).sort(), lk: Object.keys(window.JDRUM_LOCKED||{}).length, chLock: Object.keys(window.JDRUM_LOCKED||{}).filter(k=>window.JDRUM_LOCKED[k].src||window.JDRUM_LOCKED[k].prefix).length, lkKeysOk: Object.keys(window.JDRUM_LOCKED||{}).filter(k=>Object.keys(window.JDRUM_LOCKED[k]).sort().join(',')==='artist,pages,title').length, drv: Object.keys(window.JDRUM_DRIVE_PDF||{}).length, drvMiss: Object.keys(window.JDRUM_LOCKED||{}).filter(k=>!(window.JDRUM_DRIVE_PDF||{})[k]||!/^[A-Za-z0-9_-]{20,}$/.test(window.JDRUM_DRIVE_PDF[k])).length, drvExtra: Object.keys(window.JDRUM_DRIVE_PDF||{}).filter(k=>!(window.JDRUM_LOCKED||{})[k]).length, og: Object.keys(window.JDRUM_ORIG_SAMPLES||{}), ogSrc: Object.values(window.JDRUM_ORIG_SAMPLES||{}).map(o=>o.src).sort(), ogBars: Object.values(window.JDRUM_ORIG_SAMPLES||{}).map(o=>o.bars).join(','), ogPages: Object.values(window.JDRUM_ORIG_SAMPLES||{}).map(o=>o.pages).join(','), ogBadge: Object.values(window.JDRUM_ORIG_SAMPLES||{}).map(o=>o.badge).join('|')})")
+        check("JDRUM_SCORES 기성곡 0(빈 객체) · JDRUM_LOCKED 81곡(이미지 경로 0 · 제목/아티스트/쪽수만)", pol["sc"] == [] and pol["lk"] == 81 and pol["chLock"] == 0 and pol["lkKeysOk"] == 81, pol)
+        check("JDRUM_ORIG_SAMPLES 오리지널 맛보기 3종 (16마디 · 1쪽 · JDrum 연습실 오리지널)", pol["og"] == ["sample_orig_01", "sample_orig_02", "sample_orig_03"] and pol["ogSrc"] == ["scores/sample_orig_01.webp", "scores/sample_orig_02.webp", "scores/sample_orig_03.webp"] and pol["ogBars"] == "16,16,16" and pol["ogPages"] == "1,1,1" and pol["ogBadge"] == "JDrum 연습실 오리지널|JDrum 연습실 오리지널|JDrum 연습실 오리지널", pol)
+        check("JDRUM_DRIVE_PDF 81곡(fileId) · 잠금 81곡 전부 매핑(누락 0 · 추가 0)", pol["drv"] == 81 and pol["drvMiss"] == 0 and pol["drvExtra"] == 0, pol)
         html_src = pg.evaluate("fetch('./index.html').then(r=>r.text())")
         check("index.html에 '존스뮤직' 0회 (드럼 브랜드 분리)", "존스뮤직" not in html_src)
         leaked = [k for k in pg.evaluate("Object.keys(window.JDRUM_LOCKED||{})") if ("scores/" + k) in html_src]
-        src_ids = sorted(set(re.findall(r"scores/([A-Za-z0-9_-]{11})", html_src)))
-        check("index.html 소스에 맛보기 3곡 경로만 · 잠금 곡 webp 경로 0건", len(leaked) == 0 and src_ids == ["IELlGX859No", "S9soXN5u-Dk", "dLhU9HIj67w"], {"leaked": leaked[:5], "src_ids": src_ids})
+        src_ids = sorted(set(re.findall(r"scores/([A-Za-z0-9_-]+)\.webp", html_src)))
+        check("index.html 소스에 오리지널 샘플 3종 경로만 · 기성곡 webp 경로 0건", len(leaked) == 0 and src_ids == ["sample_orig_01", "sample_orig_02", "sample_orig_03"], {"leaked": leaked[:5], "src_ids": src_ids})
         drv_src = [u.rstrip("'\"") for u in re.findall(r"https?://\S*drive\.google\.com\S*", html_src)]
         check("index.html 드라이브 링크 = 🔑 관리자 PDF 열기 템플릿 1개만 · 폴더 ID 0", drv_src == ["https://drive.google.com/file/d/"] and "1E2UPZ3u6XCl0_Y8qw-yZ-OWmdGCmEgcY" not in html_src, drv_src[:3])
         _base = URL if URL.endswith("/") else URL + "/"
-        r_sample = pg.request.get(_base + "scores/dLhU9HIj67w.webp")
-        r_locked = pg.request.get(_base + "scores/98AsWOh-Nug.webp")
-        files = {"sample": r_sample.status, "locked": r_locked.status}
-        check("scores/ 맛보기 파일 200 · 잠금 곡 파일 404", files["sample"] == 200 and files["locked"] == 404, files)
+        r_olds = {i: pg.request.get(_base + f"scores/{i}.webp").status for i in ("IELlGX859No", "dLhU9HIj67w", "S9soXN5u-Dk")}
+        r_locked = pg.request.get(_base + "scores/98AsWOh-Nug.webp").status
+        r_muse = pg.request.get(_base + "scores/2I6KP8TnwIU.webp").status
+        r_origs = {i: pg.request.get(_base + f"scores/{i}.webp").status for i in ("sample_orig_01", "sample_orig_02", "sample_orig_03")}
+        files = {"old_samples": list(r_olds.values()), "locked": r_locked, "muse_pending": r_muse, "orig": list(r_origs.values())}
+        check("기성곡 옛 맛보기 3곡 404 · 기성곡 악보 webp 404 · 오리지널 3종 200", all(v == 404 for v in r_olds.values()) and r_locked == 404 and r_muse == 404 and all(v == 200 for v in r_origs.values()), files)
         check("패드 탭 12패턴", pg.evaluate("document.querySelectorAll('#patsPad .pat').length") == 12)
         tabs = pg.evaluate("Array.from(document.querySelectorAll('.tab[data-tab]')).map(b=>b.textContent.trim())")
         check("연습실 6탭", tabs == ["패드 연습", "리듬 연습", "필인 연습", "드럼 튜너", "오늘의 아카이브", "연습 기록"], tabs)
@@ -237,18 +240,56 @@ def main():
         pg.evaluate("window.JDRUM_DRIVE_PDF['4odee6N7Ze0'] = window.__saveDrv; delete window.__saveDrv; document.getElementById('mgClose').click();")
         pg.wait_for_timeout(200)
 
-        # 무료 맛보기 3곡 행 — '무료 맛보기' 배지 → 악보 전체 이미지 뷰어 (Ob-La-Di, Ob-La-Da · 4쪽)
+        # 2027-01-01 무료 맛보기 = JDrum 연습실 오리지널 연습곡 3종 (기성곡 3곡은 81/81 잠금 전환)
+        org_sec = pg.evaluate("""() => {
+          const sec = document.getElementById('origSamples'); if (!sec) return null;
+          const cards = Array.from(sec.querySelectorAll('.origcard'));
+          const r = sec.getBoundingClientRect(); const vw = document.documentElement.clientWidth;
+          return {
+            head: document.getElementById('origHead').innerText.replace(/\\n/g, ' ').replace(/\\s+/g, ' ').trim(),
+            sub: sec.querySelector('.secsub').innerText,
+            n: cards.length, vis: r.height > 0 && r.right <= vw + 0.5 && r.left >= -0.5,
+            cut: cards.filter(c => c.scrollWidth > c.clientWidth + 1).length,
+            cards: cards.map(c => ({id: c.getAttribute('data-orig-open'), badge: c.querySelector('.origbadge') ? c.querySelector('.origbadge').textContent.trim() : '', title: c.querySelector('.origtitle') ? c.querySelector('.origtitle').innerText.replace(/\\s+/g, ' ').trim() : '', meta: c.querySelector('.origmeta') ? c.querySelector('.origmeta').textContent.trim() : '', open: c.querySelector('.origopen') ? c.querySelector('.origopen').textContent.trim() : '', tag: c.tagName, aria: c.getAttribute('aria-label')})),
+            order: (() => { const els = Array.from(document.getElementById('areaArchive').children); return els.indexOf(sec); })()
+          };
+        }""")
+        exp_cards = [
+            {"id": "sample_orig_01", "title": "01 기본 8비트 그루브 & 4마디 필인", "meta": "초급 · 4/4 · ♩=90 · 16마디"},
+            {"id": "sample_orig_02", "title": "02 16비트 펑크 & 리듬 변형 연습", "meta": "중급 · 4/4 · ♩=100 · 16마디"},
+            {"id": "sample_orig_03", "title": "03 12/8 슬로우 록 & 셔플 연습", "meta": "입문~중급 · 12/8 · ♩.=66 · 16마디"},
+        ]
+        check("무료 맛보기 섹션 — '무료 맛보기 · 오리지널 맛보기 3종' · 카드 3장 · 잘림 0 · 아카이브 맨 위 표시", org_sec is not None and org_sec["head"] == "무료 맛보기 오리지널 맛보기 3종" and "오리지널" in org_sec["sub"] and org_sec["n"] == 3 and org_sec["vis"] and org_sec["cut"] == 0 and org_sec["order"] == 0, org_sec)
+        check("오리지널 맛보기 카드 3장 — 제목·난이도·박자·BPM·마디·'JDrum 연습실 오리지널' 배지", all(org_sec["cards"][i]["id"] == exp_cards[i]["id"] and org_sec["cards"][i]["title"] == exp_cards[i]["title"] and org_sec["cards"][i]["meta"] == exp_cards[i]["meta"] and org_sec["cards"][i]["badge"] == "JDrum 연습실 오리지널" and org_sec["cards"][i]["open"] == "악보 보기 · A4 1쪽" and org_sec["cards"][i]["tag"] == "BUTTON" and "드럼악보 무료 맛보기 바로 보기" in (org_sec["cards"][i]["aria"] or "") for i in range(3)), org_sec["cards"])
+        for _oi, _oc in enumerate(exp_cards):
+            pg.evaluate(f"document.querySelector('#origSamples .origcard[data-orig-open=\"{_oc['id']}\"]').click()")
+            pg.wait_for_timeout(400)
+            sv = pg.evaluate("""() => { const sv=document.getElementById('scoreViewer'); const img=sv.querySelector('img'); const g=document.getElementById('memberGate'); return {open: !sv.hidden, imgs: sv.querySelectorAll('img').length, src: img?img.getAttribute('src'):'', w: img?img.getAttribute('width'):'', h: img?img.getAttribute('height'):'', alt: img?img.getAttribute('alt'):'', page: document.getElementById('svPage').textContent, title: document.getElementById('svTitle').textContent, meta: document.getElementById('svMeta').textContent, kicker: sv.querySelector('.svkicker').textContent.trim(), mgHidden: g.hidden}; }""")
+            check(f"오리지널 {_oc['id']} 카드 → 악보 뷰어 (1200px webp · 1쪽 · JDrum 연습실 오리지널)", sv["open"] and sv["imgs"] == 1 and sv["src"] == f"scores/{_oc['id']}.webp" and sv["w"] == "1200" and sv["h"] == "1698" and sv["page"] == "1 / 1" and sv["title"] == _oc["title"][3:] and "JDrum 연습실 오리지널" in sv["meta"] and _oc["meta"] in sv["meta"] and "A4 1쪽" in sv["meta"] and sv["mgHidden"] and "PAS 표준 드럼악보" in sv["kicker"], sv)
+            pg.evaluate("document.getElementById('svClose').click()")
+            pg.wait_for_timeout(150)
+        check("오리지널 맛보기 뷰어 닫기", pg.evaluate("document.getElementById('scoreViewer').hidden") is True)
+
+        # 기성곡 3곡(빗속에서·Ob-La-Di·서울의 달)도 81/81 잠금 — Ob-La-Di 행 → 🔒 회원 안내 모달 + 🔑 관리자 PDF 열기
+        pg.evaluate("window.scrollTo(0,0)")
         pg.fill("#qAll", "Ob-La-Di")
         pg.wait_for_timeout(300)
-        ob = pg.evaluate("() => { const r=document.querySelector('#pageList .row[data-id=\"dLhU9HIj67w\"] .chip.pdf'); return {txt: r ? r.textContent.replace(/\\s+/g,' ').trim() : '', cls: r ? r.className : '', scoreOpen: r ? r.getAttribute('data-score-open') : ''}; }")
-        check("맛보기 곡 행 배지 '무료 맛보기'", ob["txt"] == "무료 맛보기" and "on smp" in ob["cls"] and ob["scoreOpen"] == "dLhU9HIj67w", ob)
+        ob = pg.evaluate("() => { const r=document.querySelector('#pageList .row[data-id=\"dLhU9HIj67w\"] .chip.pdf'); const rows=Array.from(document.querySelectorAll('#pageList .row')); return {txt: r ? r.textContent.replace(/\\s+/g,' ').trim() : '', cls: r ? r.className : '', gate: r ? r.getAttribute('data-member-gate') : '', scoreOpen: r ? r.getAttribute('data-score-open') : '', n: rows.length, lock: rows.filter(x=>x.querySelector('.chip.pdf.lock')).length, smp: rows.filter(x=>x.querySelector('.chip.pdf.on.smp')).length}; }")
+        check("옛 맛보기 곡(Ob-La-Di) 행도 '🔒 레슨·회원 전용' 배지 · 검색 결과 무료 맛보기 배지 0", "lock" in (ob["cls"] or "") and ob["scoreOpen"] is None and ob["gate"] == "dLhU9HIj67w" and re.sub(r"\s+", "", ob["txt"]) == "🔒레슨·회원전용" and ob["smp"] == 0 and ob["lock"] == ob["n"], ob)
         pg.evaluate("document.querySelector('#pageList .row[data-id=\"dLhU9HIj67w\"] .chip.pdf').click()")
         pg.wait_for_timeout(500)
-        sv2 = pg.evaluate("""() => { const sv=document.getElementById('scoreViewer'); const img=sv.querySelector('img'); return {open: !sv.hidden, imgs: sv.querySelectorAll('img').length, src: img?img.getAttribute('src'):'', page: document.getElementById('svPage').textContent}; }""")
-        check("무료 맛보기 악보 뷰어 열림 (Ob-La-Di · 4쪽)", sv2["open"] and sv2["src"] == "scores/dLhU9HIj67w.webp" and sv2["imgs"] == 4 and sv2["page"] == "1 / 4", sv2)
-        pg.evaluate("document.getElementById('svClose').click()")
+        obg = pg.evaluate("""() => { const sv=document.getElementById('scoreViewer'); const g=document.getElementById('memberGate'); const a=document.getElementById('mgAdminPdf'); return {open: !g.hidden, svOpen: !sv.hidden, svImgs: sv.querySelectorAll('img').length, title: document.getElementById('mgTitle').textContent, meta: document.getElementById('mgMeta').textContent, adminHidden: document.getElementById('mgAdmin').hidden, adminHref: a.getAttribute('href'), adminTxt: a.textContent.trim(), foot: document.querySelector('#memberGate .mgfoot').textContent.trim(), txt: g.innerText}; }""")
+        check("Ob-La-Di, Ob-La-Da 🔒 모달 (악보 이미지 0 · The Beatles · A4 4쪽)", obg["open"] and not obg["svOpen"] and obg["svImgs"] == 0 and obg["title"] == "Ob-La-Di, Ob-La-Da" and "A4 4쪽" in obg["meta"] and "The Beatles" in obg["meta"], obg)
+        check("Ob-La-Di 🔑 관리자 PDF 열기 링크 (81/81 드라이브 매핑)", (not obg["adminHidden"]) and obg["adminTxt"] == "🔑 관리자 PDF 열기" and re.match(r"^https://drive\.google\.com/file/d/[A-Za-z0-9_-]{20,}/view$", obg["adminHref"] or "") is not None, obg["adminHref"])
+        check("🔒 모달 무료 맛보기 안내 문구 — 오리지널 연습곡 3종은 ‘무료 맛보기’에서 바로 열어 볼 수 있어요", "오리지널 연습곡 3종은 ‘무료 맛보기’에서 바로 열어 볼 수 있어요." in obg["foot"] and "맛보기 3곡은" not in obg["txt"], obg["foot"])
+        pg.evaluate("document.getElementById('mgClose').click()")
+        pg.wait_for_timeout(200)
         pg.fill("#qAll", "")
         pg.wait_for_timeout(200)
+
+        # 기성곡 81곡 전원 잠금 — ABC 643곡 정적 행(숨은 풀 #vlist)에 무료 맛보기 0 · 잠금 배지 = JDRUM_LOCKED 곡 수와 일치
+        vlock = pg.evaluate("""() => { const map = new Map(); document.querySelectorAll('#vlist .row, #pageList .row').forEach(r => { const id = r.getAttribute('data-id'); if (id && id.indexOf('ch_') !== 0) map.set(id, r); }); const rows = Array.from(map.values()); const L = window.JDRUM_LOCKED || {}; return { rows: rows.length, locked: rows.filter(r => !!L[r.getAttribute('data-id')]).length, sample: rows.filter(r => r.getAttribute('data-pdf') === 'sample').length, lockChip: rows.filter(r => r.querySelectorAll('.chip.pdf.lock').length === 1).length, smpChip: rows.filter(r => r.querySelector('.chip.pdf.on.smp')).length, bad: rows.filter(r => { const id = r.getAttribute('data-id'); return !!L[id] !== !!r.querySelector('.chip.pdf.lock'); }).map(r => r.getAttribute('data-id')).slice(0, 5) }; }""")
+        check("ABC 643곡 정적 행 — 기성곡 잠금 배지 = 81곡 중 ABC 곡 전부 · 무료 맛보기 배지 0", vlock["rows"] == 643 and vlock["sample"] == 0 and vlock["smpChip"] == 0 and vlock["locked"] == vlock["lockChip"] and vlock["locked"] > 0 and vlock["bad"] == [], vlock)
 
         # 3-2) 통합 검색: 띄어쓰기 무시 · 부분 입력(멈추) · 낱말 AND · 전체 채널 6,291곡
         pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"all\"]').click()")
@@ -547,7 +588,7 @@ def main():
         pg.evaluate("document.querySelector('.tab[data-tab=\"tab2\"]').click()")
         pg.wait_for_timeout(300)
         cards = pg.evaluate("""() => { const cs=Array.from(document.querySelectorAll('#arcList .song')); const bad=cs.filter(c=>{const a=c.querySelector('a.stitle');return !a||!/^https:\\/\\/youtu\\.be\\/[A-Za-z0-9_-]{11}$/.test(a.getAttribute('href'))||a.target!=='_blank';}); const scored=cs.filter(c=>{const id=c.getAttribute('data-id'); return !!(window.JDRUM_SCORES && window.JDRUM_SCORES[id]);}).length; const locked=cs.filter(c=>{const id=c.getAttribute('data-id'); return !!(window.JDRUM_LOCKED && window.JDRUM_LOCKED[id]);}).length; return {n:cs.length,bad:bad.length,scored:scored,locked:locked, pdfOn:cs.filter(c=>c.querySelectorAll('.chip.pdf.on.smp').length===1).length, pdfLock:cs.filter(c=>c.querySelectorAll('.chip.pdf.lock').length===1).length, pdfReq:cs.filter(c=>c.querySelectorAll('.chip.pdf.req').length===1).length, perCard:cs.filter(c=>c.querySelectorAll('.chip.pdf').length!==1).length}; }""")
-        check("오늘의 아카이브 카드 전부 직링크 · 카드마다 악보 버튼 1개(맛보기/전용/요청)", cards["n"] >= 50 and cards["bad"] == 0 and cards["perCard"] == 0 and cards["scored"] == 2 and cards["pdfOn"] == cards["scored"] and cards["pdfLock"] == cards["locked"] and cards["pdfOn"] + cards["pdfLock"] + cards["pdfReq"] == cards["n"] and cards["pdfReq"] >= 1, cards)
+        check("오늘의 아카이브 카드 전부 직링크 · 카드마다 악보 버튼 1개(전용/요청 · 무료 맛보기 0)", cards["n"] >= 50 and cards["bad"] == 0 and cards["perCard"] == 0 and cards["scored"] == 0 and cards["pdfOn"] == 0 and cards["locked"] > 0 and cards["pdfLock"] == cards["locked"] and cards["pdfOn"] + cards["pdfLock"] + cards["pdfReq"] == cards["n"] and cards["pdfReq"] >= 1, cards)
         pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_today.png"), full_page=False)
         # 오늘의 아카이브 검색: 띄어쓰기 무시
         arc_t = pg.evaluate("() => { const c=document.querySelector('#arcList .song:not([hidden])'); return c ? {id:c.getAttribute('data-id'), title:c.getAttribute('data-title')} : null; }")
@@ -664,6 +705,9 @@ def main():
                 pg.wait_for_timeout(250)
                 ov = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 check(f"{w}px {area} 가로 넘침 0", ov <= 0, ov)
+            # 2027-01-01: 무료 맛보기 오리지널 카드 3장 — 카드 잘림 0 · 화면 이탈 0
+            org_lay = pg.evaluate("""() => { const cs = Array.from(document.querySelectorAll('#origSamples .origcard')); const vw = document.documentElement.clientWidth; return { n: cs.length, cut: cs.filter(c => c.scrollWidth > c.clientWidth + 1).length, off: cs.filter(c => { const r = c.getBoundingClientRect(); return r.left < -0.5 || r.right > vw + 0.5; }).length }; }""")
+            check(f"{w}px 오리지널 맛보기 카드 3장 잘림 0 · 이탈 0", org_lay["n"] == 3 and org_lay["cut"] == 0 and org_lay["off"] == 0, org_lay)
             # 2027-01-01: 큰 분류 탭 가로 스크롤 — 320/390/430px에서 탭 찌그러짐·잘림 0 · 페이지 가로 넘침 0 · 선택 탭 보임
             segm = pg.evaluate("""() => {
               const s = document.querySelector('.segarc'); const cs = getComputedStyle(s); const bs = Array.from(s.querySelectorAll('.segbtn'));

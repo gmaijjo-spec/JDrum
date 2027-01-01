@@ -45,6 +45,7 @@ OUT_HTML = WORK / "index.html"
 OUT_BACKLOG = WORK / "songs_backlog.json"
 SCORES_DIR = WORK / "scores"
 SCORES_SRC_DIR = SRC_MINI_APP / "scores"
+ORIG_SAMPLE_DIR = ROOT / "work" / "jdrum-orig-samples"   # JDrum 연습실 오리지널 연습곡 3종 (저작권 0%)
 
 VOL_SIZE = 92                 # 권당 곡 수 (1~6권 92곡, 7권 91곡)
 FILL_BOOK_URL = "https://www.rittor-music.co.jp/r/3122217112/0/"  # 《드럼 필인 대사전 413 New Edition》 공식 YouTube 재생목록 95편
@@ -72,14 +73,25 @@ RHYTHM_SHORT = {
 }
 REQUIRED_ARCHIVE_FIELDS = ["id", "title", "artist", "genre", "url", "added_date", "rhythm_key", "bpm_est", "tip"]
 
-# ── 무료 맛보기 3곡 (2027-01-01 사용자 지시: 공개 정책 변경) ──
-# 전체 검수 완료 악보(80곡·338쪽)를 무료 공개하지 않고, 대표 3곡만 '무료 맛보기'로 열어 준다.
-#   · 맛보기 3곡  : 초록 '무료 맛보기' 배지 → 악보 전체 이미지 뷰어 정상 열람 (JDRUM_SCORES 에 src 포함)
-#   · 나머지 검수곡: '🔒 레슨·회원 전용' 배지 → 클릭 시 회원 안내 모달만 (이미지 경로 없음 · JDRUM_LOCKED 에 제목/아티스트/쪽수만)
-#   · 향후 새로 채보 완료된 곡도 기본은 '🔒 레슨·회원 전용' — 맛보기 3곡은 고정이다.
-# 선정(가요 1 + 팝 1 + 12/8 발라드): 빗속에서(이문세) · Ob-La-Di, Ob-La-Da(The Beatles) · 서울의 달(김건모)
-#   — 모두 v2.0 유튜브 인쇄 악보 1:1 대조 검수본, audit_text_overlap 겹침 0건(p1 포함).
-PUBLIC_SAMPLE_IDS = ("IELlGX859No", "dLhU9HIj67w", "S9soXN5u-Dk")
+# ── 무료 맛보기: JDrum 연습실 오리지널 연습곡 3종 (2027-01-01 사용자 결정 · 저작권 리스크 0%) ──
+# 2026-12-31 밤 공개 정책으로 기성곡 3곡(빗속에서·Ob-La-Di, Ob-La-Da·서울의 달)을 맛보기로 열었는데,
+# 2027-01-01 재오 님 결정으로 그 3곡도 공개에서 내려 **기성곡 채보 81곡 전원 '🔒 레슨·회원 전용'**으로 잠근다.
+#   · 기성곡(TRANSCRIBED): PUBLIC_SAMPLE_IDS 는 빈 튜플 → 81/81 전부 JDRUM_LOCKED (이미지 경로 없음 · 제목/아티스트/쪽수만)
+#     공개 scores/ 에서도 기성곡 webp 를 모두 지운다(직접 URL 404). 원본은 assets/scores·비공개 드라이브에 보존.
+#   · 무료 맛보기    : 자체 제작 오리지널 연습곡 3종(ORIG_SAMPLES) → JDRUM_ORIG_SAMPLES 로 따로 내보낸다.
+#     기성곡 채보 카운트(81곡·343쪽)와 섞지 않고 앱의 '무료 맛보기 · 오리지널 맛보기 3종' 섹션에 3장으로 보여 준다.
+PUBLIC_SAMPLE_IDS = ()
+ORIG_SAMPLES = [
+    {"id": "sample_orig_01", "no": "01", "title": "기본 8비트 그루브 & 4마디 필인",
+     "meta": "초급 · 4/4 · ♩=90 · 16마디", "level": "초급", "meter": "4/4", "bpm": "♩=90", "bars": 16,
+     "pages": 1, "src": "scores/sample_orig_01.webp", "badge": "JDrum 연습실 오리지널"},
+    {"id": "sample_orig_02", "no": "02", "title": "16비트 펑크 & 리듬 변형 연습",
+     "meta": "중급 · 4/4 · ♩=100 · 16마디", "level": "중급", "meter": "4/4", "bpm": "♩=100", "bars": 16,
+     "pages": 1, "src": "scores/sample_orig_02.webp", "badge": "JDrum 연습실 오리지널"},
+    {"id": "sample_orig_03", "no": "03", "title": "12/8 슬로우 록 & 셔플 연습",
+     "meta": "입문~중급 · 12/8 · ♩.=66 · 16마디", "level": "입문~중급", "meter": "12/8", "bpm": "♩.=66", "bars": 16,
+     "pages": 1, "src": "scores/sample_orig_03.webp", "badge": "JDrum 연습실 오리지널"},
+]
 
 # 채보 완료 곡: video_id → 표기 정보 (green PDF ✓ → 인앱 악보 뷰어 모달).
 # 매일 14:00 'JDrum 매일 5곡 전곡 채보 PDF' 작업은 여기 TRANSCRIBED에 곡을 더하고
@@ -864,11 +876,19 @@ try:
 except FileNotFoundError:
     pass
 
-# 무료 맛보기 3곡은 반드시 TRANSCRIBED 안에 있어야 한다(고정 3곡).
-assert len(PUBLIC_SAMPLE_IDS) == 3 and len(set(PUBLIC_SAMPLE_IDS)) == 3, PUBLIC_SAMPLE_IDS
+# 2027-01-01: 기성곡 무료 맛보기 폐지 — 기성곡 채보는 전원 레슨·회원 전용(잠금)이다.
+assert len(PUBLIC_SAMPLE_IDS) == 0, PUBLIC_SAMPLE_IDS
 for _sid in PUBLIC_SAMPLE_IDS:
     assert _sid in TRANSCRIBED, f"PUBLIC_SAMPLE_IDS[{_sid}] 가 TRANSCRIBED 에 없습니다"
 LOCKED_IDS = [v for v in TRANSCRIBED if v not in PUBLIC_SAMPLE_IDS]
+assert len(LOCKED_IDS) == len(TRANSCRIBED) == 81, len(LOCKED_IDS)
+# 오리지널 맛보기 3종 검증 (기성곡 81곡과 섞지 않는다)
+assert len(ORIG_SAMPLES) == 3 and [o["id"] for o in ORIG_SAMPLES] == ["sample_orig_01", "sample_orig_02", "sample_orig_03"], ORIG_SAMPLES
+for _o in ORIG_SAMPLES:
+    assert _o["id"] not in TRANSCRIBED, f"오리지널 샘플 id 충돌: {_o['id']}"
+    assert (_o.get("badge") or "") == "JDrum 연습실 오리지널", _o
+    assert (_o.get("pages") == 1) and (_o.get("src") == f"scores/{_o['id']}.webp"), _o
+    assert (ORIG_SAMPLE_DIR / f"{_o['id']}.webp").exists(), f"오리지널 샘플 원본 webp 없음: {_o['id']}"
 
 # ── 비공개 드라이브 PDF 매핑 (2027-01-01 사용자 결정: 드라이브 '나만 보기' 전환 + 🔒 모달에 '🔑 관리자 PDF 열기') ──
 # drive_links.json 의 links[video_id].fileId 를 JDRUM_DRIVE_PDF 로 내보낸다. 공개 index.html 에는 fileId만 들어가고
@@ -1298,12 +1318,29 @@ def vol_chips_html(vols):
     return "\n".join(out)
 
 
+def orig_sample_cards_html():
+    """무료 맛보기 섹션 카드 3장 — JDrum 연습실 오리지널 연습곡 3종 (2027-01-01).
+    기성곡 채보(81곡)와 섞지 않고 별도 섹션으로 보여 준다. 누르면 data-orig-open → 악보 뷰어 모달."""
+    out = []
+    for o in ORIG_SAMPLES:
+        aria = f"{o['title']} 드럼악보 무료 맛보기 바로 보기"
+        out.append(
+            f'        <button class="origcard" type="button" data-orig-open="{esc(o["id"])}" aria-label="{esc(aria)}">\n'
+            f'          <span class="origbadge">{esc(o["badge"])}</span>\n'
+            f'          <span class="origtitle"><span class="origno">{esc(o["no"])}</span> {esc(o["title"])}</span>\n'
+            f'          <span class="origmeta">{esc(o["meta"])}</span>\n'
+            f'          <span class="origopen">악보 보기 · A4 {o["pages"]}쪽</span>\n'
+            f'        </button>'
+        )
+    return "\n".join(out)
+
+
 def pdf_btn_html(video_id, aria_title, artist):
     """채보 완료 곡의 악보 버튼.
-    · 무료 맛보기 3곡(PUBLIC_SAMPLE_IDS) → 초록 '무료 맛보기' 배지(두 줄) — 누르면 악보 뷰어
-    · 나머지 검수 완료곡(TRANSCRIBED) → '🔒 레슨·회원 전용' 배지 — 누르면 회원 안내 모달만
+    · 2027-01-01 부터 기성곡은 전부(81/81) '🔒 레슨·회원 전용' 배지 — 누르면 회원 안내 모달만
+      (PUBLIC_SAMPLE_IDS 는 빈 튜플이라 아래 '무료 맛보기' 분기는 쓰이지 않는다 — 무료 맛보기는 오리지널 3종 섹션)
     · 미채보 곡 → 회색 'PDF' 채보 요청(복사) 버튼
-    (두 줄 배지는 CSS flex-column — textContent 는 '무료 맛보기' / '🔒 레슨·회원 전용' 그대로)"""
+    (두 줄 배지는 CSS flex-column — textContent 는 '🔒 레슨·회원 전용' 그대로)"""
     if video_id in PUBLIC_SAMPLE_IDS:
         aria = f"{aria_title} 드럼악보 무료 맛보기 바로 보기"
         return (f'<button class="chip pdf on smp" type="button" data-pdf="sample" data-score-open="{esc(video_id)}" '
@@ -1392,18 +1429,18 @@ def main():
     # 최신 원본 복사 (다른 작업이 mini-apps/abcdrum-practice 를 고치면 여기서 읽어 온다 — 읽기 전용)
     shutil.copyfile(SRC_MINI_APP / "songs-data.js", WORK / "songs-data.js")
     SCORES_DIR.mkdir(exist_ok=True)
-    # 공개 저장소 scores/ 에는 맛보기 3곡 webp 만 복사한다.
-    #   · 잠금 곡(검수 완료 TRANSCRIBED - PUBLIC_SAMPLE_IDS)은 원본 work/abcdrump-miniapp/assets/scores/ 에
-    #     그대로 보존돼 있음을 확인한 뒤 공개 사본만 지운다(이미지 직접 URL 차단).
-    #   · 뮤즈가 올린 미검수(TRANSCRIBED 미등록) 파일은 건드리지 않는다.
-    for vid in PUBLIC_SAMPLE_IDS:
-        f = SCORES_SRC_DIR / f"{vid}.webp"
-        assert f.exists(), f"맛보기 원본 webp 없음: {vid}"
-        shutil.copyfile(f, SCORES_DIR / f"{vid}.webp")
-    for vid in LOCKED_IDS:
-        assert (SCORES_SRC_DIR / f"{vid}.webp").exists(), f"원본 webp 백업 없음: {vid}"
-        pub = SCORES_DIR / f"{vid}.webp"
-        if pub.exists():
+    # 공개 저장소 scores/ 에는 **오리지널 연습곡 3종 webp 만** 둔다 (2027-01-01 저작권 리스크 0% 전환).
+    #   · 기성곡(검수 완료 TRANSCRIBED 81곡 + 뮤즈 미검수 포함) 악보 webp 는 공개 서버에서 모두 지운다 → 직접 URL 404.
+    #     원본은 work/abcdrump-miniapp/assets/scores/ 와 비공개 드라이브/내 PDF 문서함에 그대로 보존돼 있음을 확인한다.
+    for _vid in LOCKED_IDS:
+        assert (SCORES_SRC_DIR / f"{_vid}.webp").exists(), f"원본 webp 백업 없음: {_vid}"
+    for o in ORIG_SAMPLES:
+        f = ORIG_SAMPLE_DIR / f"{o['id']}.webp"
+        assert f.exists(), f"오리지널 샘플 원본 webp 없음: {f}"
+        shutil.copyfile(f, SCORES_DIR / f"{o['id']}.webp")
+    _orig_ids = {o["id"] for o in ORIG_SAMPLES}
+    for pub in sorted(SCORES_DIR.glob("*.webp")):
+        if pub.stem not in _orig_ids:
             pub.unlink()
 
     songs_doc = json.loads(SONGS_JSON.read_text(encoding="utf-8"))
@@ -1452,19 +1489,28 @@ def main():
         assert (ROOT / tr["pdf"]).exists(), f"TRANSCRIBED[{vid}] 원본 PDF 없음: {tr['pdf']}"
         assert (SCORES_SRC_DIR / f"{vid}.webp").exists(), f"원본 보관 webp 없음(assets/scores): {vid}"
         if vid not in PUBLIC_SAMPLE_IDS:
-            continue  # 잠금 곡은 이미지 경로를 공개 index.html 에 넣지 않는다
+            continue  # 2027-01-01: 기성곡은 전부 잠금 — 이미지 경로를 공개 index.html 에 넣지 않는다
         assert (SCORES_DIR / f"{vid}.webp").exists(), f"scores/{vid}.webp 없음"
         scores[vid] = {
             "title": tr["title"], "artist": tr["artist"], "version": tr.get("version", ""),
             "pages": tr["pages"], "prefix": tr["prefix"], "src": f"scores/{vid}.webp",
         }
-    assert set(scores.keys()) == set(PUBLIC_SAMPLE_IDS) and len(scores) == 3, list(scores.keys())
+    assert set(scores.keys()) == set(PUBLIC_SAMPLE_IDS) == set(), list(scores.keys())
     locked = {vid: {"title": TRANSCRIBED[vid]["title"], "artist": TRANSCRIBED[vid]["artist"], "pages": TRANSCRIBED[vid]["pages"]}
               for vid in LOCKED_IDS}
+    assert len(locked) == len(TRANSCRIBED) == 81, len(locked)
+    # 오리지널 맛보기 3종 — 기성곡 81곡(locked/scores)과 섞지 않고 따로 내보낸다
+    orig_payload = {o["id"]: {
+        "no": o["no"], "title": o["title"], "meta": o["meta"], "level": o["level"],
+        "meter": o["meter"], "bpm": o["bpm"], "bars": o["bars"], "pages": o["pages"],
+        "src": o["src"], "badge": o["badge"], "artist": "JDrum 연습실 오리지널",
+    } for o in ORIG_SAMPLES}
+    orig_cards_html = orig_sample_cards_html()
     SCORE_TOTAL_SONGS = len(TRANSCRIBED)
     SCORE_TOTAL_PAGES = sum(tr["pages"] for tr in TRANSCRIBED.values())
     scores_json = json.dumps(scores, ensure_ascii=False)
     locked_json = json.dumps(locked, ensure_ascii=False)
+    orig_json = json.dumps(orig_payload, ensure_ascii=False)
     drive_pdf_json = json.dumps(DRIVE_PDF, ensure_ascii=False)
 
     ALL_TOTAL = len(all_songs) + CH_COUNTS_TOTAL + pad_total     # 643 + 5,648 + 196 = 6,487
@@ -1476,6 +1522,8 @@ def main():
         ("{{APP_JS}}", APPJS.read_text(encoding="utf-8")),
         ("{{SCORES_JSON}}", scores_json),
         ("{{LOCKED_JSON}}", locked_json),
+        ("{{ORIG_JSON}}", orig_json),
+        ("{{ORIG_SAMPLE_CARDS}}", orig_cards_html),
         ("{{DRIVE_PDF_JSON}}", drive_pdf_json),
         ("{{SCORE_TOTAL_SONGS}}", str(SCORE_TOTAL_SONGS)),
         ("{{SCORE_TOTAL_PAGES}}", str(SCORE_TOTAL_PAGES)),
@@ -1514,7 +1562,7 @@ def main():
     print(f"[build] index.html {len(html_out.encode('utf-8')):,} bytes")
     print(f"[build] ABC채널 {len(all_songs)}곡 · 오늘의 아카이브 {len(archive)}곡 · 대기 {backlog['count']}곡")
     print(f"[build] 정적 <a href=youtu.be>: 행 {len(song_a)}개 + 카드 {len(card_a)}개 · 인기 채널 {ch_js_payload['total']:,}편 · 패드 {pad_total}편 → 총 {ALL_TOTAL:,}곡/편")
-    print(f"[build] 채보 완료 {len(TRANSCRIBED)}곡({SCORE_TOTAL_PAGES}쪽) · 무료 맛보기 {len(PUBLIC_SAMPLE_IDS)}곡 · 레슨·회원 전용 {len(LOCKED_IDS)}곡 · scores/ {len(list(SCORES_DIR.glob('*.webp')))}개 파일")
+    print(f"[build] 채보 완료 {len(TRANSCRIBED)}곡({SCORE_TOTAL_PAGES}쪽) · 기성곡 무료 맛보기 {len(PUBLIC_SAMPLE_IDS)}곡 · 레슨·회원 전용 {len(LOCKED_IDS)}곡 · 오리지널 맛보기 {len(ORIG_SAMPLES)}종 · scores/ {len(list(SCORES_DIR.glob('*.webp')))}개 파일")
     print(f"[build] 비공개 드라이브 PDF 링크 {len(DRIVE_PDF)}/{len(TRANSCRIBED)}곡 (잠금 모달 {len(LOCKED_IDS) - len(DRIVE_MISSING)}/{len(LOCKED_IDS)}곡)")
 
     assert len(song_a) == len(all_songs) and len(set(song_a)) == len(all_songs) and set(song_a) == all_ids, f"ABC {len(all_songs)}곡 전부가 <a href> 가 아닙니다"
@@ -1542,11 +1590,18 @@ def main():
     assert "window.JDRUM_SCORES = " in html_out and "window.JDRUM_LOCKED = " in html_out and "window.JDRUM_CHANNELS_FULL = " not in html_out and "window.JDRUM_PAD_VIDEOS = " not in html_out
     _sc_line = [l for l in html_out.splitlines() if l.startswith("window.JDRUM_SCORES = ")]
     _lk_line = [l for l in html_out.splitlines() if l.startswith("window.JDRUM_LOCKED = ")]
-    assert len(_sc_line) == 1 and len(_lk_line) == 1
+    _or_line = [l for l in html_out.splitlines() if l.startswith("window.JDRUM_ORIG_SAMPLES = ")]
+    assert len(_sc_line) == 1 and len(_lk_line) == 1 and len(_or_line) == 1
     _sc_obj = json.loads(_sc_line[0].split(" = ", 1)[1].rstrip(";"))
     _lk_obj = json.loads(_lk_line[0].split(" = ", 1)[1].rstrip(";"))
-    assert set(_sc_obj.keys()) == set(PUBLIC_SAMPLE_IDS) and len(_sc_obj) == 3, f"JDRUM_SCORES 는 맛보기 3곡만: {list(_sc_obj.keys())}"
-    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) - 3, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
+    _or_obj = json.loads(_or_line[0].split(" = ", 1)[1].rstrip(";"))
+    assert _sc_obj == {}, f"기성곡 무료 맛보기 0 — JDRUM_SCORES 는 빈 객체여야 함: {list(_sc_obj.keys())}"
+    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 81, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
+    assert list(_or_obj.keys()) == [o["id"] for o in ORIG_SAMPLES] and len(_or_obj) == 3, f"JDRUM_ORIG_SAMPLES 3종: {list(_or_obj.keys())}"
+    for _o in ORIG_SAMPLES:
+        _e = _or_obj[_o["id"]]
+        assert _e["title"] == _o["title"] and _e["meta"] == _o["meta"] and _e["src"] == _o["src"] and _e["pages"] == 1 and _e["badge"] == "JDrum 연습실 오리지널", _e
+    assert "4/4 · ♩=90 · 16마디" in _or_obj["sample_orig_01"]["meta"] and "4/4 · ♩=100 · 16마디" in _or_obj["sample_orig_02"]["meta"] and "12/8 · ♩.=66 · 16마디" in _or_obj["sample_orig_03"]["meta"]
     _dr_line = [l for l in html_out.splitlines() if l.startswith("window.JDRUM_DRIVE_PDF = ")]
     assert len(_dr_line) == 1, "window.JDRUM_DRIVE_PDF 1줄 필요"
     _dr_obj = json.loads(_dr_line[0].split(" = ", 1)[1].rstrip(";"))
@@ -1565,13 +1620,24 @@ def main():
     assert pad_js_text.count('"id":"') == PAD_VIDEOS_TOTAL == 196, "pad-data.js 영상 수"
     assert "youtu.be" not in pad_js_text and "http" not in pad_js_text, "pad-data.js에 주소 금지(앱이 videoId로 만든다)"
 
-    # 무료 맛보기 3곡 '무료 맛보기' 배지 · 레슨·회원 전용 '🔒 레슨·회원 전용' 배지 — ABC 행(643 안) + 오늘의 아카이브 카드
+    # 2027-01-01 저작권 리스크 0% 전환: 기성곡 81곡 전원 '🔒 레슨·회원 전용' 배지 · 기성곡 '무료 맛보기' 배지 0개
     exp_sample = sum(1 for s in all_songs if s["id"] in PUBLIC_SAMPLE_IDS) + sum(1 for a in archive if a["id"] in PUBLIC_SAMPLE_IDS)
-    assert html_out.count('class="chip pdf on smp"') == exp_sample, f"무료 맛보기 버튼 수 {html_out.count('class="chip pdf on smp"')} != {exp_sample}"
+    assert exp_sample == 0, exp_sample
+    assert html_out.count('class="chip pdf on smp"') == 0, f"기성곡 무료 맛보기 버튼 남음: {html_out.count('class=\"chip pdf on smp\"')}"
     exp_lock = sum(1 for s in all_songs if s["id"] in TRANSCRIBED and s["id"] not in PUBLIC_SAMPLE_IDS) + sum(1 for a in archive if a["id"] in TRANSCRIBED and a["id"] not in PUBLIC_SAMPLE_IDS)
     assert html_out.count('class="chip pdf lock"') == exp_lock, f"레슨·회원 전용 버튼 수 {html_out.count('class="chip pdf lock"')} != {exp_lock}"
     _so = re.findall(r'data-score-open="([A-Za-z0-9_-]{11})"', html_out)
-    assert set(_so) == set(PUBLIC_SAMPLE_IDS) and len(_so) == exp_sample, f"data-score-open 은 맛보기 3곡만: {len(_so)}/{exp_sample}"
+    assert not _so, f"기성곡 data-score-open 버튼이 남아 있습니다: {sorted(set(_so))[:5]}"
+    # 오리지널 맛보기 3종 섹션 — 카드 3장 · 오리지널 ID 3개 · 배지 'JDrum 연습실 오리지널' 3회
+    assert html_out.count('id="origSamples"') == 1, "무료 맛보기 섹션 누락"
+    _oo = re.findall(r'data-orig-open="(sample_orig_0[123])"', html_out)
+    assert _oo == ["sample_orig_01", "sample_orig_02", "sample_orig_03"], f"오리지널 맛보기 카드 3장이 아닙니다: {_oo}"
+    assert html_out.count('class="origbadge">JDrum 연습실 오리지널</span>') == 3, "오리지널 배지 3장 누락"
+    for _t in ("기본 8비트 그루브 &amp; 4마디 필인", "16비트 펑크 &amp; 리듬 변형 연습", "12/8 슬로우 록 &amp; 셔플 연습", "오리지널 맛보기 3종", "초급 · 4/4 · ♩=90 · 16마디", "중급 · 4/4 · ♩=100 · 16마디", "입문~중급 · 12/8 · ♩.=66 · 16마디"):
+        assert _t in html_out, f"오리지널 맛보기 문구 누락: {_t}"
+    assert html_out.count('scores/sample_orig_0') >= 3, "오리지널 샘플 이미지 경로 누락"
+    assert "맛보기 3곡은" not in html_out, "낡은 모달 문구(맛보기 3곡은)가 남아 있습니다"
+    assert "오리지널 연습곡 3종은 ‘무료 맛보기’에서 바로 열어 볼 수 있어요." in html_out, "모달 무료 맛보기 안내 문구 누락"
     _mg = re.findall(r'data-member-gate="([A-Za-z0-9_-]{11})"', html_out)
     # +1 = 추천 채보 카드(template, 4odee6N7Ze0). 인기 채널 행(JS 동적: Ra_uCzyNRfE·50MSofrFuaA 포함)은 정적 HTML 밖
     _static_locked = {s["id"] for s in all_songs if s["id"] in LOCKED_IDS} | {a["id"] for a in archive if a["id"] in LOCKED_IDS} | {"4odee6N7Ze0"}
@@ -1595,16 +1661,13 @@ def main():
     for vid in archive[0:3]:
         pass
 
-    expected_score_files = sorted(f"{vid}.webp" for vid in PUBLIC_SAMPLE_IDS)
+    expected_score_files = sorted(f"{o['id']}.webp" for o in ORIG_SAMPLES)
     actual_score_files = sorted(p.name for p in SCORES_DIR.iterdir() if p.is_file())
-    _missing = sorted(set(expected_score_files) - set(actual_score_files))
-    assert not _missing, f"scores/ 누락: {_missing}"
-    _locked_left = sorted(n for n in actual_score_files if Path(n).stem in set(LOCKED_IDS))
-    assert not _locked_left, f"공개 scores/ 에 잠금 곡 파일이 남아 있습니다: {_locked_left}"
-    _extra = sorted(set(actual_score_files) - set(expected_score_files))
-    if _extra:
-        print(f"[build] 검수 대기 scores/ 파일 {len(_extra)}개(앱에 노출 안 함): {_extra}")
+    assert actual_score_files == expected_score_files, f"공개 scores/ 는 오리지널 3종만이어야 합니다: {actual_score_files}"
+    _locked_left = sorted(n for n in actual_score_files if Path(n).stem in set(LOCKED_IDS) | set(PUBLIC_SAMPLE_IDS))
+    assert not _locked_left, f"공개 scores/ 에 기성곡 파일이 남아 있습니다: {_locked_left}"
     score_bytes = sum((SCORES_DIR / n).stat().st_size for n in expected_score_files)
+    assert score_bytes > 0
     assert html_out.count('id="scoreViewer"') == 1 and 'id="svDrive"' not in html_out and 'id="svPrompt"' not in html_out
 
     assert html_out.count(FILL_BOOK_URL) == 1

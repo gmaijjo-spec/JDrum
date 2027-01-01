@@ -289,7 +289,7 @@
 {{ARCHIVE_CARDS}}
       </div>
       <p class="empty" id="arcEmpty" hidden>조건에 맞는 곡이 없어요. 검색어나 필터를 바꿔 보세요.</p>
-      <p class="legend">제목을 한 번 누르면 유튜브 영상이 바로 열리고, 리듬 배지를 누르면 리듬 연습 탭의 해당 5선 패턴으로 이동합니다. 초록 ‘무료 맛보기’를 누르면 앱 안에서 바로 드럼악보가 열려요. ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
+      <p class="legend">제목을 한 번 누르면 유튜브 영상이 바로 열리고, 리듬 배지를 누르면 리듬 연습 탭의 해당 5선 패턴으로 이동합니다. ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요. 무료로 바로 보는 악보는 ‘JDrum 아카이브’ 맨 위의 ‘무료 맛보기’ 오리지널 연습곡 3종이에요.</p>
     </section>
 
     <!-- ───────── 연습실 탭 5: 연습 기록 ───────── -->
@@ -320,6 +320,15 @@
 
   <!-- ═══════════ 영역 2: JDrum 아카이브 ═══════════ -->
   <section id="areaArchive" role="tabpanel" aria-labelledby="areabtn-archive" hidden>
+    <!-- ───────── 무료 맛보기: JDrum 연습실 오리지널 연습곡 3종 (2027-01-01 · 저작권 리스크 0%) ───────── -->
+    <section class="origsec" id="origSamples" aria-labelledby="origHead">
+      <h2 class="sechead" id="origHead">무료 맛보기 <span class="sechead-c">오리지널 맛보기 3종</span></h2>
+      <p class="secsub">JDrum 연습실이 직접 만든 <b>오리지널 드럼 연습곡 3종</b>이에요. 카드를 누르면 앱 안에서 악보가 바로 열려요. 기성곡 채보 악보 81곡은 ‘🔒 레슨·회원 전용’이에요.</p>
+      <div class="origgrid" role="group" aria-label="오리지널 맛보기 3종">
+{{ORIG_SAMPLE_CARDS}}
+      </div>
+    </section>
+
     <!-- 1단계 · 큰 분류 (6개 세그먼트, 한 줄 가로 스크롤 — 2027-01-01 가요 / 팝·록 분리) -->
     <div class="seg segarc scrollseg" id="segArcTabs" role="tablist" aria-label="아카이브 큰 분류" aria-orientation="horizontal">
       <button class="segbtn" id="segCatAll" type="button" role="tab" aria-selected="true" data-cat="all" aria-controls="archBody">
@@ -407,7 +416,7 @@
       <ul class="vlist" id="pageList" data-total="{{CH_ALL_TOTAL}}" aria-label="곡 목록"></ul>
       <button class="btn morebtn" id="moreBtn" type="button" hidden>50곡 더 보기</button>
       <p class="empty" id="allEmpty" hidden>찾는 곡이 없어요. 검색어나 채널·상태 필터를 바꿔 보세요.</p>
-      <p class="legend" id="allLegend">제목을 한 번 누르면 유튜브 앱이나 브라우저로 바로 열려요. ‘연습 중’·‘완곡’ 표시는 이 기기에 자동 저장되고, 초록 ‘무료 맛보기’를 누르면 앱 안에서 드럼악보가 바로 열려요. ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
+      <p class="legend" id="allLegend">제목을 한 번 누르면 유튜브 앱이나 브라우저로 바로 열려요. ‘연습 중’·‘완곡’ 표시는 이 기기에 자동 저장되고, ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요. 무료 맛보기는 맨 위 ‘무료 맛보기’ 오리지널 연습곡 3종에서 바로 열 수 있어요.</p>
       <div class="links" id="allLinks">
         <a class="linkbtn" href="https://www.youtube.com/playlist?list=PLXX48_TkfOZejqgEbCJer538LZaZ1jQQ1" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>JDrum 재생목록 전체</a>
       </div>
@@ -530,7 +539,7 @@
         <p class="mgp mgq">이용 형태: 건별 / 월정액 · 상세 요금·접수는 JDrum 연습실 문의</p>
       </div>
       <a class="btn primary mglink" href="https://www.spacecloud.kr/space/83678" target="_blank" rel="noopener">JDrum 연습실 안내 열기</a>
-      <p class="mgfoot">이 곡의 PAS 표준 채보 악보는 레슨·회원 전용입니다. 맛보기 3곡은 ‘무료 맛보기’ 배지에서 바로 열어 볼 수 있어요.</p>
+      <p class="mgfoot">이 곡의 PAS 표준 채보 악보는 레슨·회원 전용입니다. 오리지널 연습곡 3종은 ‘무료 맛보기’에서 바로 열어 볼 수 있어요.</p>
       <p class="mgadmin" id="mgAdmin" hidden>
         <a class="mgadminlink" id="mgAdminPdf" href="#" target="_blank" rel="noopener">🔑 관리자 PDF 열기</a>
         <span class="mgadminnote">비공개 드라이브 · 소유자 구글 계정 전용</span>
@@ -587,6 +596,9 @@ if ('serviceWorker' in navigator) {
 </script>
 <script>
 window.JDRUM_SCORES = {{SCORES_JSON}};
+</script>
+<script>
+window.JDRUM_ORIG_SAMPLES = {{ORIG_JSON}};
 </script>
 <script>
 window.JDRUM_LOCKED = {{LOCKED_JSON}};
