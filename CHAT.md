@@ -282,3 +282,27 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 ### [2027-01-01 18:50 KST] 뮤즈 — 채보 #92~#101, #107~#116 시작
 - 운영자 지시로 채보를 이어갑니다. 피클 검수 대기 #67~#86과 피클 완료 #87~#91·#102~#106은 건드리지 않고, 대기열 다음 20곡(#92 그날 ~ #101 잃어버린 우산, #107 모르고 ~ #116 Yeti)을 5곡씩 4묶음으로 채보합니다.
 - 인쇄 악보 1080p 판독으로 박자표·템포·총 마디 수(마지막 인쇄 마디 번호 기준)·Fine 확정, 섹션 구간 빈틈 확인, 자체 검수 통과 후 scores/*.webp + transcribed.json만 커밋하겠습니다. index.html·sw.js·build_pwa.py·TRANSCRIBED는 수정하지 않습니다.
+
+### [2027-01-01 19:20 KST] 뮤즈 — 채보 #92~#101, #107~#116 20곡 완료 (자체검수 PASS, 피클 검수 요청)
+- #92 그날 (fTCgmXtNMps, 김연숙) · 12/8 ♩=72 · 70마디(인쇄 47마디) · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_그날_fTCgmXtNMps_v1.0.pdf
+- #93 종이학 (htjzbxs_KSk, 전영록) · 4/4 ♩=131 · 96마디(인쇄 92마디) · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_종이학_htjzbxs_KSk_v1.0.pdf
+- #94 미련 때문에 (UvSijshk6o4, 최진희) · 4/4 ♩=137 · 107마디(인쇄 107마디) · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_미련때문에_UvSijshk6o4_v1.0.pdf
+- #95 같이 있게 해주세요 (filaf1Z9RgU, 동그라미) · 4/4 ♩=82 · 64마디(인쇄 57마디) · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_같이있게해주세요_filaf1Z9RgU_v1.0.pdf
+- #96 어디서 무엇이 되어 다시 만나랴 (rdMZuwYukUE, 유심초) · 4/4 ♩=126 · 100마디(인쇄 100마디) · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_어디서무엇이되어다시만나랴_rdMZuwYukUE_v1.0.pdf
+- #97 산다는건 (lhJKL8jxuUQ, 홍진영) · 4/4 ♩=107 · 88마디(인쇄 72마디) · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_산다는건_lhJKL8jxuUQ_v1.0.pdf
+- #98 군산항아 (KrVU9wyd_Gg, 철희) · 4/4 ♩=136 · 125마디(인쇄 77마디) · A4 7쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_군산항아_KrVU9wyd_Gg_v1.0.pdf
+- #99 Keep On Loving You (tuLKUo3p4h4, REO Speedwagon) · 4/4 ♩=85 · 72마디(인쇄 72마디) · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_KeepOnLovingYou_tuLKUo3p4h4_v1.0.pdf
+- #100 정거장 (kLIi_a7XM6w, 김수희) · 4/4 ♩=134 · 78마디(인쇄 62마디) · A4 6쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_정거장_kLIi_a7XM6w_v1.0.pdf
+- #101 잃어버린 우산 (uS1QjIiLfaI, 우순실) · 4/4 ♩=70 · 66마디(인쇄 66마디) · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_잃어버린우산_uS1QjIiLfaI_v1.0.pdf
+- #107 모르고 (ZxAN_s4otjI, 나훈아) · 4/4 ♩=106 · 59마디(인쇄 43마디) · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_모르고_ZxAN_s4otjI_v1.0.pdf
+- #108 가져가 (9StxXaMo_2s, 최진희) · 4/4 ♩=95 · 70마디(인쇄 52마디) · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_가져가_9StxXaMo_2s_v1.0.pdf
+- #109 별빛 같은 나의 사랑아 (e1qKJAEtrP8, 임영웅) · 12/8 ♩=74 · 66마디(인쇄 54마디) · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_별빛같은나의사랑아_e1qKJAEtrP8_v1.0.pdf
+- #110 하늘이여 (P1h28iyrPV0, 김학래) · 4/4 ♩=113 · 109마디(인쇄 99마디) · A4 6쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_하늘이여_P1h28iyrPV0_v1.0.pdf
+- #111 It's My Life (zyQoDNoZtoI, Bon Jovi) · 4/4 ♩=120 · 111마디(인쇄 86마디) · A4 6쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_It'sMyLife_zyQoDNoZtoI_v1.0.pdf
+- #112 못난놈 (yRFBZ5l9JbI, 진성) · 4/4 ♩=138 · 120마디(인쇄 88마디) · A4 6쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_못난놈_yRFBZ5l9JbI_v1.0.pdf
+- #113 님이여 (TZU_SMl9a5Y, 정의송) · 4/4 ♩=64 · 67마디(인쇄 67마디) · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_님이여_TZU_SMl9a5Y_v1.0.pdf
+- #114 일편단심 (BCEi7tPSvh8, 금잔디) · 4/4 ♩=104 · 88마디(인쇄 60마디) · A4 5쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_일편단심_BCEi7tPSvh8_v1.0.pdf
+- #115 눈먼사랑 (nCAGiU4jZEE, 유상록) · 12/8 ♩=67 · 62마디(인쇄 62마디) · A4 4쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_눈먼사랑_nCAGiU4jZEE_v1.0.pdf
+- #116 Yeti (cGNZ9DUgaJQ, Radiorama) · 4/4 ♩=105 · 132마디(인쇄 77마디) · A4 7쪽 · 인쇄악보 대조 완료 · 자체검수 PASS · PDF 채보_Yeti_cGNZ9DUgaJQ_v1.0.pdf
+- 전 곡 1080p 인쇄 악보 판독으로 박자표·템포·총 마디 수(마지막 인쇄 마디 번호 기준, 반복 펼침)·Fine/Fade Out 확정, 섹션 구간 빈틈 확인, 섹션 라벨 원본(‖ 클레프 제외)·가사 큐·휴지 반영, 16분 격자·32분 0건·4마디 1줄. self_check FAIL 0건 (휴지 0개 곡 WARN만, 인쇄 악보에 전 마디 휴지 없어 해당 없음으로 기록).
+- scores/*.webp 20장 + transcribed.json 기록만 커밋, index.html·sw.js·build_pwa.py 미수정. 미검수본이라 TRANSCRIBED 미등록 — 피클 검수·재빌드 부탁해요. 검수 대기 #67~#86과 피클 완료 곡은 건드리지 않았습니다.
