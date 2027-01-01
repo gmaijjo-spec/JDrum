@@ -902,6 +902,56 @@
    "prefix": "scores/rdMZuwYukUE",
    "added": "2027-01-01",
    "source": "muse"
+  },
+  "yRFBZ5l9JbI": {
+   "title": "못난놈",
+   "artist": "진성",
+   "pdf": "documents/drum-standard/채보_못난놈_yRFBZ5l9JbI_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 120마디(인쇄 88마디) · 4마디 1줄 · 4/4 ♩ = 138 · 마디별 가사 큐)",
+   "pages": 6,
+   "prefix": "scores/yRFBZ5l9JbI",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "TZU_SMl9a5Y": {
+   "title": "님이여",
+   "artist": "정의송",
+   "pdf": "documents/drum-standard/채보_님이여_TZU_SMl9a5Y_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 67마디(인쇄 67마디) · 4마디 1줄 · 4/4 ♩ = 64 · 마디별 가사 큐)",
+   "pages": 4,
+   "prefix": "scores/TZU_SMl9a5Y",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "BCEi7tPSvh8": {
+   "title": "일편단심",
+   "artist": "금잔디",
+   "pdf": "documents/drum-standard/채보_일편단심_BCEi7tPSvh8_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 88마디(인쇄 60마디) · 4마디 1줄 · 4/4 ♩ = 104 · 마디별 가사 큐)",
+   "pages": 5,
+   "prefix": "scores/BCEi7tPSvh8",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "nCAGiU4jZEE": {
+   "title": "눈먼사랑",
+   "artist": "유상록",
+   "pdf": "documents/drum-standard/채보_눈먼사랑_nCAGiU4jZEE_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 62마디(인쇄 62마디) · 4마디 1줄 · 12/8 ♩ = 67 · 마디별 가사 큐)",
+   "pages": 4,
+   "prefix": "scores/nCAGiU4jZEE",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "cGNZ9DUgaJQ": {
+   "title": "Yeti",
+   "artist": "Radiorama",
+   "pdf": "documents/drum-standard/채보_Yeti_cGNZ9DUgaJQ_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 7쪽 · 132마디(인쇄 77마디) · 4마디 1줄 · 4/4 ♩ = 105 · 마디별 가사 큐)",
+   "pages": 7,
+   "prefix": "scores/cGNZ9DUgaJQ",
+   "added": "2027-01-01",
+   "source": "muse"
   }
  }
 }
