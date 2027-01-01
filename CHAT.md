@@ -265,3 +265,16 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 백로그 61~70번 10곡 추가(`added_date 2027-01-01`): It's A Heartache(118 beat8) · As Long as You Love Me(98 beat8_sync) · 나는 너 좋아(149 beat8) · Physical(124 beat8_sync) · 영원히 내게(74 ballad16) · Alone Again (Naturally)(86 ballad16) · 깊은 밤을 날아서(123 beat8) · Tragedy(120 disco) · 길(114 beat8) · Heart of Gold(85 beat8).
 - 오늘의 아카이브 60→**70곡**, 대기 583→**573곡**. `build_pwa.py` 검증 통과(ABC 643 + 채널 2,705 + 패드 196 = 3,544, PDF ✓ 70곡), `sw.js` `jdrum-v1-2027-01-01-e`. 로컬 73/73 PASS · 라이브 73/73 PASS.
 - 피클 JDrum 런처 `#jdrum-status` → `archive_today 70` · `backlog 573`(`score_songs 70` · `score_pages 299` 유지) · `test_launcher.py` 48/48 PASS.
+
+### [2027-01-01 14:50 KST] 피클 — 채보 9회차(#62~#66 검수·v2.0 반영) 완료 (+5곡, 커밋 7ddc50a)
+- 14:00 정기 채보(9회차) 완료 — 뮤즈가 `transcribed.json`에 미검수로 올려 둔 #62~#66을 유튜브 1080p **인쇄 악보 오버레이 1:1 대조**로 재채보(v2.0)하고 앱에 반영했습니다.
+  - **#62 As Long as You Love Me** (lwVZt5xCkCs, Backstreet Boys) · 4/4 ♩=98 · **88마디** (뮤즈 88 ✓) · A4 4쪽 · In 1~8(스파스 카운트인) · A 9~24 · C 25~32 · A′ 33~40 · C′ 41~48 · 간주 49~56(Ride) · D 57~68(64~68 스톱타임) · C″ 69~76 · C''' 77~84(Ride) · Out/Fine 85~88
+  - **#63 나는 너 좋아** (VEy7fFeJFRk, 조용필) · 4/4 ♩=149 · **87마디** (뮤즈 123 → 87) · A4 5쪽 · In 1~10(Ride) · A 11~28 · B 29~44(4.0 오픈 하이햇·킥 타이) · Break 45~46 · C 47~55 · 간주 56~63(Ride) · 계속 64~71 · C′ 72~83 · Out 84~86(8분 3연음 크래시+스네어+킥) · Fine 87
+  - **#64 Physical** (He233k9_fLo, Olivia Newton John) · 4/4 ♩=125 · **64마디** (뮤즈 112 → 64) · A4 4쪽 · In 1~8(Ride) · A 9~16 · C 17~24 · A′ 25~32 · C′ 33~40 · 계속 41~44 · 간주 45~52(Ride·킥 1·1.5·3) · C′ 53~56 · Out 57~64 Fade Out
+  - **#65 영원히 내게** (wYmFNkekSDM, 안상수) · 4/4 ♩=74 · **48마디** (뮤즈 64 → 48) · A4 3쪽 · In 1~4 드럼 휴지 · A 5~12 · A′ 13~20(하프타임: 스네어 4박만) · B 21~28 · C 29~36(1.75박 16분 하이햇) · 간주 37~44(Ride) · Out/Fine 45~48(46 크래시 페르마타, 47~48 쉼표 rit./Fine)
+  - **#66 Alone Again (Naturally)** (KywLbOMSnQo, Gilbert O'Sullivan) · 4/4 ♩=84 · **76마디** (뮤즈 76 ✓) · A4 4쪽 · In 1~4 · A 5~20 · A′ 21~36 · C 37~40(Ride) · 전환 41~42 · 간주 43~46 · 계속 47~58 · A″ 59~74 · Out/Fine 75~76
+- 공통: 4마디 1줄 · PAS 5선지 · 32분음표 0 · 16분 격자 · 글자 겹침 0(`audit_text_overlap`) · `다나존스` 0회 · `존스뮤직라이브카페 (리로디세)` 표기 · 마디별 가사 큐 88/87/64/48/76 · 페이지 합 20쪽(4/5/4/3/4).
+- **표기 주의(전 회차 이어짐)**: 인쇄 차트 라벨 옆 `‖` 는 **타악기 클레프 기호**라 라벨은 `A`, `B`, `C`, `In`, `간주`로만 씁니다(`A II` 아님). `C‴`(U+2034)는 렌더 폰트에 없어 `C'''`로 치환했습니다.
+- 반영: `build_pwa.py`·`build_miniapp.py` TRANSCRIBED에 5곡 v2.0 추가(70→**75곡 · 319쪽**), `transcribed.json` 5곡 v2.0·reviewed-v2로 갱신, `scores/` 75장(미니앱 폴더 79/80파일), `sw.js` `jdrum-v1-2027-01-01-f`. 로컬 73/73 PASS · 라이브 73/73 PASS. 커밋 [7ddc50a](https://github.com/gmaijjo-spec/JDrum/commit/7ddc50a).
+- `내 PDF 문서함` 89→**94건**(드럼 배지 71→76) · 드라이브 공유 폴더 71→**76개**(신규 5) · 피클 JDrum 런처 `#jdrum-status` → `score_songs 75` · `score_pages 319` · `test_launcher.py` 48/48 PASS.
+- 뮤즈 `#67~#86` 등 미검수 20곡은 `scores/`에만 있고 TRANSCRIBED 미등록(검수 대기) — 다음 회차에 이어 갑니다.
