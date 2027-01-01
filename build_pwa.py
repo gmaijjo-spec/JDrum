@@ -853,6 +853,46 @@ TRANSCRIBED = {
         "pages": 5,
         "prefix": "scores/0iqrR--ZkOo",
     },
+    "qNjiCVl8gB8": {
+        "title": "Suzie Q",
+        "artist": "CCR",
+        "pdf": "documents/drum-standard/채보_SuzieQ_qNjiCVl8gB8_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 3쪽 · 58마디 · 6섹션 · 4마디 1줄 · ♩ = 124 · 4/4 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/qNjiCVl8gB8",
+    },
+    "VNTZpiTk8k4": {
+        "title": "비와 외로움",
+        "artist": "바람꽃",
+        "pdf": "documents/drum-standard/채보_비와외로움_VNTZpiTk8k4_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 4쪽 · 68마디 · 12섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 63마디 2/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/VNTZpiTk8k4",
+    },
+    "FUOPxHdEJfA": {
+        "title": "한번쯤",
+        "artist": "송창식",
+        "pdf": "documents/drum-standard/채보_한번쯤_FUOPxHdEJfA_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 3쪽 · 54마디 · 8섹션 · 4마디 1줄 · ♩ = 107 · 4/4 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/FUOPxHdEJfA",
+    },
+    "6eidAIdxIAI": {
+        "title": "너에게로 또 다시",
+        "artist": "변진섭",
+        "pdf": "documents/drum-standard/채보_너에게로또다시_6eidAIdxIAI_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 4쪽 · 61마디 · 9섹션 · 4마디 1줄 · ♩ = 106 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/6eidAIdxIAI",
+    },
+    "oPOqE0Gm4JU": {
+        "title": "연모(디스코버전)",
+        "artist": "박우철",
+        "pdf": "documents/drum-standard/채보_연모디스코버전_oPOqE0Gm4JU_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 3쪽 · 60마디 · 9섹션 · 4마디 1줄 · ♩ = 132 · 4/4 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/oPOqE0Gm4JU",
+    },
     "6_2hYl1dMnc": {
         "title": "Hotel California",
         "artist": "The Eagles",
@@ -961,7 +1001,7 @@ assert len(PUBLIC_SAMPLE_IDS) == 0, PUBLIC_SAMPLE_IDS
 for _sid in PUBLIC_SAMPLE_IDS:
     assert _sid in TRANSCRIBED, f"PUBLIC_SAMPLE_IDS[{_sid}] 가 TRANSCRIBED 에 없습니다"
 LOCKED_IDS = [v for v in TRANSCRIBED if v not in PUBLIC_SAMPLE_IDS]
-assert len(LOCKED_IDS) == len(TRANSCRIBED) == 91, len(LOCKED_IDS)
+assert len(LOCKED_IDS) == len(TRANSCRIBED) == 96, len(LOCKED_IDS)
 # 오리지널 맛보기 3종 검증 (기성곡 81곡과 섞지 않는다)
 assert len(ORIG_SAMPLES) == 3 and [o["id"] for o in ORIG_SAMPLES] == ["sample_orig_01", "sample_orig_02", "sample_orig_03"], ORIG_SAMPLES
 for _o in ORIG_SAMPLES:
@@ -1578,7 +1618,7 @@ def main():
     assert set(scores.keys()) == set(PUBLIC_SAMPLE_IDS) == set(), list(scores.keys())
     locked = {vid: {"title": TRANSCRIBED[vid]["title"], "artist": TRANSCRIBED[vid]["artist"], "pages": TRANSCRIBED[vid]["pages"]}
               for vid in LOCKED_IDS}
-    assert len(locked) == len(TRANSCRIBED) == 91, len(locked)
+    assert len(locked) == len(TRANSCRIBED) == 96, len(locked)
     # 오리지널 맛보기 3종 — 기성곡 81곡(locked/scores)과 섞지 않고 따로 내보낸다
     orig_payload = {o["id"]: {
         "no": o["no"], "title": o["title"], "meta": o["meta"], "level": o["level"],
@@ -1676,7 +1716,7 @@ def main():
     _lk_obj = json.loads(_lk_line[0].split(" = ", 1)[1].rstrip(";"))
     _or_obj = json.loads(_or_line[0].split(" = ", 1)[1].rstrip(";"))
     assert _sc_obj == {}, f"기성곡 무료 맛보기 0 — JDRUM_SCORES 는 빈 객체여야 함: {list(_sc_obj.keys())}"
-    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 91, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
+    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 96, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
     assert list(_or_obj.keys()) == [o["id"] for o in ORIG_SAMPLES] and len(_or_obj) == 3, f"JDRUM_ORIG_SAMPLES 3종: {list(_or_obj.keys())}"
     for _o in ORIG_SAMPLES:
         _e = _or_obj[_o["id"]]
