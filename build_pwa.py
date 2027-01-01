@@ -4,10 +4,10 @@
 
 입력
   work/abcdrump-miniapp/songs.json                       (ABC채널 643곡 수집 목록, rank 1~643)
-  mini-apps/abcdrum-practice/songs-data.js               (오늘의 아카이브 원본 — 복사해서 씀)
+  work/abcdrump-miniapp/assets/songs-data.js             (오늘의 아카이브 원본 — 복사해서 씀)
   work/abcdrump-miniapp/data/channels_full.json          (인기 채널 4곳 롱폼 2,705편)
   work/abcdrump-miniapp/data/pad_videos.json             (패드 연습 유튜브 196편)
-  mini-apps/abcdrum-practice/scores/*.webp               (채보 32곡 악보 이미지 — 복사해서 씀)
+  work/abcdrump-miniapp/assets/scores/*.webp             (채보 악보 이미지 — 복사해서 씀)
   work/jdrum-pwa/src/{template.html,app.css,app.js}      (화면 원본)
 출력
   work/jdrum-pwa/index.html                              (독립 PWA 1장 — GitHub Pages 루트)
@@ -31,7 +31,9 @@ from pathlib import Path
 ROOT = Path("/workspace")
 WORK = ROOT / "work" / "jdrum-pwa"                 # PWA 저장소 루트 (git root = GitHub Pages root)
 SRC_MINI = ROOT / "work" / "abcdrump-miniapp"
-SRC_MINI_APP = ROOT / "mini-apps" / "abcdrum-practice"
+# 2027-01-01 19:00: 피클 미니앱 폴더(80파일 한도)에는 런처 index.html 만 두고,
+# songs-data.js·scores/*.webp 원본은 work/abcdrump-miniapp/assets/ 로 분리했다.
+SRC_MINI_APP = ROOT / "work" / "abcdrump-miniapp" / "assets"
 SONGS_JSON = SRC_MINI / "songs.json"
 SONGS_DATA_JS = WORK / "songs-data.js"             # mini-apps/abcdrum-practice/songs-data.js 에서 복사
 TEMPLATE = WORK / "src" / "template.html"
