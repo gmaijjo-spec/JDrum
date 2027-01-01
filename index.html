@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#111111">
-<meta name="description" content="JDrum — 드럼 패드·리듬·필인 연습, 드럼 튜너, 3,544곡 유튜브 바로 열기 아카이브 · JDrum 연습실">
+<meta name="description" content="JDrum — 드럼 패드·리듬·필인 연습, 드럼 튜너, 6,487편 유튜브 바로 열기 아카이브 · JDrum 연습실">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -438,13 +438,21 @@ select.jinput{padding-right:34px}
 }
 .jdel .glyph{width:18px;height:18px}
 
-/* ── JDrum 아카이브: 1단계 큰 분류 4개 세그먼트 (한 줄) · 추천 채보 카드 ── */
+/* ── JDrum 아카이브: 1단계 큰 분류 5개 세그먼트 (한 줄) · 추천 채보 카드 ── */
 .segarc{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg4.segarc{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .seg4.segarc .segbtn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   min-height:52px;padding:4px 2px;min-width:0;border-radius:16px;
 }
+/* 2027-01-01 6채널: 큰 분류가 5개(전체·가요·팝·밴드·쉬운드럼·트로트·CCM·내 유튜브)로 늘어 한 칸을 줄였다 */
+.seg5.segarc{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.seg5.segarc .segbtn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:56px;padding:4px 1px;min-width:0;border-radius:14px;
+}
+.seg5.segarc .segname{font-size:clamp(10.5px,2.95vw,13px);line-height:1.18}
+.seg5.segarc .segcount{font-size:10.5px}
 .segname{font-size:clamp(11.5px,3.15vw,14px);font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
 .segcount{font-size:11px;font-weight:600;opacity:.75;margin-left:0;line-height:1.2;white-space:nowrap}
 .segbtn[aria-selected="true"] .segcount{opacity:.85}
@@ -454,6 +462,8 @@ select.jinput{padding-right:34px}
 .chchipsrow .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible;padding:0}
 .chchipsrow .chips .chip{justify-content:center;padding:0 6px;font-size:clamp(11.5px,3.15vw,13.5px);min-width:0;letter-spacing:-.01em}
 .chsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+/* 6채널(7칸)처럼 3의 배수+1로 끝나면 마지막 칸이 한 줄을 채워 좌우 균형을 맞춘다 */
+.chsumitem:last-child:nth-child(3n+1){grid-column:1 / -1}
 .chsumitem{
   appearance:none;-webkit-appearance:none;border:0;min-height:44px;border-radius:14px;
   background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--text);padding:0 12px;
@@ -797,6 +807,16 @@ a.mtitle{display:inline-block;color:var(--text);text-decoration:underline;text-d
 a.mtitle:active{opacity:.6}
 a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--faint)}
 .foot{margin:28px 4px 0;padding:14px 0 6px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--quiet);text-align:center;word-break:keep-all}
+
+/* ── 하이브리드 영상 코칭 안내 (2027-01-01 추가 — 하단 카드 · 회원 안내 모달) ── */
+.coach{margin-top:20px;border-radius:20px}
+.coachh{margin:0 0 8px;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--text)}
+.coachtag{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--green);color:var(--on-green);white-space:nowrap;line-height:1.3}
+.coachsteps{margin:0;padding:0 0 0 18px;font-size:13.5px;line-height:1.6;color:var(--text)}
+.coachsteps li{margin:2px 0}
+.coachsteps b{font-weight:700}
+.coachp{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--text)}
+.coachbox .mgp + .mgp{margin-top:4px}
 .svcredit{margin:0;font-size:12px;color:var(--quiet);text-align:center;line-height:1.45}
 
 /* [jdrum-actions] 자동 채보 상자 — PDF 요청 시트 안, 토큰을 저장한 기기에서만 표시 */
@@ -835,7 +855,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
 <div class="app">
   <header class="top">
     <h1>JDrum</h1>
-    <p class="sub">드럼 연습실과 3,544곡 아카이브 · JDrum 연습실</p>
+    <p class="sub">드럼 연습실과 6,487편 아카이브 · JDrum 연습실</p>
   </header>
 
   <!-- ───────── 2개 메인 영역: JDrum 연습실 / JDrum 아카이브 ───────── -->
@@ -846,7 +866,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
     </button>
     <button class="area" type="button" role="tab" id="areabtn-archive" aria-selected="false" aria-controls="areaArchive" data-area="archive" tabindex="-1">
       <span class="aname">JDrum 아카이브</span>
-      <span class="adesc">3,348곡 + 패드 196편</span>
+      <span class="adesc">6,291곡 + 패드 196편</span>
     </button>
   </nav>
 
@@ -2375,13 +2395,16 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
 
   <!-- ═══════════ 영역 2: JDrum 아카이브 ═══════════ -->
   <section id="areaArchive" role="tabpanel" aria-labelledby="areabtn-archive" hidden>
-    <!-- 1단계 · 큰 분류 (4개 세그먼트, 한 줄) -->
-    <div class="seg seg4 segarc" role="tablist" aria-label="아카이브 큰 분류">
+    <!-- 1단계 · 큰 분류 (5개 세그먼트, 한 줄) -->
+    <div class="seg segarc seg5" role="tablist" aria-label="아카이브 큰 분류">
       <button class="segbtn" id="segCatAll" type="button" role="tab" aria-selected="true" data-cat="all" aria-controls="archBody">
-        <span class="segname">전체 채널</span><span class="segcount">3,348곡</span>
+        <span class="segname">전체 채널</span><span class="segcount">6,291곡</span>
       </button>
       <button class="segbtn" id="segCatCover" type="button" role="tab" aria-selected="false" data-cat="cover" aria-controls="archBody" tabindex="-1">
-        <span class="segname">가요·팝·밴드</span><span class="segcount">2,601곡</span>
+        <span class="segname">가요·팝<br>밴드</span><span class="segcount">3,630곡</span>
+      </button>
+      <button class="segbtn" id="segCatEasy" type="button" role="tab" aria-selected="false" data-cat="easy" aria-controls="archBody" tabindex="-1">
+        <span class="segname">쉬운드럼<br>트로트</span><span class="segcount">1,914곡</span>
       </button>
       <button class="segbtn" id="segCatCcm" type="button" role="tab" aria-selected="false" data-cat="ccm" aria-controls="archBody" tabindex="-1">
         <span class="segname">CCM·찬양</span><span class="segcount">747곡</span>
@@ -2392,7 +2415,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
     </div>
 
     <div id="archBody">
-      <!-- 2단계 · 채널 선택 칩 (1단계에 따라 동적으로: 전체=6개 / 가요·팝·밴드=5개 / CCM·찬양=자동 선택·숨김) -->
+      <!-- 2단계 · 채널 선택 칩 (1단계에 따라 동적으로: 전체=8개 / 가요·팝·밴드=6개 / 쉬운드럼·트로트·CCM·찬양=자동 선택·숨김) -->
       <div class="frow chchipsrow" id="chChipsRow">
         <span class="flab">채널</span>
         <div class="chips" id="chChips" role="group" aria-label="채널 고르기">
@@ -2401,13 +2424,15 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
           <button class="chip" type="button" data-ch="boogie" aria-pressed="false">부기드럼채널(616곡)</button>
           <button class="chip" type="button" data-ch="atthedrum" aria-pressed="false">앳더드럼채널(876곡)</button>
           <button class="chip" type="button" data-ch="seyougdrum" aria-pressed="false">세영드럼채널(466곡)</button>
+          <button class="chip" type="button" data-ch="alyeodrum" aria-pressed="false">알려드럼채널(1029곡)</button>
+          <button class="chip" type="button" data-ch="incheondrum" aria-pressed="false">인천쉬운드럼(1914곡)</button>
           <button class="chip" type="button" data-ch="rladudaks" aria-pressed="false">CCM·드럼을부탁해(747곡)</button>
         </div>
       </div>
 
       <div class="search">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
-        <input id="qAll" type="search" placeholder="3,348곡 전체에서 곡명·가수·채널 찾기" autocomplete="off" enterkeyhint="search" aria-label="전체 곡에서 찾기">
+        <input id="qAll" type="search" placeholder="6,291곡 전체에서 곡명·가수·채널 찾기" autocomplete="off" enterkeyhint="search" aria-label="전체 곡에서 찾기">
         <button class="qclear" id="qAllClear" type="button" aria-label="검색어 지우기" hidden><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
       </div>
 
@@ -2418,6 +2443,8 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
         <button class="chsumitem" type="button" data-chsum="boogie"><b>부기드럼</b><span>616곡</span></button>
         <button class="chsumitem" type="button" data-chsum="atthedrum"><b>앳더드럼</b><span>876곡</span></button>
         <button class="chsumitem" type="button" data-chsum="seyougdrum"><b>세영드럼</b><span>466곡</span></button>
+        <button class="chsumitem" type="button" data-chsum="alyeodrum"><b>알려드럼</b><span>1029곡</span></button>
+        <button class="chsumitem" type="button" data-chsum="incheondrum"><b>인천쉬운드럼</b><span>1914곡</span></button>
         <button class="chsumitem ccm" type="button" data-chsum="rladudaks"><b>드럼을부탁해</b><span>747곡</span></button>
         </div>
 
@@ -2449,7 +2476,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
         </div>
       </div>
 
-      <!-- 선택한 채널(ABC 제외) 안내 + 공식 유튜브 채널 열기 링크 1개 (4개 중 해당 채널 것만 표시) -->
+      <!-- 선택한 채널(ABC 제외) 안내 + 공식 유튜브 채널 열기 링크 1개 (6개 중 해당 채널 것만 표시) -->
       <div class="chheads" id="chChannelHeads">
         <div class="chheadblock" data-chhead="boogie" data-cat="cover" hidden>
           <h2 class="chheadname">부기드럼채널</h2>
@@ -2469,6 +2496,18 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
           <p class="chheaddesc">취미로 드럼을 치는 분들을 위해 쉽게 악보를 만들어 연주하는 채널이에요. 초보도 따라 칠 수 있는 [꿀잼드럼] 시리즈가 있어요.</p>
           <a class="btn primary chlink" href="https://www.youtube.com/channel/UC96up04Qm5OcshTzz0Vt92w" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>유튜브 채널 열기</a>
         </div>
+        <div class="chheadblock" data-chhead="alyeodrum" data-cat="cover" hidden>
+          <h2 class="chheadname">알려드럼채널</h2>
+          <p class="chheadmeta">@DRUM-KOREA · 구독자 28.5만 · 영상 1,312편 · 가요 · 팝 · 밴드 커버</p>
+          <p class="chheaddesc">드럼을 알려 주는 채널이에요. Hotel California·It&#x27;s Tricky 같은 팝·록 명곡과 K-POP 드럼 커버, 교재별 레슨 영상을 꾸준히 올려요.</p>
+          <a class="btn primary chlink" href="https://www.youtube.com/channel/UCJPvv0hCRPskkLQwmi1AI2A" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>유튜브 채널 열기</a>
+        </div>
+        <div class="chheadblock" data-chhead="incheondrum" data-cat="easy" hidden>
+          <h2 class="chheadname">인천쉬운드럼K뮤직</h2>
+          <p class="chheadmeta">@인천쉬운드럼 · 구독자 8,830 · 영상 3,442편 · 쉬운 드럼 · 트로트</p>
+          <p class="chheaddesc">인천 미추홀구의 드럼학원·드럼동호회 채널이에요. ‘쉬운드럼’ 교습법으로 중년 취미 드럼과 트로트·성인가요 연주, 동호회 공연 실황을 올려요.</p>
+          <a class="btn primary chlink" href="https://www.youtube.com/channel/UCpOhIYoCDb0PaehSU46h2hQ" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-link"></use></svg>유튜브 채널 열기</a>
+        </div>
         <div class="chheadblock" data-chhead="rladudaks" data-cat="ccm" hidden>
           <h2 class="chheadname">드럼을부탁해 김영만</h2>
           <p class="chheadmeta">@rladudaks · 구독자 3.63만 · 영상 1,368편 · CCM · 찬양</p>
@@ -2486,12 +2525,12 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
       </div>
 
       <div class="countrow" id="allCountRow">
-        <p class="countline" id="allCount">전체 채널 · 3,348곡</p>
+        <p class="countline" id="allCount">전체 채널 · 6,291곡</p>
         <p class="countline" id="statSum">연습 중 0 · 완곡 0</p>
       </div>
 
       <!-- 곡 목록: JS가 50곡씩 페이지로 보여 준다 (ABC 643곡 정적 행은 아래 #vlist에서 옮겨 온다) -->
-      <ul class="vlist" id="pageList" data-total="3,348" aria-label="곡 목록"></ul>
+      <ul class="vlist" id="pageList" data-total="6,291" aria-label="곡 목록"></ul>
       <button class="btn morebtn" id="moreBtn" type="button" hidden>50곡 더 보기</button>
       <p class="empty" id="allEmpty" hidden>찾는 곡이 없어요. 검색어나 채널·상태 필터를 바꿔 보세요.</p>
       <p class="legend" id="allLegend">제목을 한 번 누르면 유튜브 앱이나 브라우저로 바로 열려요. ‘연습 중’·‘완곡’ 표시는 이 기기에 자동 저장되고, 초록 ‘무료 맛보기’를 누르면 앱 안에서 드럼악보가 바로 열려요. ‘🔒 레슨·회원 전용’을 누르면 회원 안내가 열리고, 회색 ‘PDF’를 누르면 채보 요청 문구가 복사돼요.</p>
@@ -8976,7 +9015,18 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
       <p class="legend">영상 제목을 누르면 유튜브로 바로 열려요. 왼쪽 그림은 영상 번호를 보여 주는 기본 미리보기예요.</p>
     </div>
   </section>
-  <footer class="foot">JDrum · JDrum 연습실 · 유튜브 3,544곡 연결 (채널 3,348곡 + 패드 연습 196편)</footer>
+  <!-- ───────── 하이브리드 영상 코칭 안내 (2027-01-01 추가 · 준비 중 · 상담 가능) ───────── -->
+  <section class="card coach" id="coachCard" aria-labelledby="coachTitle">
+    <h2 class="coachh" id="coachTitle">🎥 하이브리드 영상 코칭 <span class="coachtag">준비 중 · 상담 가능</span></h2>
+    <ol class="coachsteps">
+      <li><b>영상 제출</b> — 정면·측면 30~60초 연습 영상</li>
+      <li><b>AI 1차 분석</b> — 어깨·팔꿈치·손목 높이, 허리 자세, 좌우 스트로크 대칭, 템포 흔들림</li>
+      <li><b>JDrum 선생님 1분 핵심 피드백</b></li>
+    </ol>
+    <p class="coachp"><b>이용 형태</b> 건별 / 월정액 · 상세 요금·접수는 <b>JDrum 연습실</b> 문의</p>
+  </section>
+
+  <footer class="foot">JDrum · JDrum 연습실 · 유튜브 6,487편 연결 (채널 6,291곡 + 패드 연습 196편)</footer>
 </div>
 
 <!-- ───────── 풀스크린 악보 뷰어 모달 (PDF ✓ → 앱 안에서 바로 보기) ───────── -->
@@ -9027,6 +9077,12 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
         <h3 class="mgh"><span class="mgtag alt">악보회원</span></h3>
         <p class="mgp"><b>계좌이체</b> 후 전체 악보 이용 가능</p>
         <p class="mgp mgq">가입·입금 계좌 안내: JDrum 연습실 문의</p>
+      </div>
+      <div class="mgbox coachbox">
+        <h3 class="mgh"><span class="mgtag alt">영상 코칭</span></h3>
+        <p class="mgp"><b>🎥 하이브리드 영상 코칭 (준비 중 · 상담 가능)</b></p>
+        <p class="mgp">정면·측면 30~60초 연습 영상 제출 → AI 1차 분석(어깨·팔꿈치·손목 높이, 허리 자세, 좌우 스트로크 대칭, 템포 흔들림) → JDrum 선생님 1분 핵심 피드백</p>
+        <p class="mgp mgq">이용 형태: 건별 / 월정액 · 상세 요금·접수는 JDrum 연습실 문의</p>
       </div>
       <a class="btn primary mglink" href="https://www.spacecloud.kr/space/83678" target="_blank" rel="noopener">JDrum 연습실 안내 열기</a>
       <p class="mgfoot">이 곡의 PAS 표준 채보 악보는 레슨·회원 전용입니다. 맛보기 3곡은 ‘무료 맛보기’ 배지에서 바로 열어 볼 수 있어요.</p>
@@ -9090,7 +9146,7 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
 /* ============================================================
    JDrum — 앱 스크립트 (JDrum 연습실 + JDrum 아카이브 · 독립 PWA)
    [JDrum 연습실]  패드 연습 12종 · 리듬 연습 10종 · 필인 연습 14종 · 드럼 튜너 · 오늘의 아카이브 · 연습 기록
-   [JDrum 아카이브] 전체 채널 3,348곡(ABC 643 + 인기 채널 4곳 2,705) · 가요·팝·밴드 2,601 · CCM·찬양 747 · 내 유튜브
+   [JDrum 아카이브] 전체 채널 6,291곡(ABC 643 + 인기 채널 6곳 5,648) · 가요·팝·밴드 3,630 · 쉬운 드럼·트로트 1,914 · CCM·찬양 747 · 내 유튜브
    ⑥ 모든 곡·영상이 실제 <a href="https://youtu.be/{id}" target="_blank" rel="noopener"> — 한 번 누르면 유튜브로 바로 열린다
    ⑦ 풀스크린 악보 뷰어 모달(PDF ✓): scores/{id}.webp 페이지 이미지 · 100%/150% 확대 · 쪽 번호
    저장 키(localStorage): pst_<id> · ch_<videoId> · pad_<videoId> · pbpm_<id> · pmemo_<id> · plog_<ts> · my_yt_<ts>
@@ -10412,7 +10468,7 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
     return (stick ? stick.offsetHeight : 0) + (nav ? nav.offsetHeight : 0);
   }
 
-  /* ─────────── 곡 정보 (ABC 643곡 + 오늘의 아카이브 + 4개 채널 롱폼 2,705편) ─────────── */
+  /* ─────────── 곡 정보 (ABC 643곡 + 오늘의 아카이브 + 6개 채널 롱폼 5,648편) ─────────── */
   var SONGINFO = {};
   function buildSongInfo() {
     var rows = document.querySelectorAll('#vlist .row');
@@ -10445,7 +10501,7 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
         SONGINFO[s.id].added = !!SONGINFO[s.id].ad;
       }
     }
-    // 4개 채널 롱폼 2,705편: id = ch_<videoId> · 실제 유튜브 주소 https://youtu.be/<videoId>
+    // 6개 채널 롱폼 5,648편: id = ch_<videoId> · 실제 유튜브 주소 https://youtu.be/<videoId>
     var full = window.JDRUM_CHANNELS_FULL || { channels: [] };
     var chans = full.channels || [];
     for (var c = 0; c < chans.length; c++) {
@@ -10515,12 +10571,16 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
     { key: 'boogie', name: '부기드럼채널', short: '부기드럼', handle: '@BoogieDrum', cat: 'cover' },
     { key: 'atthedrum', name: '앳더드럼채널', short: '앳더드럼', handle: '@atthedrum', cat: 'cover' },
     { key: 'seyougdrum', name: '세영드럼채널', short: '세영드럼', handle: '@seyougdrum', cat: 'cover' },
+    { key: 'alyeodrum', name: '알려드럼채널', short: '알려드럼', handle: '@DRUM-KOREA', cat: 'cover' },
+    { key: 'incheondrum', name: '인천쉬운드럼K뮤직', short: '인천쉬운드럼', handle: '@인천쉬운드럼', cat: 'easy' },
     { key: 'rladudaks', name: '드럼을부탁해 김영만', short: '드럼을부탁해', handle: '@rladudaks', cat: 'ccm' }
   ];
   var CH_BY_KEY = {};
   for (var _ci = 0; _ci < CH_DEF.length; _ci++) CH_BY_KEY[CH_DEF[_ci].key] = CH_DEF[_ci];
-  var COVER_CHANNELS = ['abcdrum', 'boogie', 'atthedrum', 'seyougdrum'];
-  var ALL_CHANNELS = ['abcdrum', 'boogie', 'atthedrum', 'seyougdrum', 'rladudaks'];
+  var COVER_CHANNELS = ['abcdrum', 'boogie', 'atthedrum', 'seyougdrum', 'alyeodrum'];
+  var EASY_CHANNELS = ['incheondrum'];
+  var CCM_CHANNELS = ['rladudaks'];
+  var ALL_CHANNELS = ['abcdrum', 'boogie', 'atthedrum', 'seyougdrum', 'alyeodrum', 'incheondrum', 'rladudaks'];
   var ABC_ITEMS = [];
   var CH_ITEMS = {};
   var FILTERED = [];
@@ -10559,7 +10619,7 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
         dur: parseInt(li.getAttribute('data-d'), 10) || 0
       });
     }
-    // 2) 4개 채널 롱폼 2,705편: channels-data.js (window.JDRUM_CHANNELS_FULL)
+    // 2) 6개 채널 롱폼 5,648편: channels-data.js (window.JDRUM_CHANNELS_FULL)
     CH_ITEMS = {};
     var full = window.JDRUM_CHANNELS_FULL || { channels: [] };
     var chans = full.channels || [];
@@ -10609,11 +10669,18 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
     return d ? (d.name + '(' + chCount(key) + '곡)') : key;
   }
 
+  function sumCount(keys) {
+    var t = 0;
+    for (var i = 0; i < keys.length; i++) t += chCount(keys[i]);
+    return t;
+  }
+
   function scopeInfo() {
     if (fAll.ch !== 'all') { var d = CH_BY_KEY[fAll.ch]; return { label: d ? d.name : fAll.ch, total: chCount(fAll.ch) }; }
-    if (fAll.cat === 'cover') return { label: '가요·팝·밴드', total: chCount('abcdrum') + chCount('boogie') + chCount('atthedrum') + chCount('seyougdrum') };
-    if (fAll.cat === 'ccm') return { label: 'CCM·찬양', total: chCount('rladudaks') };
-    return { label: '전체 채널', total: chCount('abcdrum') + chCount('boogie') + chCount('atthedrum') + chCount('seyougdrum') + chCount('rladudaks') };
+    if (fAll.cat === 'cover') return { label: '가요·팝·밴드', total: sumCount(COVER_CHANNELS) };
+    if (fAll.cat === 'easy') return { label: '쉬운 드럼·트로트', total: sumCount(EASY_CHANNELS) };
+    if (fAll.cat === 'ccm') return { label: 'CCM·찬양', total: sumCount(CCM_CHANNELS) };
+    return { label: '전체 채널', total: sumCount(ALL_CHANNELS) };
   }
 
   function computeFiltered() {
@@ -10622,7 +10689,8 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
     var keys;
     if (ch !== 'all') keys = [ch];
     else if (cat === 'cover') keys = COVER_CHANNELS;
-    else if (cat === 'ccm') keys = ['rladudaks'];
+    else if (cat === 'easy') keys = EASY_CHANNELS;
+    else if (cat === 'ccm') keys = CCM_CHANNELS;
     else keys = ALL_CHANNELS;
     var q = fAll.q;
     var out = [];
@@ -10750,20 +10818,20 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
     $('viewArcYt').hidden = !isYt;
     if (isYt) return;
 
-    // 2단계: 채널 선택 칩 (CCM·찬양은 자동 선택이라 숨김 · 가요·팝·밴드에서는 CCM 칩 숨김)
-    $('chChipsRow').hidden = (cat === 'ccm');
+    // 2단계: 채널 선택 칩 (한 채널뿐인 쉬운드럼·트로트 / CCM·찬양은 자동 선택이라 숨김 · 가요·팝·밴드에서는 다른 카테고리 칩 숨김)
+    $('chChipsRow').hidden = (cat === 'ccm' || cat === 'easy');
     var chips = document.querySelectorAll('#chChips .chip');
     for (var c = 0; c < chips.length; c++) {
       var ck = chips[c].getAttribute('data-ch');
       chips[c].setAttribute('aria-pressed', ck === ch ? 'true' : 'false');
-      if (ck === 'rladudaks') chips[c].hidden = (cat === 'cover');
+      if (ck === 'rladudaks' || ck === 'incheondrum') chips[c].hidden = (cat === 'cover');
     }
     // 전체 상태 상단: 채널별 곡 수 요약 (누르면 그 채널로 이동)
     $('chSummary').hidden = (ch !== 'all');
     var sums = document.querySelectorAll('#chSummary .chsumitem');
     for (var s = 0; s < sums.length; s++) {
       var sk = sums[s].getAttribute('data-chsum');
-      sums[s].hidden = (cat === 'cover' && sk === 'rladudaks');
+      sums[s].hidden = (cat === 'cover' && (sk === 'rladudaks' || sk === 'incheondrum'));
     }
     // 3단계: 권·장르는 ABC채널일 때만 + 추천 채보 카드
     var isAbc = (ch === 'abcdrum');
@@ -10789,8 +10857,9 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
 
   function setChannel(key) {
     if (key !== 'all' && !CH_BY_KEY[key]) key = 'all';
-    if (fAll.cat === 'cover' && key === 'rladudaks') return;
     if (fAll.cat === 'ccm') key = 'rladudaks';
+    else if (fAll.cat === 'easy') key = 'incheondrum';
+    else if (fAll.cat === 'cover' && key !== 'all' && COVER_CHANNELS.indexOf(key) === -1) return;
     if (key !== 'abcdrum') {
       fAll.vol = 'all'; fAll.g = 'all';
       resetChips('volChips', 'vol', 'all');
@@ -10802,9 +10871,9 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
   }
 
   function setCategory(cat) {
-    if (['all', 'cover', 'ccm', 'yt'].indexOf(cat) === -1) cat = 'all';
+    if (['all', 'cover', 'easy', 'ccm', 'yt'].indexOf(cat) === -1) cat = 'all';
     fAll.cat = cat;
-    fAll.ch = (cat === 'ccm') ? 'rladudaks' : 'all';
+    fAll.ch = (cat === 'ccm') ? 'rladudaks' : (cat === 'easy' ? 'incheondrum' : 'all');
     fAll.vol = 'all'; fAll.g = 'all';
     resetChips('volChips', 'vol', 'all');
     resetChips('genreChipsB', 'g', 'all');
@@ -10946,7 +11015,7 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
     var arc = [], rest = [];
     for (var i = 0; i < ids.length; i++) {
       var s = SONGINFO[ids[i]];
-      if (s.ch) continue; // 4개 채널 롱폼 2,705편은 연습 일지 선택지에서 제외 (ABC 643곡 + 오늘의 아카이브만)
+      if (s.ch) continue; // 6개 채널 롱폼 5,648편은 연습 일지 선택지에서 제외 (ABC 643곡 + 오늘의 아카이브만)
       if (s.added) arc.push(s); else rest.push(s);
     }
     function opts(list) {
@@ -11951,7 +12020,7 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
     });
     $('qArcClear').addEventListener('click', function () { qArc.value = ''; fArc.q = ''; this.hidden = true; applyArc(); qArc.focus(); });
 
-    // 통합 검색: 현재 범위(전체 3,348곡 / 채널 / 카테고리)에서 즉시 AND 필터
+    // 통합 검색: 현재 범위(전체 6,291곡 / 채널 / 카테고리)에서 즉시 AND 필터
     var qAll = $('qAll');
     qAll.addEventListener('input', function () {
       fAll.q = this.value; $('qAllClear').hidden = !this.value; applyAll();
@@ -12200,7 +12269,7 @@ window.JDRUM_LOCKED = {"4odee6N7Ze0": {"title": "Long Train Runnin' (Doobie Brot
     initTuner();
     applyArc();
     var c0 = ssGet('jdrum_cat');
-    setCategory((c0 === 'cover' || c0 === 'ccm' || c0 === 'yt') ? c0 : 'all');
+    setCategory((c0 === 'cover' || c0 === 'easy' || c0 === 'ccm' || c0 === 'yt') ? c0 : 'all');
 
     // 이전 화면(세션) 복원: 영역 → 연습실 탭
     var a0 = ssGet('jdrum_area');

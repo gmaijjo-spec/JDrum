@@ -1,7 +1,7 @@
 /* ============================================================
    JDrum — 앱 스크립트 (JDrum 연습실 + JDrum 아카이브 · 독립 PWA)
    [JDrum 연습실]  패드 연습 12종 · 리듬 연습 10종 · 필인 연습 14종 · 드럼 튜너 · 오늘의 아카이브 · 연습 기록
-   [JDrum 아카이브] 전체 채널 3,348곡(ABC 643 + 인기 채널 4곳 2,705) · 가요·팝·밴드 2,601 · CCM·찬양 747 · 내 유튜브
+   [JDrum 아카이브] 전체 채널 6,291곡(ABC 643 + 인기 채널 6곳 5,648) · 가요·팝·밴드 3,630 · 쉬운 드럼·트로트 1,914 · CCM·찬양 747 · 내 유튜브
    ⑥ 모든 곡·영상이 실제 <a href="https://youtu.be/{id}" target="_blank" rel="noopener"> — 한 번 누르면 유튜브로 바로 열린다
    ⑦ 풀스크린 악보 뷰어 모달(PDF ✓): scores/{id}.webp 페이지 이미지 · 100%/150% 확대 · 쪽 번호
    저장 키(localStorage): pst_<id> · ch_<videoId> · pad_<videoId> · pbpm_<id> · pmemo_<id> · plog_<ts> · my_yt_<ts>
@@ -1323,7 +1323,7 @@
     return (stick ? stick.offsetHeight : 0) + (nav ? nav.offsetHeight : 0);
   }
 
-  /* ─────────── 곡 정보 (ABC 643곡 + 오늘의 아카이브 + 4개 채널 롱폼 2,705편) ─────────── */
+  /* ─────────── 곡 정보 (ABC 643곡 + 오늘의 아카이브 + 6개 채널 롱폼 5,648편) ─────────── */
   var SONGINFO = {};
   function buildSongInfo() {
     var rows = document.querySelectorAll('#vlist .row');
@@ -1356,7 +1356,7 @@
         SONGINFO[s.id].added = !!SONGINFO[s.id].ad;
       }
     }
-    // 4개 채널 롱폼 2,705편: id = ch_<videoId> · 실제 유튜브 주소 https://youtu.be/<videoId>
+    // 6개 채널 롱폼 5,648편: id = ch_<videoId> · 실제 유튜브 주소 https://youtu.be/<videoId>
     var full = window.JDRUM_CHANNELS_FULL || { channels: [] };
     var chans = full.channels || [];
     for (var c = 0; c < chans.length; c++) {
@@ -1426,12 +1426,16 @@
     { key: 'boogie', name: '부기드럼채널', short: '부기드럼', handle: '@BoogieDrum', cat: 'cover' },
     { key: 'atthedrum', name: '앳더드럼채널', short: '앳더드럼', handle: '@atthedrum', cat: 'cover' },
     { key: 'seyougdrum', name: '세영드럼채널', short: '세영드럼', handle: '@seyougdrum', cat: 'cover' },
+    { key: 'alyeodrum', name: '알려드럼채널', short: '알려드럼', handle: '@DRUM-KOREA', cat: 'cover' },
+    { key: 'incheondrum', name: '인천쉬운드럼K뮤직', short: '인천쉬운드럼', handle: '@인천쉬운드럼', cat: 'easy' },
     { key: 'rladudaks', name: '드럼을부탁해 김영만', short: '드럼을부탁해', handle: '@rladudaks', cat: 'ccm' }
   ];
   var CH_BY_KEY = {};
   for (var _ci = 0; _ci < CH_DEF.length; _ci++) CH_BY_KEY[CH_DEF[_ci].key] = CH_DEF[_ci];
-  var COVER_CHANNELS = ['abcdrum', 'boogie', 'atthedrum', 'seyougdrum'];
-  var ALL_CHANNELS = ['abcdrum', 'boogie', 'atthedrum', 'seyougdrum', 'rladudaks'];
+  var COVER_CHANNELS = ['abcdrum', 'boogie', 'atthedrum', 'seyougdrum', 'alyeodrum'];
+  var EASY_CHANNELS = ['incheondrum'];
+  var CCM_CHANNELS = ['rladudaks'];
+  var ALL_CHANNELS = ['abcdrum', 'boogie', 'atthedrum', 'seyougdrum', 'alyeodrum', 'incheondrum', 'rladudaks'];
   var ABC_ITEMS = [];
   var CH_ITEMS = {};
   var FILTERED = [];
@@ -1470,7 +1474,7 @@
         dur: parseInt(li.getAttribute('data-d'), 10) || 0
       });
     }
-    // 2) 4개 채널 롱폼 2,705편: channels-data.js (window.JDRUM_CHANNELS_FULL)
+    // 2) 6개 채널 롱폼 5,648편: channels-data.js (window.JDRUM_CHANNELS_FULL)
     CH_ITEMS = {};
     var full = window.JDRUM_CHANNELS_FULL || { channels: [] };
     var chans = full.channels || [];
@@ -1520,11 +1524,18 @@
     return d ? (d.name + '(' + chCount(key) + '곡)') : key;
   }
 
+  function sumCount(keys) {
+    var t = 0;
+    for (var i = 0; i < keys.length; i++) t += chCount(keys[i]);
+    return t;
+  }
+
   function scopeInfo() {
     if (fAll.ch !== 'all') { var d = CH_BY_KEY[fAll.ch]; return { label: d ? d.name : fAll.ch, total: chCount(fAll.ch) }; }
-    if (fAll.cat === 'cover') return { label: '가요·팝·밴드', total: chCount('abcdrum') + chCount('boogie') + chCount('atthedrum') + chCount('seyougdrum') };
-    if (fAll.cat === 'ccm') return { label: 'CCM·찬양', total: chCount('rladudaks') };
-    return { label: '전체 채널', total: chCount('abcdrum') + chCount('boogie') + chCount('atthedrum') + chCount('seyougdrum') + chCount('rladudaks') };
+    if (fAll.cat === 'cover') return { label: '가요·팝·밴드', total: sumCount(COVER_CHANNELS) };
+    if (fAll.cat === 'easy') return { label: '쉬운 드럼·트로트', total: sumCount(EASY_CHANNELS) };
+    if (fAll.cat === 'ccm') return { label: 'CCM·찬양', total: sumCount(CCM_CHANNELS) };
+    return { label: '전체 채널', total: sumCount(ALL_CHANNELS) };
   }
 
   function computeFiltered() {
@@ -1533,7 +1544,8 @@
     var keys;
     if (ch !== 'all') keys = [ch];
     else if (cat === 'cover') keys = COVER_CHANNELS;
-    else if (cat === 'ccm') keys = ['rladudaks'];
+    else if (cat === 'easy') keys = EASY_CHANNELS;
+    else if (cat === 'ccm') keys = CCM_CHANNELS;
     else keys = ALL_CHANNELS;
     var q = fAll.q;
     var out = [];
@@ -1661,20 +1673,20 @@
     $('viewArcYt').hidden = !isYt;
     if (isYt) return;
 
-    // 2단계: 채널 선택 칩 (CCM·찬양은 자동 선택이라 숨김 · 가요·팝·밴드에서는 CCM 칩 숨김)
-    $('chChipsRow').hidden = (cat === 'ccm');
+    // 2단계: 채널 선택 칩 (한 채널뿐인 쉬운드럼·트로트 / CCM·찬양은 자동 선택이라 숨김 · 가요·팝·밴드에서는 다른 카테고리 칩 숨김)
+    $('chChipsRow').hidden = (cat === 'ccm' || cat === 'easy');
     var chips = document.querySelectorAll('#chChips .chip');
     for (var c = 0; c < chips.length; c++) {
       var ck = chips[c].getAttribute('data-ch');
       chips[c].setAttribute('aria-pressed', ck === ch ? 'true' : 'false');
-      if (ck === 'rladudaks') chips[c].hidden = (cat === 'cover');
+      if (ck === 'rladudaks' || ck === 'incheondrum') chips[c].hidden = (cat === 'cover');
     }
     // 전체 상태 상단: 채널별 곡 수 요약 (누르면 그 채널로 이동)
     $('chSummary').hidden = (ch !== 'all');
     var sums = document.querySelectorAll('#chSummary .chsumitem');
     for (var s = 0; s < sums.length; s++) {
       var sk = sums[s].getAttribute('data-chsum');
-      sums[s].hidden = (cat === 'cover' && sk === 'rladudaks');
+      sums[s].hidden = (cat === 'cover' && (sk === 'rladudaks' || sk === 'incheondrum'));
     }
     // 3단계: 권·장르는 ABC채널일 때만 + 추천 채보 카드
     var isAbc = (ch === 'abcdrum');
@@ -1700,8 +1712,9 @@
 
   function setChannel(key) {
     if (key !== 'all' && !CH_BY_KEY[key]) key = 'all';
-    if (fAll.cat === 'cover' && key === 'rladudaks') return;
     if (fAll.cat === 'ccm') key = 'rladudaks';
+    else if (fAll.cat === 'easy') key = 'incheondrum';
+    else if (fAll.cat === 'cover' && key !== 'all' && COVER_CHANNELS.indexOf(key) === -1) return;
     if (key !== 'abcdrum') {
       fAll.vol = 'all'; fAll.g = 'all';
       resetChips('volChips', 'vol', 'all');
@@ -1713,9 +1726,9 @@
   }
 
   function setCategory(cat) {
-    if (['all', 'cover', 'ccm', 'yt'].indexOf(cat) === -1) cat = 'all';
+    if (['all', 'cover', 'easy', 'ccm', 'yt'].indexOf(cat) === -1) cat = 'all';
     fAll.cat = cat;
-    fAll.ch = (cat === 'ccm') ? 'rladudaks' : 'all';
+    fAll.ch = (cat === 'ccm') ? 'rladudaks' : (cat === 'easy' ? 'incheondrum' : 'all');
     fAll.vol = 'all'; fAll.g = 'all';
     resetChips('volChips', 'vol', 'all');
     resetChips('genreChipsB', 'g', 'all');
@@ -1857,7 +1870,7 @@
     var arc = [], rest = [];
     for (var i = 0; i < ids.length; i++) {
       var s = SONGINFO[ids[i]];
-      if (s.ch) continue; // 4개 채널 롱폼 2,705편은 연습 일지 선택지에서 제외 (ABC 643곡 + 오늘의 아카이브만)
+      if (s.ch) continue; // 6개 채널 롱폼 5,648편은 연습 일지 선택지에서 제외 (ABC 643곡 + 오늘의 아카이브만)
       if (s.added) arc.push(s); else rest.push(s);
     }
     function opts(list) {
@@ -2862,7 +2875,7 @@
     });
     $('qArcClear').addEventListener('click', function () { qArc.value = ''; fArc.q = ''; this.hidden = true; applyArc(); qArc.focus(); });
 
-    // 통합 검색: 현재 범위(전체 3,348곡 / 채널 / 카테고리)에서 즉시 AND 필터
+    // 통합 검색: 현재 범위(전체 6,291곡 / 채널 / 카테고리)에서 즉시 AND 필터
     var qAll = $('qAll');
     qAll.addEventListener('input', function () {
       fAll.q = this.value; $('qAllClear').hidden = !this.value; applyAll();
@@ -3111,7 +3124,7 @@
     initTuner();
     applyArc();
     var c0 = ssGet('jdrum_cat');
-    setCategory((c0 === 'cover' || c0 === 'ccm' || c0 === 'yt') ? c0 : 'all');
+    setCategory((c0 === 'cover' || c0 === 'easy' || c0 === 'ccm' || c0 === 'yt') ? c0 : 'all');
 
     // 이전 화면(세션) 복원: 영역 → 연습실 탭
     var a0 = ssGet('jdrum_area');

@@ -5,7 +5,7 @@
 입력
   work/abcdrump-miniapp/songs.json                       (ABC채널 643곡 수집 목록, rank 1~643)
   work/abcdrump-miniapp/assets/songs-data.js             (오늘의 아카이브 원본 — 복사해서 씀)
-  work/abcdrump-miniapp/data/channels_full.json          (인기 채널 4곳 롱폼 2,705편)
+  work/abcdrump-miniapp/data/channels_full.json          (인기 채널 6곳 롱폼 5,648편)
   work/abcdrump-miniapp/data/pad_videos.json             (패드 연습 유튜브 196편)
   work/abcdrump-miniapp/assets/scores/*.webp             (채보 악보 이미지 — 복사해서 씀)
   work/jdrum-pwa/src/{template.html,app.css,app.js}      (화면 원본)
@@ -16,7 +16,7 @@
   work/jdrum-pwa/songs_backlog.json
 
 피클 미니앱과 다른 점(PWA)
-  · 링크 한도(서로 다른 a[href] 100개)가 없다 → 3,544곡 전부가 진짜 <a href="https://youtu.be/{id}" target="_blank" rel="noopener">.
+  · 링크 한도(서로 다른 a[href] 100개)가 없다 → 6,487곡·편 전부가 진짜 <a href="https://youtu.be/{id}" target="_blank" rel="noopener">.
   · prompt: 버튼·하단 시트 없음. 행 자체의 원탭 유튜브 열기 + 연습 상태(연습 중/완곡) + 채보 완료 곡의 PDF ✓ 악보 보기.
   · 유료 악보 구매 링크·구글 드라이브 PDF 다운로드 링크 없음.
   · 표기: 'JDrum · JDrum 연습실' (2027-01-01 브랜드 분리 — 드럼 관련은 JDrum만, '존스뮤직라이브카페'는 2층 라이브카페 전용). '다나존스' 금지. 개인 전화번호·이메일·키 없음.
@@ -861,31 +861,32 @@ LOCKED_IDS = [v for v in TRANSCRIBED if v not in PUBLIC_SAMPLE_IDS]
 
 
 
-# ── 인기 드럼 유튜브 채널 (2026-12-30 추가, 정재오 님 요청) ──
-#  · 공식 유튜브 채널 링크만 카드당 1개씩 총 4개 → 서로 다른 a[href] 93 + 4 = 97개 (≤ 99, 한도 100).
-#  · 개별 영상은 링크로 넣지 않고 최신 공개 영상 제목만 텍스트 목록으로 보여 준다.
+# ── 인기 드럼 유튜브 채널 (2026-12-30 추가, 정재오 님 요청 → 2027-01-01 6채널 5,648편으로 확장) ──
+#  · 2027-01-01: 알려드럼(1,029편) + 인천쉬운드럼K뮤직(1,914편) 롱폼만 추가 → 6채널 5,648편(쇼츠·라이브 제외, 재오 님 확정).
+#  · 공식 유튜브 채널 링크만 카드당 1개씩 총 6개 → 서로 다른 a[href] 4 + 6 = 10개 수준(한도 100 이하).
+#  · 개별 영상은 링크로 넣지 않고 50곡씩 행으로 그려 준다.
 #  · 유료 악보(noisearchive.co.kr, akbosharp.com 등) 이미지/PDF는 절대 넣지 않는다. (akbosharp 구매처 링크는 기존 그대로)
-#  · 가요·팝·밴드 커버 채널과 CCM·찬양 채널을 섞지 않고 카테고리(chgroup)로 나눈다.
-#  · 최신 영상 제목은 2026-12-30 YouTube oEmbed(원어 제목)로 확인한 값.
-CHANNEL_AS_OF = "2026-12-30"
+#  · 가요·팝·밴드 커버 / 쉬운 드럼·트로트 / CCM·찬양 채널을 섞지 않고 카테고리(chgroup)로 나눈다.
+CHANNEL_AS_OF = "2027-01-01"
 CHANNELS_FULL_JSON = SRC_MINI / "data" / "channels_full.json"
 OUT_CHANNELS_JS = WORK / "channels-data.js"
-CH_COUNTS_EXPECTED = {"boogie": 616, "atthedrum": 876, "seyougdrum": 466, "rladudaks": 747}
-CH_COUNTS_TOTAL = 2705
+CH_COUNTS_EXPECTED = {"boogie": 616, "atthedrum": 876, "seyougdrum": 466, "alyeodrum": 1029, "incheondrum": 1914, "rladudaks": 747}
+CH_COUNTS_TOTAL = 5648
 CH_ABC_COUNT = 643
-CH_ALL_TOTAL = CH_ABC_COUNT + CH_COUNTS_TOTAL          # 3,348곡
-CH_COVER_TOTAL = CH_ABC_COUNT + 616 + 876 + 466        # 2,601곡
+CH_ALL_TOTAL = CH_ABC_COUNT + CH_COUNTS_TOTAL          # 6,291곡
+CH_COVER_TOTAL = CH_ABC_COUNT + 616 + 876 + 466 + 1029 # 3,630곡
+CH_EASY_TOTAL = 1914                                   # 쉬운 드럼 · 트로트 (인천쉬운드럼K뮤직)
 CH_CCM_TOTAL = 747
-# 인기 드럼 유튜브 채널 (2026-12-30 추가, 정재오 님 요청 → 2026-12-30 3단계 계층으로 재정리)
-#  · 공식 유튜브 채널 링크만 4개(카드/채널 안내 블록당 1개) → 서로 다른 a[href] 98개 유지 (≤ 99, 한도 100).
-#  · 개별 영상 2,705편은 channels-data.js(window.JDRUM_CHANNELS_FULL)에서 JS가 행으로 그리고, 개별 <a href> 는 넣지 않는다.
+# 인기 드럼 유튜브 채널 (2026-12-30 추가, 정재오 님 요청 → 2026-12-30 3단계 계층으로 재정리 → 2027-01-01 6채널)
+#  · 공식 유튜브 채널 링크만 6개(카드/채널 안내 블록당 1개) → 서로 다른 a[href] 100개 이하 유지.
+#  · 개별 영상 5,648편은 channels-data.js(window.JDRUM_CHANNELS_FULL)에서 JS가 50곡씩 행으로 그리고, 개별 <a href> 는 넣지 않는다.
 #  · 유료 악보(noisearchive.co.kr, akbosharp.com 등) 이미지/PDF는 절대 넣지 않는다. (akbosharp 구매처 링크는 기존 그대로)
-#  · 가요·팝·밴드 커버 채널과 CCM·찬양 채널을 섞지 않고 카테고리로 나눈다.
+#  · 가요·팝·밴드 커버 / 쉬운 드럼·트로트 / CCM·찬양 채널을 섞지 않고 카테고리로 나눈다.
 CHANNEL_GROUPS = [
     {
         "key": "cover",
         "title": "가요 · 팝 · 밴드 커버",
-        "desc": "가요·팝·밴드를 드럼 커버와 레슨으로 올리는 채널 3곳이에요.",
+        "desc": "가요·팝·밴드를 드럼 커버와 레슨으로 올리는 채널 4곳이에요.",
         "channels": [
             {
                 "key": "boogie",
@@ -923,6 +924,37 @@ CHANNEL_GROUPS = [
                 "videos_n": "영상 528편",
                 "desc": "취미로 드럼을 치는 분들을 위해 쉽게 악보를 만들어 연주하는 채널이에요. 초보도 따라 칠 수 있는 [꿀잼드럼] 시리즈가 있어요.",
             },
+            {
+                "key": "alyeodrum",
+                "name": "알려드럼채널",
+                "chip": "알려드럼채널(1029곡)",
+                "short": "알려드럼",
+                "en": "DRUM-KOREA",
+                "handle": "@DRUM-KOREA",
+                "url": "https://www.youtube.com/channel/UCJPvv0hCRPskkLQwmi1AI2A",
+                "subs": "구독자 28.5만",
+                "videos_n": "영상 1,312편",
+                "desc": "드럼을 알려 주는 채널이에요. Hotel California·It's Tricky 같은 팝·록 명곡과 K-POP 드럼 커버, 교재별 레슨 영상을 꾸준히 올려요.",
+            },
+        ],
+    },
+    {
+        "key": "easy",
+        "title": "쉬운 드럼 · 트로트",
+        "desc": "악보 없이 쉽게 배우는 ‘쉬운드럼’ 교습과 트로트·성인가요 연주를 올리는 채널 1곳이에요.",
+        "channels": [
+            {
+                "key": "incheondrum",
+                "name": "인천쉬운드럼K뮤직",
+                "chip": "인천쉬운드럼(1914곡)",
+                "short": "인천쉬운드럼",
+                "en": "Incheon Easy Drum K Music",
+                "handle": "@인천쉬운드럼",
+                "url": "https://www.youtube.com/channel/UCpOhIYoCDb0PaehSU46h2hQ",
+                "subs": "구독자 8,830",
+                "videos_n": "영상 3,442편",
+                "desc": "인천 미추홀구의 드럼학원·드럼동호회 채널이에요. ‘쉬운드럼’ 교습법으로 중년 취미 드럼과 트로트·성인가요 연주, 동호회 공연 실황을 올려요.",
+            },
         ],
     },
     {
@@ -950,7 +982,7 @@ CHANNEL_GROUPS = [
 def load_channels_full():
     doc = json.loads(CHANNELS_FULL_JSON.read_text(encoding="utf-8"))
     chans = doc.get("channels") or []
-    assert len(chans) == 4, f"channels_full.json 채널 4곳 아님: {len(chans)}"
+    assert len(chans) == 6, f"channels_full.json 채널 6곳 아님: {len(chans)}"
     seen_ids = set()
     total = 0
     for ch in chans:
@@ -972,7 +1004,7 @@ def load_channels_full():
 
 
 def write_channels_js(chans):
-    """4개 채널 롱폼 전체 2,705편 → mini-apps/abcdrum-practice/channels-data.js (index.html과 분리)."""
+    """6개 채널 롱폼 전체 5,648편 → work/jdrum-pwa/channels-data.js (index.html과 분리)."""
     payload = {
         "updated_at": CHANNEL_AS_OF,
         "total": sum(len(c["videos"]) for c in chans),
@@ -1039,7 +1071,7 @@ def write_pad_data():
 
 
 def channel_chips_html(chans):
-    """2단계 · 채널 선택 칩 (전체 채널일 때 6개: 전체 + ABC + 4개 채널)."""
+    """2단계 · 채널 선택 칩 (전체일 때 8개: 전체 + ABC + 6개 채널)."""
     counts = {c["key"]: len(c["videos"]) for c in chans}
     out = [
         '          <button class="chip" type="button" data-ch="all" aria-pressed="true">전체</button>',
@@ -1068,7 +1100,7 @@ def channel_summary_html(chans):
 
 
 def channel_heads_html():
-    """선택한 채널(ABC 제외) 안내 블록 + 공식 유튜브 채널 열기 링크 1개 (4개 중 해당 채널만 표시)."""
+    """선택한 채널(ABC 제외) 안내 블록 + 공식 유튜브 채널 열기 링크 1개 (6개 중 해당 채널만 표시)."""
     out = []
     for g in CHANNEL_GROUPS:
         for c in g["channels"]:
@@ -1336,7 +1368,8 @@ def main():
     channel_summary = channel_summary_html(ch_full)
     channel_heads = channel_heads_html()
     flat_channels = [c for g in CHANNEL_GROUPS for c in g["channels"]]
-    assert len(flat_channels) == 4
+    assert len(flat_channels) == 6, len(flat_channels)
+    assert {c["key"] for c in flat_channels} == set(CH_COUNTS_EXPECTED), sorted(c["key"] for c in flat_channels)
 
     scores = {}
     for vid, tr in TRANSCRIBED.items():
@@ -1359,8 +1392,8 @@ def main():
     scores_json = json.dumps(scores, ensure_ascii=False)
     locked_json = json.dumps(locked, ensure_ascii=False)
 
-    ALL_TOTAL = len(all_songs) + CH_COUNTS_TOTAL + pad_total     # 643 + 2,705 + 196 = 3,544
-    assert ALL_TOTAL == 3544, ALL_TOTAL
+    ALL_TOTAL = len(all_songs) + CH_COUNTS_TOTAL + pad_total     # 643 + 5,648 + 196 = 6,487
+    assert ALL_TOTAL == 6487, ALL_TOTAL
 
     html_out = TEMPLATE.read_text(encoding="utf-8")
     for k, v in [
@@ -1378,6 +1411,7 @@ def main():
         ("{{CH_ALL_TOTAL}}", f"{CH_ALL_TOTAL:,}"),
         ("{{CH_COVER_TOTAL}}", f"{CH_COVER_TOTAL:,}"),
         ("{{CH_CCM_TOTAL}}", f"{CH_CCM_TOTAL:,}"),
+        ("{{CH_EASY_TOTAL}}", f"{CH_EASY_TOTAL:,}"),
         ("{{CH_ABC_COUNT}}", str(CH_ABC_COUNT)),
         ("{{CH_FULL_TOTAL}}", f"{CH_COUNTS_TOTAL:,}"),
         ("{{ALL_TOTAL}}", f"{ALL_TOTAL:,}"),
@@ -1437,7 +1471,7 @@ def main():
     assert '<script src="channels-data.js"></script>' in html_out and '<script src="pad-data.js"></script>' in html_out and '<script src="songs-data.js"></script>' in html_out
 
     ch_js_text = OUT_CHANNELS_JS.read_text(encoding="utf-8")
-    assert ch_js_text.count('"id":"') == CH_COUNTS_TOTAL == 2705, "channels-data.js 영상 수"
+    assert ch_js_text.count('"id":"') == CH_COUNTS_TOTAL == 5648, "channels-data.js 영상 수"
     pad_js_text = OUT_PAD_JS.read_text(encoding="utf-8")
     assert pad_js_text.count('"id":"') == PAD_VIDEOS_TOTAL == 196, "pad-data.js 영상 수"
     assert "youtu.be" not in pad_js_text and "http" not in pad_js_text, "pad-data.js에 주소 금지(앱이 videoId로 만든다)"
@@ -1486,14 +1520,14 @@ def main():
 
     assert html_out.count(FILL_BOOK_URL) == 1
     assert 'id="fillBook"' in html_out
-    assert CHANNEL_AS_OF and html_out.count('class="btn primary chlink"') == 4
-    assert html_out.count('href="https://www.youtube.com/channel/') == 4
+    assert CHANNEL_AS_OF and html_out.count('class="btn primary chlink"') == 6
+    assert html_out.count('href="https://www.youtube.com/channel/') == 6
     assert f'<a class="btn primary" id="padRefOpen" href="{PAD_REF_URL}" target="_blank" rel="noopener">' in html_out
     assert html_out.count("https://youtu.be/47adS7JIj4c") >= 1
     seg_cats = re.findall(r'<button class="segbtn" id="segCat[A-Za-z]+" type="button" role="tab" aria-selected="(?:true|false)" data-cat="([^"]+)"', html_out)
-    assert seg_cats == ["all", "cover", "ccm", "yt"], seg_cats
+    assert seg_cats == ["all", "cover", "easy", "ccm", "yt"], seg_cats
     ch_opts = re.findall(r'<button class="chip" type="button" data-ch="([^"]+)"', html_out)
-    assert ch_opts == ["all", "abcdrum", "boogie", "atthedrum", "seyougdrum", "rladudaks"], ch_opts
+    assert ch_opts == ["all", "abcdrum", "boogie", "atthedrum", "seyougdrum", "alyeodrum", "incheondrum", "rladudaks"], ch_opts
     tabs = re.findall(r'<button class="tab" type="button" role="tab" id="tabbtn-[^"]+" aria-selected="[^"]+" aria-controls="[^"]+" data-tab="([^"]+)"[^>]*>([^<]+)</button>', html_out)
     assert tabs == [("tabPad", "패드 연습"), ("tab1", "리듬 연습"), ("tabFill", "필인 연습"), ("tabTuner", "드럼 튜너"), ("tab2", "오늘의 아카이브"), ("tab3", "연습 기록")], tabs
     assert len(re.findall(r"key: 'pad_[a-z0-9_]+', pad: true, cat: '(sixteen|rudiment|accent)'", html_out)) == 12

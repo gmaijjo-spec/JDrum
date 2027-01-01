@@ -417,13 +417,21 @@ select.jinput{padding-right:34px}
 }
 .jdel .glyph{width:18px;height:18px}
 
-/* ── JDrum 아카이브: 1단계 큰 분류 4개 세그먼트 (한 줄) · 추천 채보 카드 ── */
+/* ── JDrum 아카이브: 1단계 큰 분류 5개 세그먼트 (한 줄) · 추천 채보 카드 ── */
 .segarc{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg4.segarc{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .seg4.segarc .segbtn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   min-height:52px;padding:4px 2px;min-width:0;border-radius:16px;
 }
+/* 2027-01-01 6채널: 큰 분류가 5개(전체·가요·팝·밴드·쉬운드럼·트로트·CCM·내 유튜브)로 늘어 한 칸을 줄였다 */
+.seg5.segarc{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.seg5.segarc .segbtn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:56px;padding:4px 1px;min-width:0;border-radius:14px;
+}
+.seg5.segarc .segname{font-size:clamp(10.5px,2.95vw,13px);line-height:1.18}
+.seg5.segarc .segcount{font-size:10.5px}
 .segname{font-size:clamp(11.5px,3.15vw,14px);font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
 .segcount{font-size:11px;font-weight:600;opacity:.75;margin-left:0;line-height:1.2;white-space:nowrap}
 .segbtn[aria-selected="true"] .segcount{opacity:.85}
@@ -433,6 +441,8 @@ select.jinput{padding-right:34px}
 .chchipsrow .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible;padding:0}
 .chchipsrow .chips .chip{justify-content:center;padding:0 6px;font-size:clamp(11.5px,3.15vw,13.5px);min-width:0;letter-spacing:-.01em}
 .chsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+/* 6채널(7칸)처럼 3의 배수+1로 끝나면 마지막 칸이 한 줄을 채워 좌우 균형을 맞춘다 */
+.chsumitem:last-child:nth-child(3n+1){grid-column:1 / -1}
 .chsumitem{
   appearance:none;-webkit-appearance:none;border:0;min-height:44px;border-radius:14px;
   background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--text);padding:0 12px;
@@ -776,6 +786,16 @@ a.mtitle{display:inline-block;color:var(--text);text-decoration:underline;text-d
 a.mtitle:active{opacity:.6}
 a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--faint)}
 .foot{margin:28px 4px 0;padding:14px 0 6px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--quiet);text-align:center;word-break:keep-all}
+
+/* ── 하이브리드 영상 코칭 안내 (2027-01-01 추가 — 하단 카드 · 회원 안내 모달) ── */
+.coach{margin-top:20px;border-radius:20px}
+.coachh{margin:0 0 8px;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--text)}
+.coachtag{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--green);color:var(--on-green);white-space:nowrap;line-height:1.3}
+.coachsteps{margin:0;padding:0 0 0 18px;font-size:13.5px;line-height:1.6;color:var(--text)}
+.coachsteps li{margin:2px 0}
+.coachsteps b{font-weight:700}
+.coachp{margin:8px 0 0;font-size:13.5px;line-height:1.55;color:var(--text)}
+.coachbox .mgp + .mgp{margin-top:4px}
 .svcredit{margin:0;font-size:12px;color:var(--quiet);text-align:center;line-height:1.45}
 
 /* [jdrum-actions] 자동 채보 상자 — PDF 요청 시트 안, 토큰을 저장한 기기에서만 표시 */

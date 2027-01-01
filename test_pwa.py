@@ -53,7 +53,7 @@ def main():
 
         # 1) 홈(패드 연습 탭)
         check("title JDrum", "JDrum" in pg.title(), pg.title())
-        check("헤더 3,544곡", "3,544곡" in pg.inner_text("header.top"), pg.inner_text("header.top").replace("\n", " | "))
+        check("헤더 6,487편", "6,487편" in pg.inner_text("header.top"), pg.inner_text("header.top").replace("\n", " | "))
         check("표기 JDrum 연습실", "JDrum 연습실" in pg.inner_text("body"))
         body_txt = pg.inner_text("body")
         check("본문에 '피클' 0회", "피클" not in body_txt)
@@ -131,14 +131,14 @@ def main():
         pg.evaluate("document.querySelector('.area[data-area=\"archive\"]').click()")
         pg.wait_for_timeout(400)
         segs = pg.evaluate("Array.from(document.querySelectorAll('.segarc .segbtn')).map(b=>b.innerText.replace(/\\n/g,' ').trim())")
-        check("1단계 세그먼트 4개", len(segs) == 4 and "3,348곡" in segs[0] and "2,601곡" in segs[1] and "747곡" in segs[2], segs)
+        check("1단계 세그먼트 5개 (6,291 / 3,630 / 1,914 / 747)", len(segs) == 5 and "6,291곡" in segs[0] and "3,630곡" in segs[1] and "1,914곡" in segs[2] and "747곡" in segs[3] and "내 유튜브" in segs[4], segs)
         first_rows = pg.evaluate("""() => Array.from(document.querySelectorAll('#pageList .row')).slice(0,3).map(r=>{const a=r.querySelector('a.hit');return {id:r.getAttribute('data-id'),href:a?a.getAttribute('href'):'',tgt:a?a.getAttribute('target'):'',rel:a?a.getAttribute('rel'):''};})""")
         check("전체 채널 첫 행 직링크", len(first_rows) == 3 and all(r["href"] == "https://youtu.be/" + r["id"] and r["tgt"] == "_blank" and r["rel"] == "noopener" for r in first_rows), first_rows)
         pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_archive.png"), full_page=False)
 
-        # 채널 칩 6개 → 부기드럼 선택
+        # 채널 칩 8개 → 부기드럼 선택
         chips = pg.evaluate("Array.from(document.querySelectorAll('#chChips .chip')).map(b=>b.textContent.trim())")
-        check("2단계 채널 칩 6개", chips == ["전체", "ABC채널(643곡)", "부기드럼채널(616곡)", "앳더드럼채널(876곡)", "세영드럼채널(466곡)", "CCM·드럼을부탁해(747곡)"], chips)
+        check("2단계 채널 칩 8개 (6채널)", chips == ["전체", "ABC채널(643곡)", "부기드럼채널(616곡)", "앳더드럼채널(876곡)", "세영드럼채널(466곡)", "알려드럼채널(1029곡)", "인천쉬운드럼(1914곡)", "CCM·드럼을부탁해(747곡)"], chips)
         pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"boogie\"]').click()")
         pg.wait_for_timeout(400)
         boogie = pg.evaluate("""() => {
@@ -171,12 +171,12 @@ def main():
         ch_req_all = pg.evaluate("() => ({req:document.querySelectorAll('#pageList .row.chrow .chip.pdf.req').length, on:document.querySelectorAll('#pageList .row.chrow .chip.pdf.on').length})")
         check("부기드럼 616편 PDF 요청 버튼 616개", ch_req_all["req"] == 616 and ch_req_all["on"] == 0, ch_req_all)
 
-        # 다른 3채널 편수
-        for key, name, n in [("atthedrum", "앳더드럼채널", 876), ("seyougdrum", "세영드럼채널", 466), ("rladudaks", "CCM·드럼을부탁해", 747)]:
+        # 다른 5채널 편수 (신규 알려드럼 1,029 · 인천쉬운드럼K뮤직 1,914 포함)
+        for key, name, n in [("atthedrum", "앳더드럼채널", 876), ("seyougdrum", "세영드럼채널", 466), ("alyeodrum", "알려드럼채널", 1029), ("incheondrum", "인천쉬운드럼K뮤직", 1914), ("rladudaks", "CCM·드럼을부탁해", 747)]:
             pg.evaluate(f"document.querySelector('#chChips .chip[data-ch=\"{key}\"]').click()")
             pg.wait_for_timeout(300)
             c = pg.evaluate("document.getElementById('allCount').textContent")
-            check(f"{name} {n}곡 로드", f"{n}곡 중" in c, c)
+            check(f"{name} {n}곡 로드", f"{n:,}곡 중" in c, c)
         pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"all\"]').click()")
         pg.wait_for_timeout(300)
 
@@ -206,6 +206,7 @@ def main():
         mg = pg.evaluate("""() => { const g=document.getElementById('memberGate'); return {open: !g.hidden, title: document.getElementById('mgTitle').textContent, meta: document.getElementById('mgMeta').textContent, imgs: g.querySelectorAll('img').length, txt: g.innerText, links: Array.from(g.querySelectorAll('a')).map(a=>a.getAttribute('href')), svHidden: document.getElementById('scoreViewer').hidden}; }""")
         check("추천 채보 카드 → 레슨·회원 전용 안내 모달(악보 이미지 0)", mg["open"] and mg["svHidden"] and mg["imgs"] == 0 and mg["title"].startswith("Long Train Runnin'") and "A4 5쪽" in mg["meta"], mg)
         check("안내 문구 · 레슨회원/악보회원 두 그룹 · 문의 링크", all(k in mg["txt"] for k in ("전체 PAS 표준 채보 악보(80곡·338쪽)", "JDrum 연습실 레슨·수강 회원 전용", "레슨회원", "무료 사용", "악보회원", "계좌이체", "가입·입금 계좌 안내: JDrum 연습실 문의", "JDrum 연습실 안내", "오리지널 연습 교재·레슨 문의")) and "존스뮤직" not in mg["txt"] and len(mg["links"]) >= 1 and all(u == "https://www.spacecloud.kr/space/83678" for u in mg["links"]), mg["links"])
+        check("회원 안내 모달에 🎥 하이브리드 영상 코칭 안내", all(k in mg["txt"] for k in ("🎥 하이브리드 영상 코칭 (준비 중 · 상담 가능)", "정면·측면 30~60초 연습 영상", "어깨·팔꿈치·손목 높이", "허리 자세", "좌우 스트로크 대칭", "템포 흔들림", "JDrum 선생님 1분 핵심 피드백", "건별 / 월정액", "JDrum 연습실 문의")) and "다나존스" not in mg["txt"] and not re.search(r"\d{2,}[-\s]\d{2,}[-\s]\d{2,}", mg["txt"]), mg["txt"][-200:])
         check("계좌번호 노출 0 (안내 문구만)", not re.search(r"\d{2,}[-\s]\d{2,}[-\s]\d{2,}", mg["txt"]), mg["txt"][:60])
         pg.screenshot(path=str(HERE / "verify_locked.png"), full_page=False)
         pg.evaluate("document.getElementById('mgClose').click()")
@@ -225,7 +226,7 @@ def main():
         pg.fill("#qAll", "")
         pg.wait_for_timeout(200)
 
-        # 3-2) 통합 검색: 띄어쓰기 무시 · 부분 입력(멈추) · 낱말 AND · 전체 채널 3,348곡
+        # 3-2) 통합 검색: 띄어쓰기 무시 · 부분 입력(멈추) · 낱말 AND · 전체 채널 6,291곡
         pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"all\"]').click()")
         pg.wait_for_timeout(300)
 
@@ -237,24 +238,24 @@ def main():
             return pg.evaluate("""() => Array.from(document.querySelectorAll('#pageList .row')).map(r => ({id: r.getAttribute('data-id'), title: r.querySelector('.stitle') ? r.querySelector('.stitle').textContent : '', pdf: r.querySelector('.chip.pdf') ? r.querySelector('.chip.pdf').textContent.trim() : '', on: !!r.querySelector('.chip.pdf.on'), smp: !!r.querySelector('.chip.pdf.on.smp'), lock: !!r.querySelector('.chip.pdf.lock'), req: !!r.querySelector('.chip.pdf.req')}))""")
 
         r1 = search_all("멈추지말아요")
-        check("검색 '멈추지말아요'(띄어쓰기 없음) → 98AsWOh-Nug 1건", len(r1) == 1 and r1[0]["id"] == "98AsWOh-Nug" and "멈추지 말아요" in r1[0]["title"], r1)
+        check("검색 '멈추지말아요'(띄어쓰기 없음) → 4건 (ABC 1 + 인천쉬운드럼 3) · 첫 행 98AsWOh-Nug", len(r1) == 4 and r1[0]["id"] == "98AsWOh-Nug" and "멈추지 말아요" in r1[0]["title"] and {x["id"] for x in r1[1:]} == {"ch_QF99XSVhfuE", "ch_HfpwyaLWxi0", "ch_Bc6PVz605YY"}, r1)
         cnt1 = pg.inner_text("#allCount")
-        check("검색 결과 수 표시 3,348곡 중 1곡", "3,348곡 중 1곡 보기" in cnt1 and "멈추지말아요" in cnt1, cnt1)
-        check("검수 완료 98AsWOh-Nug 행에 🔒 레슨·회원 전용 배지", len(r1) == 1 and not r1[0]["on"] and not r1[0]["req"] and re.sub(r"\s+", "", r1[0]["pdf"]) == "🔒레슨·회원전용" and r1[0]["lock"], r1)
+        check("검색 결과 수 표시 6,291곡 중 4곡", "6,291곡 중 4곡 보기" in cnt1 and "멈추지말아요" in cnt1, cnt1)
+        check("검수 완료 98AsWOh-Nug 행에 🔒 레슨·회원 전용 배지", r1[0]["id"] == "98AsWOh-Nug" and not r1[0]["on"] and not r1[0]["req"] and re.sub(r"\s+", "", r1[0]["pdf"]) == "🔒레슨·회원전용" and r1[0]["lock"], r1[0])
         pg.evaluate("document.querySelector('#pageList .row').scrollIntoView({block:'center'})")
         pg.wait_for_timeout(250)
         pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_search.png"), full_page=False)
 
         r1e = search_all("멈추지말아요", enter=True)
-        check("검색 Enter 조회도 같이 98AsWOh-Nug 1건", len(r1e) == 1 and r1e[0]["id"] == "98AsWOh-Nug", r1e)
+        check("검색 Enter 조회도 같이 98AsWOh-Nug 첫 행 4건", len(r1e) == 4 and r1e[0]["id"] == "98AsWOh-Nug", r1e)
         r2 = search_all("멈추지 말아요")
-        check("검색 '멈추지 말아요'(공백 있음) → 98AsWOh-Nug 1건", len(r2) == 1 and r2[0]["id"] == "98AsWOh-Nug", r2)
+        check("검색 '멈추지 말아요'(공백 있음) → 첫 행 98AsWOh-Nug 4건", len(r2) == 4 and r2[0]["id"] == "98AsWOh-Nug", r2)
         r3 = search_all("멈추")
-        check("검색 '멈추' → 멈추로 시작하는 곡 둘 다", len(r3) == 2 and {x["id"] for x in r3} == {"98AsWOh-Nug", "8pxr-qce13U"}, r3)
+        check("검색 '멈추' → 멈추로 시작하는 곡 둘 + 인천쉬운드럼 4편", len(r3) == 6 and {x["id"] for x in r3} == {"98AsWOh-Nug", "8pxr-qce13U", "ch_EvC02Ja5cvA", "ch_QF99XSVhfuE", "ch_HfpwyaLWxi0", "ch_Bc6PVz605YY"}, r3)
         cnt3 = pg.inner_text("#allCount")
-        check("검색 '멈추' 결과 수 3,348곡 중 2곡", "3,348곡 중 2곡 보기" in cnt3, cnt3)
+        check("검색 '멈추' 결과 수 6,291곡 중 6곡", "6,291곡 중 6곡 보기" in cnt3, cnt3)
         r4 = search_all("무당 멈추지")
-        check("검색 '무당 멈추지'(낱말 AND) → 98AsWOh-Nug 1건", len(r4) == 1 and r4[0]["id"] == "98AsWOh-Nug", r4)
+        check("검색 '무당 멈추지'(낱말 AND) → 첫 행 98AsWOh-Nug 4건", len(r4) == 4 and r4[0]["id"] == "98AsWOh-Nug", r4)
 
         # 3-2b) 검수 완료 98AsWOh-Nug(멈추지 말아요) 🔒 레슨·회원 전용 → 악보 이미지 없는 회원 안내 모달 (맛보기 3곡 밖)
         search_all("멈추지말아요")
@@ -269,6 +270,7 @@ def main():
         r_ccm = search_all("빛으로비추시네")
         r_ccm_hit = [x for x in r_ccm if x["id"] == "ch_Ra_uCzyNRfE"]
         check("검색 '빛으로비추시네' → ch_Ra_uCzyNRfE 1건 · 🔒 레슨·회원 전용 배지", len(r_ccm_hit) == 1 and r_ccm_hit[0]["lock"] and not r_ccm_hit[0]["on"] and re.sub(r"\s+", "", r_ccm_hit[0]["pdf"]) == "🔒레슨·회원전용" and "만나워십" in r_ccm_hit[0]["title"] and all(x["lock"] for x in r_ccm if x["id"] == "ch_Ra_uCzyNRfE"), r_ccm)
+        check("같은 검색에 알려드럼 신규 2편도 함께 (총 3건)", len(r_ccm) == 3 and {x["id"] for x in r_ccm} == {"ch_Ra_uCzyNRfE", "ch_9Wejt_qEvzc", "ch_wsVrlHCbUUM"}, r_ccm)
         pg.evaluate("document.querySelector('#pageList .row[data-id=\"ch_Ra_uCzyNRfE\"] .chip.pdf.lock').click()")
         pg.wait_for_timeout(500)
         svc = pg.evaluate("""() => { const sv=document.getElementById('scoreViewer'); const g=document.getElementById('memberGate'); return {open: !g.hidden, svOpen: !sv.hidden, svImgs: sv.querySelectorAll('img').length, title: document.getElementById('mgTitle').textContent, meta: document.getElementById('mgMeta').textContent}; }""")
@@ -286,6 +288,33 @@ def main():
         check("Endless 🔒 레슨·회원 전용 안내 모달 (A4 4쪽 · 이미지 0)", sve["open"] and not sve["svOpen"] and sve["svImgs"] == 0 and sve["title"] == "Endless" and "A4 4쪽" in sve["meta"], sve)
         pg.evaluate("document.getElementById('mgClose').click()")
         pg.wait_for_timeout(200)
+
+        # 3-2e) 2027-01-01 신규: 알려드럼 · 인천쉬운드럼K뮤직 6채널 · 쉬운 드럼·트로트 카테고리 · 🎥 하이브리드 영상 코칭 안내
+        full = pg.evaluate("() => { const f=window.JDRUM_CHANNELS_FULL||{}; return {total:f.total, n:(f.channels||[]).length, keys:(f.channels||[]).map(c=>c.key+':'+c.videos.length+':'+c.category), upd:f.updated_at, ids:(f.channels||[]).reduce((a,c)=>a+c.videos.length,0)}; }")
+        check("channels-data.js 6채널 5,648편 (알려드럼 1,029 · 인천쉬운드럼 1,914)", full["total"] == 5648 and full["n"] == 6 and full["ids"] == 5648 and full["upd"] == "2027-01-01" and "alyeodrum:1029:cover" in full["keys"] and "incheondrum:1914:easy" in full["keys"], full)
+        pg.fill("#qAll", "")
+        pg.wait_for_timeout(200)
+        pg.evaluate("document.querySelector('#segCatEasy').click()")
+        pg.wait_for_timeout(400)
+        easy = pg.evaluate("""() => ({cls: document.getElementById('allCount').textContent, n: document.querySelectorAll('#pageList .row').length, chipsHidden: document.getElementById('chChipsRow').hidden, head: Array.from(document.querySelectorAll('#chChannelHeads .chheadblock')).filter(h=>!h.hidden).map(h=>h.innerText), link: Array.from(document.querySelectorAll('#chChannelHeads .chheadblock')).filter(h=>!h.hidden).map(h=>{const a=h.querySelector('a.chlink');return a?a.getAttribute('href'):'';}), first: document.querySelector('#pageList .row a.hit') ? document.querySelector('#pageList .row a.hit').getAttribute('href') : '', ov: document.documentElement.scrollWidth - document.documentElement.clientWidth})""")
+        check("쉬운 드럼·트로트 카테고리 → 인천쉬운드럼K뮤직 1,914곡 · 채널 칩 숨김 · 채널 안내", "1,914곡 중 1,914곡 보기" in easy["cls"] and easy["n"] == 50 and easy["chipsHidden"] and len(easy["head"]) == 1 and "인천쉬운드럼K뮤직" in easy["head"][0] and "@인천쉬운드럼" in easy["head"][0] and "쉬운 드럼 · 트로트" in easy["head"][0] and easy["link"] == ["https://www.youtube.com/channel/UCpOhIYoCDb0PaehSU46h2hQ"] and re.match(r"^https://youtu\.be/[A-Za-z0-9_-]{11}$", easy["first"]) is not None and easy["ov"] <= 0, easy)
+        pg.evaluate("document.querySelector('#segCatCover').click()")
+        pg.wait_for_timeout(400)
+        cov = pg.evaluate("() => ({cls: document.getElementById('allCount').textContent, chips: Array.from(document.querySelectorAll('#chChips .chip')).filter(b=>!b.hidden).map(b=>b.textContent.trim()), sums: Array.from(document.querySelectorAll('#chSummary .chsumitem')).filter(b=>!b.hidden).map(b=>b.getAttribute('data-chsum'))})")
+        check("가요·팝·밴드 3,630곡 (알려드럼 포함 · 인천쉬운드럼·CCM 칩 숨김)", "3,630곡 중 3,630곡 보기" in cov["cls"] and cov["chips"] == ["전체", "ABC채널(643곡)", "부기드럼채널(616곡)", "앳더드럼채널(876곡)", "세영드럼채널(466곡)", "알려드럼채널(1029곡)"] and cov["sums"] == ["abcdrum", "boogie", "atthedrum", "seyougdrum", "alyeodrum"], cov)
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"alyeodrum\"]').click()")
+        pg.wait_for_timeout(350)
+        aly = pg.evaluate("() => ({cls: document.getElementById('allCount').textContent, head: (()=>{const h=Array.from(document.querySelectorAll('#chChannelHeads .chheadblock')).filter(x=>!x.hidden)[0]; return h?h.innerText.replace(/\\n/g,' | '):'';})(), ov: document.documentElement.scrollWidth - document.documentElement.clientWidth})")
+        check("알려드럼채널 1,029곡 · 채널 안내(@DRUM-KOREA)", "1,029곡 중 1,029곡 보기" in aly["cls"] and "알려드럼채널" in aly["head"] and "@DRUM-KOREA" in aly["head"] and "구독자 28.5만" in aly["head"] and aly["ov"] <= 0, aly)
+        pg.evaluate("document.querySelector('#segCatAll').click()")
+        pg.wait_for_timeout(350)
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"all\"]').click()")
+        pg.wait_for_timeout(300)
+        coach = pg.inner_text("#coachCard")
+        check("하단 안내 카드 🎥 하이브리드 영상 코칭 (준비 중 · 상담 가능)", all(k in coach for k in ("🎥 하이브리드 영상 코칭", "준비 중 · 상담 가능", "영상 제출", "정면·측면 30~60초 연습 영상", "AI 1차 분석", "어깨·팔꿈치·손목 높이", "허리 자세", "좌우 스트로크 대칭", "템포 흔들림", "JDrum 선생님 1분 핵심 피드백", "이용 형태", "건별 / 월정액", "JDrum 연습실")) and "다나존스" not in coach and "존스뮤직" not in coach and not re.search(r"\d{2,}[-\s]\d{2,}[-\s]\d{2,}", coach), coach.replace("\n", " | ")[:160])
+        pg.evaluate("document.getElementById('coachCard').scrollIntoView({block:'center'})")
+        pg.wait_for_timeout(250)
+        pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_coach.png"), full_page=False)
 
         # 3-3) 회색 PDF 버튼 → 요청 문구 즉시 복사 + 하단 시트 (미채보 곡 8pxr-qce13U 바람아 멈추어다오)
         search_all("바람아 멈추어다오")

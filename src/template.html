@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#111111">
-<meta name="description" content="JDrum — 드럼 패드·리듬·필인 연습, 드럼 튜너, 3,544곡 유튜브 바로 열기 아카이브 · JDrum 연습실">
+<meta name="description" content="JDrum — 드럼 패드·리듬·필인 연습, 드럼 튜너, 6,487편 유튜브 바로 열기 아카이브 · JDrum 연습실">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -39,7 +39,7 @@
 <div class="app">
   <header class="top">
     <h1>JDrum</h1>
-    <p class="sub">드럼 연습실과 {{ALL_TOTAL}}곡 아카이브 · JDrum 연습실</p>
+    <p class="sub">드럼 연습실과 {{ALL_TOTAL}}편 아카이브 · JDrum 연습실</p>
   </header>
 
   <!-- ───────── 2개 메인 영역: JDrum 연습실 / JDrum 아카이브 ───────── -->
@@ -320,13 +320,16 @@
 
   <!-- ═══════════ 영역 2: JDrum 아카이브 ═══════════ -->
   <section id="areaArchive" role="tabpanel" aria-labelledby="areabtn-archive" hidden>
-    <!-- 1단계 · 큰 분류 (4개 세그먼트, 한 줄) -->
-    <div class="seg seg4 segarc" role="tablist" aria-label="아카이브 큰 분류">
+    <!-- 1단계 · 큰 분류 (5개 세그먼트, 한 줄) -->
+    <div class="seg segarc seg5" role="tablist" aria-label="아카이브 큰 분류">
       <button class="segbtn" id="segCatAll" type="button" role="tab" aria-selected="true" data-cat="all" aria-controls="archBody">
         <span class="segname">전체 채널</span><span class="segcount">{{CH_ALL_TOTAL}}곡</span>
       </button>
       <button class="segbtn" id="segCatCover" type="button" role="tab" aria-selected="false" data-cat="cover" aria-controls="archBody" tabindex="-1">
-        <span class="segname">가요·팝·밴드</span><span class="segcount">{{CH_COVER_TOTAL}}곡</span>
+        <span class="segname">가요·팝<br>밴드</span><span class="segcount">{{CH_COVER_TOTAL}}곡</span>
+      </button>
+      <button class="segbtn" id="segCatEasy" type="button" role="tab" aria-selected="false" data-cat="easy" aria-controls="archBody" tabindex="-1">
+        <span class="segname">쉬운드럼<br>트로트</span><span class="segcount">{{CH_EASY_TOTAL}}곡</span>
       </button>
       <button class="segbtn" id="segCatCcm" type="button" role="tab" aria-selected="false" data-cat="ccm" aria-controls="archBody" tabindex="-1">
         <span class="segname">CCM·찬양</span><span class="segcount">{{CH_CCM_TOTAL}}곡</span>
@@ -337,7 +340,7 @@
     </div>
 
     <div id="archBody">
-      <!-- 2단계 · 채널 선택 칩 (1단계에 따라 동적으로: 전체=6개 / 가요·팝·밴드=5개 / CCM·찬양=자동 선택·숨김) -->
+      <!-- 2단계 · 채널 선택 칩 (1단계에 따라 동적으로: 전체=8개 / 가요·팝·밴드=6개 / 쉬운드럼·트로트·CCM·찬양=자동 선택·숨김) -->
       <div class="frow chchipsrow" id="chChipsRow">
         <span class="flab">채널</span>
         <div class="chips" id="chChips" role="group" aria-label="채널 고르기">
@@ -379,7 +382,7 @@
         </div>
       </div>
 
-      <!-- 선택한 채널(ABC 제외) 안내 + 공식 유튜브 채널 열기 링크 1개 (4개 중 해당 채널 것만 표시) -->
+      <!-- 선택한 채널(ABC 제외) 안내 + 공식 유튜브 채널 열기 링크 1개 (6개 중 해당 채널 것만 표시) -->
       <div class="chheads" id="chChannelHeads">
 {{CHANNEL_HEADS}}
       </div>
@@ -454,7 +457,18 @@
       <p class="legend">영상 제목을 누르면 유튜브로 바로 열려요. 왼쪽 그림은 영상 번호를 보여 주는 기본 미리보기예요.</p>
     </div>
   </section>
-  <footer class="foot">JDrum · JDrum 연습실 · 유튜브 {{ALL_TOTAL}}곡 연결 (채널 {{CH_ALL_TOTAL}}곡 + 패드 연습 {{PAD_TOTAL}}편)</footer>
+  <!-- ───────── 하이브리드 영상 코칭 안내 (2027-01-01 추가 · 준비 중 · 상담 가능) ───────── -->
+  <section class="card coach" id="coachCard" aria-labelledby="coachTitle">
+    <h2 class="coachh" id="coachTitle">🎥 하이브리드 영상 코칭 <span class="coachtag">준비 중 · 상담 가능</span></h2>
+    <ol class="coachsteps">
+      <li><b>영상 제출</b> — 정면·측면 30~60초 연습 영상</li>
+      <li><b>AI 1차 분석</b> — 어깨·팔꿈치·손목 높이, 허리 자세, 좌우 스트로크 대칭, 템포 흔들림</li>
+      <li><b>JDrum 선생님 1분 핵심 피드백</b></li>
+    </ol>
+    <p class="coachp"><b>이용 형태</b> 건별 / 월정액 · 상세 요금·접수는 <b>JDrum 연습실</b> 문의</p>
+  </section>
+
+  <footer class="foot">JDrum · JDrum 연습실 · 유튜브 {{ALL_TOTAL}}편 연결 (채널 {{CH_ALL_TOTAL}}곡 + 패드 연습 {{PAD_TOTAL}}편)</footer>
 </div>
 
 <!-- ───────── 풀스크린 악보 뷰어 모달 (PDF ✓ → 앱 안에서 바로 보기) ───────── -->
@@ -505,6 +519,12 @@
         <h3 class="mgh"><span class="mgtag alt">악보회원</span></h3>
         <p class="mgp"><b>계좌이체</b> 후 전체 악보 이용 가능</p>
         <p class="mgp mgq">가입·입금 계좌 안내: JDrum 연습실 문의</p>
+      </div>
+      <div class="mgbox coachbox">
+        <h3 class="mgh"><span class="mgtag alt">영상 코칭</span></h3>
+        <p class="mgp"><b>🎥 하이브리드 영상 코칭 (준비 중 · 상담 가능)</b></p>
+        <p class="mgp">정면·측면 30~60초 연습 영상 제출 → AI 1차 분석(어깨·팔꿈치·손목 높이, 허리 자세, 좌우 스트로크 대칭, 템포 흔들림) → JDrum 선생님 1분 핵심 피드백</p>
+        <p class="mgp mgq">이용 형태: 건별 / 월정액 · 상세 요금·접수는 JDrum 연습실 문의</p>
       </div>
       <a class="btn primary mglink" href="https://www.spacecloud.kr/space/83678" target="_blank" rel="noopener">JDrum 연습실 안내 열기</a>
       <p class="mgfoot">이 곡의 PAS 표준 채보 악보는 레슨·회원 전용입니다. 맛보기 3곡은 ‘무료 맛보기’ 배지에서 바로 열어 볼 수 있어요.</p>
