@@ -725,6 +725,53 @@ TRANSCRIBED = {
         "prefix": "scores/AWvRXjD9w3s",
     },
 
+    # ── 매일 5곡 전곡 채보 9회차 (#62~#66, 2027-01-01 14:00 → 뮤즈 자동 채보 검수·유튜브 인쇄 악보 1:1 대조 v2.0 재채보) ──
+    # #62 · 뮤즈 자동 채보(88마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 ♩98 · 88마디 · In 1~8 스파스 카운트인 · A 9~24 · C 25~32 · A′ 33~40 · C′ 41~48 · 간주 49~56(Ride) · D 57~68 · C″ 69~76 · C''' 77~84(Ride) · Out/Fine 85~88)
+    "lwVZt5xCkCs": {
+        "title": "As Long as You Love Me",
+        "artist": "Backstreet Boys",
+        "pdf": "documents/drum-standard/채보_AsLongAsYouLoveMe_lwVZt5xCkCs_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 88마디 · 10섹션 · 4마디 1줄 · ♩ = 98 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/lwVZt5xCkCs",
+    },
+    # #63 · 뮤즈 자동 채보(123마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 ♩149 · 87마디 · In 1~10(Ride) · A 11~28 · B 29~44 · Break 45~46 · C 47~55 · 간주 56~63(Ride) · 계속 64~71 · C′ 72~83 · Out 84~86(3연음) · Fine 87)
+    "VEy7fFeJFRk": {
+        "title": "나는 너 좋아",
+        "artist": "조용필",
+        "pdf": "documents/drum-standard/채보_나는너좋아_VEy7fFeJFRk_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 87마디 · 10섹션 · 4마디 1줄 · ♩ = 149 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/VEy7fFeJFRk",
+    },
+    # #64 · 뮤즈 자동 채보(112마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 ♩125 · 64마디 · In 1~8(Ride) · A 9~16 · C 17~24 · A′ 25~32 · C′ 33~40 · 계속 41~48 · 간주 45~52(Ride) · C′ 53~56 · Out 57~64 Fade Out)
+    "He233k9_fLo": {
+        "title": "Physical",
+        "artist": "Olivia Newton John",
+        "pdf": "documents/drum-standard/채보_Physical_He233k9_fLo_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 64마디 · 9섹션 · 4마디 1줄 · ♩ = 125 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/He233k9_fLo",
+    },
+    # #65 · 뮤즈 자동 채보(64마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 ♩74 · 48마디 · In 1~4 드럼 휴지 · A 5~12 · A′ 13~20 · B 21~28 · C 29~36 · 간주 37~44(Ride) · Out/Fine 45~48)
+    "wYmFNkekSDM": {
+        "title": "영원히 내게",
+        "artist": "안상수",
+        "pdf": "documents/drum-standard/채보_영원히내게_wYmFNkekSDM_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 48마디 · 7섹션 · 4마디 1줄 · ♩ = 74 · 4/4 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/wYmFNkekSDM",
+    },
+    # #66 · 뮤즈 자동 채보(76마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 ♩84 · 76마디 · In 1~4 · A 5~20 · A′ 21~36 · C 37~40(Ride) · 전환 41~42 · 간주 43~46 · 계속 47~58 · A″ 59~74 · Out/Fine 75~76)
+    "KywLbOMSnQo": {
+        "title": "Alone Again (Naturally)",
+        "artist": "Gilbert O'Sullivan",
+        "pdf": "documents/drum-standard/채보_AloneAgainNaturally_KywLbOMSnQo_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 76마디 · 9섹션 · 4마디 1줄 · ♩ = 84 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/KywLbOMSnQo",
+    },
+
 }
 # [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
