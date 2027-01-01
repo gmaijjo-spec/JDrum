@@ -22,7 +22,7 @@
    ============================================================ */
 window.ABDRUM_META = {
   "archive_title": "JDrum 곡장",
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "daily_quota": 10,
   "playlist_url": "https://www.youtube.com/playlist?list=PLXX48_TkfOZejqgEbCJer538LZaZ1jQQ1",
   "sheet_shop_url": "https://www.akbosharp.com/sub01/sub01.php?ca_depth1=ABC+Drum&ca_depth2=Featured",
@@ -750,5 +750,125 @@ window.ABDRUM_SONGS = [
     "bpm_est": 72,
     "tip": "2000년 팝 발라드 — 하이햇 16분음표를 얇게 깔고 1박·3&박 킥, 2·4박 스네어; 72에서 느린 템포에 손이 앞서지 않게, 후렴 진입 크래시를 미리 준비하세요.",
     "dur": 248
+  },
+  {
+    "id": "zMYPuD5MAEA",
+    "title": "It's A Heartache",
+    "artist": "Bonnie Tyler",
+    "genre": "팝·록",
+    "url": "https://youtu.be/zMYPuD5MAEA",
+    "added_date": "2027-01-01",
+    "rhythm_key": "beat8",
+    "bpm_est": 118,
+    "tip": "1977년 컨트리풍 팝록 — 하이햇 8분음표를 고르게, 킥 1·3박과 스네어 2·4박; 118에서 후반으로 갈수록 셈여림만 조금씩 키우고 템포는 흔들리지 않게 유지하세요.",
+    "dur": 211
+  },
+  {
+    "id": "lwVZt5xCkCs",
+    "title": "As Long as You Love Me",
+    "artist": "Backstreet Boys",
+    "genre": "팝·록",
+    "url": "https://youtu.be/lwVZt5xCkCs",
+    "added_date": "2027-01-01",
+    "rhythm_key": "beat8_sync",
+    "bpm_est": 98,
+    "tip": "90년대 팝 8비트 — 하이햇 8분음표 위 싱코페이션 킥(1·2&·3&)과 스네어 2·4박; 98에서 오픈 하이햇 '챠'를 짧게 열고 후렴 진입 필인을 미리 세어 두세요.",
+    "dur": 239
+  },
+  {
+    "id": "VEy7fFeJFRk",
+    "title": "나는 너 좋아",
+    "artist": "조용필",
+    "genre": "가요",
+    "url": "https://youtu.be/VEy7fFeJFRk",
+    "added_date": "2027-01-01",
+    "rhythm_key": "beat8",
+    "bpm_est": 149,
+    "tip": "1983년 댄스록 8비트 — 하이햇 8분음표를 고르게, 킥 1·3박과 스네어 2·4박; 149의 빠른 템포라 8마디씩 끊어 반복하고 필인은 80에서 먼저 익히세요.",
+    "dur": 222
+  },
+  {
+    "id": "He233k9_fLo",
+    "title": "Physical",
+    "artist": "Olivia Newton John",
+    "genre": "팝·록",
+    "url": "https://youtu.be/He233k9_fLo",
+    "added_date": "2027-01-01",
+    "rhythm_key": "beat8_sync",
+    "bpm_est": 124,
+    "tip": "1981년 댄스팝 — 하이햇을 뒷박 위주로 굴리고 싱코페이션 킥·스네어 2·4박; 124에서 클랩 느낌의 스네어를 또박또박, 후렴 끝 탐 필인을 미리 준비하세요.",
+    "dur": 238
+  },
+  {
+    "id": "wYmFNkekSDM",
+    "title": "영원히 내게",
+    "artist": "안상수",
+    "genre": "가요",
+    "url": "https://youtu.be/wYmFNkekSDM",
+    "added_date": "2027-01-01",
+    "rhythm_key": "ballad16",
+    "bpm_est": 74,
+    "tip": "1995년 발라드 — 하이햇 16분음표를 얇게 깔고 1·3&박 킥, 2·4박 스네어; 74에서 도입은 절제하고 후렴에서 크래시로 감정을 열어 보세요.",
+    "dur": 220
+  },
+  {
+    "id": "KywLbOMSnQo",
+    "title": "Alone Again(Naturally)",
+    "artist": "Gilbert O'Sullivan",
+    "genre": "팝·록",
+    "url": "https://youtu.be/KywLbOMSnQo",
+    "added_date": "2027-01-01",
+    "rhythm_key": "ballad16",
+    "bpm_est": 86,
+    "tip": "1972년 소프트록 발라드 — 하이햇 16분음표를 가늘게 깔고 2·4박 스네어와 부드러운 킥; 86에서 피아노의 16분음표 싱코페이션에 리듬을 맞춰 보세요.",
+    "dur": 234
+  },
+  {
+    "id": "rZDQp4A1JEA",
+    "title": "깊은 밤을 날아서",
+    "artist": "이문세",
+    "genre": "가요",
+    "url": "https://youtu.be/rZDQp4A1JEA",
+    "added_date": "2027-01-01",
+    "rhythm_key": "beat8",
+    "bpm_est": 123,
+    "tip": "1987년 신스팝 — 하이햇 8분음표를 고르게, 킥 1·3박과 스네어 2·4박; 123에서 가볍게 굴리고 후렴에서 크래시로 분위기를 열어 보세요.",
+    "dur": 198
+  },
+  {
+    "id": "uUKz6BTPnHg",
+    "title": "Tragedy",
+    "artist": "Bee Gees",
+    "genre": "팝·록",
+    "url": "https://youtu.be/uUKz6BTPnHg",
+    "added_date": "2027-01-01",
+    "rhythm_key": "disco",
+    "bpm_est": 120,
+    "tip": "1979년 디스코 — 네 박 킥을 고르게 밟고 스네어 2·4박·하이햇 8분음표; 120에서 브레이크 뒤 재진입을 세어 두고 후렴 끝 필인은 짧고 정확하게.",
+    "dur": 307
+  },
+  {
+    "id": "f9rSBSNtZLQ",
+    "title": "길",
+    "artist": "김윤아",
+    "genre": "가요",
+    "url": "https://youtu.be/f9rSBSNtZLQ",
+    "added_date": "2027-01-01",
+    "rhythm_key": "beat8",
+    "bpm_est": 114,
+    "tip": "2016년 서부풍 OST 록 — 하이햇 8분음표를 고르게, 킥 1·3박과 스네어 2·4박; 114에서 도입은 낮게 깔고 후렴에서 크래시·라이드로 넓게 울리세요.",
+    "dur": 279
+  },
+  {
+    "id": "dlhlPXjqjUA",
+    "title": "Heart of Gold",
+    "artist": "Neil Young",
+    "genre": "팝·록",
+    "url": "https://youtu.be/dlhlPXjqjUA",
+    "added_date": "2027-01-01",
+    "rhythm_key": "beat8",
+    "bpm_est": 85,
+    "tip": "1972년 어쿠스틱 포크록 — 하이햇 8분음표를 가볍게, 킥 1·3박과 스네어 2·4박; 85에서 절반 힘으로 흔들리지 않게, 후렴 진입 크래시를 미리 준비하세요.",
+    "dur": 201
   }
 ];
