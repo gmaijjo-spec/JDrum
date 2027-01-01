@@ -131,7 +131,19 @@ def main():
         pg.evaluate("document.querySelector('.area[data-area=\"archive\"]').click()")
         pg.wait_for_timeout(400)
         segs = pg.evaluate("Array.from(document.querySelectorAll('.segarc .segbtn')).map(b=>b.innerText.replace(/\\n/g,' ').trim())")
-        check("1단계 세그먼트 5개 (6,291 / 3,630 / 1,914 / 747)", len(segs) == 5 and "6,291곡" in segs[0] and "3,630곡" in segs[1] and "1,914곡" in segs[2] and "747곡" in segs[3] and "내 유튜브" in segs[4], segs)
+        check("1단계 큰 분류 6탭 (전체 채널 6,291 / 가요 3,026 / 팝·록 604 / 쉬운드럼·트로트 1,914 / CCM·찬양 747 / 내 유튜브)", segs == ["전체 채널 6,291곡", "가요 3,026곡", "팝·록 604곡", "쉬운드럼·트로트 1,914곡", "CCM·찬양 747곡", "내 유튜브"], segs)
+        # 2027-01-01: 큰 분류 탭 한 줄 가로 스크롤 (flex·nowrap·overflow-x auto · 탭 안 찌그러짐 · 페이지 가로 넘침 0)
+        seg_layout = pg.evaluate("""() => {
+          const s = document.querySelector('.segarc'); const cs = getComputedStyle(s);
+          const bs = Array.from(s.querySelectorAll('.segbtn'));
+          const w = bs.map(b => Math.round(b.getBoundingClientRect().width));
+          const sg = bs.filter(b => b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1).length;
+          const nm = bs.filter(b => { const n = b.querySelector('.segname'); return !n || n.scrollWidth > n.clientWidth + 1; }).length;
+          return { n: bs.length, disp: cs.display, wrap: cs.flexWrap, ws: cs.whiteSpace, ovx: cs.overflowX, sw: s.scrollWidth, cw: s.clientWidth, widths: w,
+                   flex: bs.map(b => getComputedStyle(b).flexGrow + ' ' + getComputedStyle(b).flexShrink + ' ' + getComputedStyle(b).flexBasis),
+                   sbw: cs.scrollbarWidth, sg: sg, nm: nm, docOv: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+        }""")
+        check("큰 분류 탭 한 줄 가로 스크롤 (flex · nowrap · overflow-x auto · scrollbar-width none · flex:0 0 auto)", seg_layout["n"] == 6 and seg_layout["disp"] == "flex" and seg_layout["wrap"] == "nowrap" and seg_layout["ws"] == "nowrap" and seg_layout["ovx"] == "auto" and seg_layout["sbw"] == "none" and seg_layout["sw"] > seg_layout["cw"] and seg_layout["docOv"] <= 0 and seg_layout["sg"] == 0 and seg_layout["nm"] == 0 and all(f == "0 0 auto" for f in seg_layout["flex"]) and min(seg_layout["widths"]) >= 56, seg_layout)
         first_rows = pg.evaluate("""() => Array.from(document.querySelectorAll('#pageList .row')).slice(0,3).map(r=>{const a=r.querySelector('a.hit');return {id:r.getAttribute('data-id'),href:a?a.getAttribute('href'):'',tgt:a?a.getAttribute('target'):'',rel:a?a.getAttribute('rel'):''};})""")
         check("전체 채널 첫 행 직링크", len(first_rows) == 3 and all(r["href"] == "https://youtu.be/" + r["id"] and r["tgt"] == "_blank" and r["rel"] == "noopener" for r in first_rows), first_rows)
         pg.screenshot(path=str(HERE / f"{SHOT_PREFIX}_archive.png"), full_page=False)
@@ -298,10 +310,174 @@ def main():
         pg.wait_for_timeout(400)
         easy = pg.evaluate("""() => ({cls: document.getElementById('allCount').textContent, n: document.querySelectorAll('#pageList .row').length, chipsHidden: document.getElementById('chChipsRow').hidden, head: Array.from(document.querySelectorAll('#chChannelHeads .chheadblock')).filter(h=>!h.hidden).map(h=>h.innerText), link: Array.from(document.querySelectorAll('#chChannelHeads .chheadblock')).filter(h=>!h.hidden).map(h=>{const a=h.querySelector('a.chlink');return a?a.getAttribute('href'):'';}), first: document.querySelector('#pageList .row a.hit') ? document.querySelector('#pageList .row a.hit').getAttribute('href') : '', ov: document.documentElement.scrollWidth - document.documentElement.clientWidth})""")
         check("쉬운 드럼·트로트 카테고리 → 인천쉬운드럼K뮤직 1,914곡 · 채널 칩 숨김 · 채널 안내", "1,914곡 중 1,914곡 보기" in easy["cls"] and easy["n"] == 50 and easy["chipsHidden"] and len(easy["head"]) == 1 and "인천쉬운드럼K뮤직" in easy["head"][0] and "@인천쉬운드럼" in easy["head"][0] and "쉬운 드럼 · 트로트" in easy["head"][0] and easy["link"] == ["https://www.youtube.com/channel/UCpOhIYoCDb0PaehSU46h2hQ"] and re.match(r"^https://youtu\.be/[A-Za-z0-9_-]{11}$", easy["first"]) is not None and easy["ov"] <= 0, easy)
-        pg.evaluate("document.querySelector('#segCatCover').click()")
+        # ═══ 2027-01-01: 가요 / 팝·록 탭 분리 — 3,630곡 = 가요 3,026 + 팝·록 604 ═══
+        # 분류 규칙을 테스트에서 따로 계산해 건수를 맞춰 본다 — 팝·록 = ABC genre 팝·록 + 4채널(부기·앳더·세영·알려드럼) 한글 없는 제목
+        ch_rule = pg.evaluate("""() => {
+          const full = window.JDRUM_CHANNELS_FULL.channels; const out = {}; const hangul = /[가-힣]/;
+          for (const c of full) out[c.key] = c.videos.filter(v => !hangul.test(v.t)).length;
+          const abc = Array.from(document.querySelectorAll('#vlist .row'));
+          const abcPop = abc.filter(r => /(팝|록|pop|rock)/i.test(r.getAttribute('data-g') || '')).length;
+          return { abc: abc.length, abcPop: abcPop, chPop: out };
+        }""")
+        exp_pop = ch_rule["abcPop"] + sum(ch_rule["chPop"][k] for k in ("boogie", "atthedrum", "seyougdrum", "alyeodrum"))
+        exp_gayo = 3630 - exp_pop
+        check("분류 규칙 독립 계산 — 팝·록 604 (ABC 157 + 4채널 447) · 가요 3,026 · 합계 3,630", ch_rule["abc"] == 643 and ch_rule["abcPop"] == 157 and ch_rule["chPop"]["boogie"] == 38 and ch_rule["chPop"]["atthedrum"] == 174 and ch_rule["chPop"]["seyougdrum"] == 0 and ch_rule["chPop"]["alyeodrum"] == 235 and exp_pop == 604 and exp_gayo == 3026 and exp_pop + exp_gayo == 3630 and exp_pop + exp_gayo == 3630, {"rule": ch_rule, "pop": exp_pop, "gayo": exp_gayo})
+
+        TAB_JS = """() => {
+          const s = document.querySelector('.segarc'); const b = s.querySelector('.segbtn[aria-selected="true"]');
+          const sr = s.getBoundingClientRect(), br = b.getBoundingClientRect();
+          return {
+            sel: b.getAttribute('data-cat'),
+            cols: ['incheondrum', 'rladudaks'].every(k => { const el = document.querySelector('#chChips .chip[data-ch="' + k + '"]'); return !el || el.hidden; }),
+            sumHid: ['incheondrum', 'rladudaks'].every(k => { const el = document.querySelector('#chSummary .chsumitem[data-chsum="' + k + '"]'); return !el || el.hidden; }),
+            chips: Array.from(document.querySelectorAll('#chChips .chip')).filter(x => !x.hidden).map(x => x.textContent.trim()),
+            sums: Array.from(document.querySelectorAll('#chSummary .chsumitem')).filter(x => !x.hidden).map(x => x.innerText.replace(/\\n/g, ' ').trim()),
+            cls: document.getElementById('allCount').textContent,
+            ph: document.getElementById('qAll').placeholder,
+            n: document.querySelectorAll('#pageList .row').length,
+            inView: br.left >= sr.left - 1 && br.right <= sr.right + 1,
+            ov: document.documentElement.scrollWidth - document.documentElement.clientWidth
+          };
+        }"""
+        ROWS_JS = """() => Array.from(document.querySelectorAll('#pageList .row')).map(r => ({ id: r.getAttribute('data-id'), ch: r.getAttribute('data-ch'), g: r.getAttribute('data-g'), t: r.querySelector('.stitle') ? r.querySelector('.stitle').textContent.trim() : '' }))"""
+        stats_js = """() => ({ cls: document.getElementById('allCount').textContent, sum: document.getElementById('statSum').textContent, n: document.querySelectorAll('#pageList .row').length, empty: !document.getElementById('allEmpty').hidden, ids: Array.from(document.querySelectorAll('#pageList .row')).map(r => r.getAttribute('data-id')) })"""
+
+        # 탭 전환: 가요 (3,026곡)
+        pg.evaluate("document.querySelector('#segCatGayo').click()")
+        pg.wait_for_timeout(500)
+        gayo = pg.evaluate(TAB_JS)
+        grows = pg.evaluate(ROWS_JS)
+        check("가요 탭 선택 → 가요 · 3,026곡 중 3,026곡 보기 (채널 칩 6개 · 다른 카테고리 칩 숨김 · 선택 탭 보임)", gayo["sel"] == "gayo" and "가요 · 3,026곡 중 3,026곡 보기" in gayo["cls"] and gayo["chips"] == ["전체", "ABC채널(486곡)", "부기드럼채널(578곡)", "앳더드럼채널(702곡)", "세영드럼채널(466곡)", "알려드럼채널(794곡)"] and gayo["sums"] == ["ABC채널 486곡", "부기드럼 578곡", "앳더드럼 702곡", "세영드럼 466곡", "알려드럼 794곡"] and gayo["cols"] and gayo["sumHid"] and gayo["n"] == 50 and gayo["ph"] == "가요 3,026곡에서 곡명·가수·채널 찾기" and gayo["inView"] and gayo["ov"] <= 0, gayo)
+        check("가요 탭 목록은 한글 제목·가요/트로트 곡 (ABC 팝·록·영문 4채널 곡 없음)", len(grows) == 50 and all((r["ch"] is None and r["g"] in ("가요", "트로트")) or (r["ch"] and re.search("[가-힣]", r["t"])) for r in grows) and any(r["g"] == "가요" for r in grows), grows[:3])
+        check("가요 + 팝·록 건수 = 3,630 (탭 라벨 숫자)", sum(int(x.replace(",", "")) for x in re.findall(r"(\d[\d,]*)곡", " ".join(segs))) - (6291 + 1914 + 747) == 3630 and "가요 3,026곡" in segs and "팝·록 604곡" in segs, segs)
+        pg.evaluate("window.scrollTo(0, 0)")
+        pg.wait_for_timeout(250)
+        pg.screenshot(path=str(HERE / "tab_gayo.png"), full_page=False)
+
+        # 가요 탭 안에서의 채널·검색·상태 필터
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"boogie\"]').click()")
         pg.wait_for_timeout(400)
-        cov = pg.evaluate("() => ({cls: document.getElementById('allCount').textContent, chips: Array.from(document.querySelectorAll('#chChips .chip')).filter(b=>!b.hidden).map(b=>b.textContent.trim()), sums: Array.from(document.querySelectorAll('#chSummary .chsumitem')).filter(b=>!b.hidden).map(b=>b.getAttribute('data-chsum'))})")
-        check("가요·팝·밴드 3,630곡 (알려드럼 포함 · 인천쉬운드럼·CCM 칩 숨김)", "3,630곡 중 3,630곡 보기" in cov["cls"] and cov["chips"] == ["전체", "ABC채널(643곡)", "부기드럼채널(616곡)", "앳더드럼채널(876곡)", "세영드럼채널(466곡)", "알려드럼채널(1029곡)"] and cov["sums"] == ["abcdrum", "boogie", "atthedrum", "seyougdrum", "alyeodrum"], cov)
+        gb = pg.evaluate(stats_js)
+        gb_rows = pg.evaluate(ROWS_JS)
+        check("가요 탭 · 부기드럼채널 → 578곡 (탭 안 건수) · 50행 모두 한글 제목", "가요 · 부기드럼채널 · 578곡 중 578곡 보기" in gb["cls"] and gb["n"] == 50 and all(r["ch"] == "boogie" and re.search("[가-힣]", r["t"]) for r in gb_rows), gb)
+        pg.fill("#qAll", "사랑했지만")
+        pg.wait_for_timeout(350)
+        gbs = pg.evaluate(stats_js)
+        check("가요 탭 · 부기드럼 안에서 검색 '사랑했지만' → 0곡 (다른 채널 곡이 섞이지 않음)", "578곡 중 0곡 보기" in gbs["cls"] and gbs["n"] == 0 and gbs["empty"], gbs)
+        pg.fill("#qAll", "")
+        pg.wait_for_timeout(250)
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"all\"]').click()")
+        pg.wait_for_timeout(350)
+        pg.fill("#qAll", "사랑했지만")
+        pg.wait_for_timeout(350)
+        gs = pg.evaluate(stats_js)
+        gs_rows = pg.evaluate(ROWS_JS)
+        check("가요 탭 검색 '사랑했지만' → 2곡 (ABC 가요 1 + 앳더드럼 한글 제목 1)", "가요 · 3,026곡 중 2곡 보기" in gs["cls"] and len(gs_rows) == 2 and {r["id"] for r in gs_rows} == {"XPsVfi_uJ-c", "ch_CPu78EaBPis"} and all(re.search("[가-힣]", r["t"]) for r in gs_rows), gs_rows)
+        pg.fill("#qAll", "Hotel California")
+        pg.wait_for_timeout(350)
+        gh = pg.evaluate(stats_js)
+        check("가요 탭 검색 'Hotel California' → 0곡 (팝·록 곡은 가요 탭에 없음)", "3,026곡 중 0곡 보기" in gh["cls"] and gh["n"] == 0, gh)
+        pg.fill("#qAll", "")
+        pg.wait_for_timeout(250)
+        # 가요 탭 · ABC채널 → 486곡 (가요 361 + 트로트 125) · 장르 칩 '가요' → 361곡
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"abcdrum\"]').click()")
+        pg.wait_for_timeout(400)
+        ga = pg.evaluate("() => ({cls: document.getElementById('allCount').textContent, abcVis: !document.getElementById('abcFilters').hidden, trVis: !document.getElementById('trCard').hidden, g: Array.from(document.querySelectorAll('#pageList .row')).map(r => r.getAttribute('data-g'))})")
+        check("가요 탭 · ABC채널 → 486곡 (가요+트로트만 · 팝·록 0행) · 권·장르 필터 표시", "가요 · ABC채널 · 486곡 중 486곡 보기" in ga["cls"] and ga["abcVis"] and ga["trVis"] and len(ga["g"]) == 50 and all(x in ("가요", "트로트") for x in ga["g"]), ga)
+        pg.evaluate("document.querySelector('#genreChipsB .chip[data-g=\"가요\"]').click()")
+        pg.wait_for_timeout(350)
+        gg = pg.evaluate(stats_js)
+        check("가요 탭 · ABC채널 · 장르 '가요' → 486곡 중 361곡 (트로트 125 제외)", "가요 · ABC채널 · 486곡 중 361곡 보기" in gg["cls"] and gg["n"] == 50, gg)
+        pg.evaluate("document.querySelector('#genreChipsB .chip[data-g=\"all\"]').click()")
+        pg.wait_for_timeout(250)
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"all\"]').click()")
+        pg.wait_for_timeout(350)
+
+        # 탭 전환: 팝·록 (604곡)
+        pg.evaluate("document.querySelector('#segCatPop').click()")
+        pg.wait_for_timeout(500)
+        pop = pg.evaluate(TAB_JS)
+        prows = pg.evaluate(ROWS_JS)
+        check("팝·록 탭 선택 → 팝·록 · 604곡 중 604곡 보기 (ABC 157 · 부기 38 · 앳더 174 · 세영 0 · 알려드럼 235)", pop["sel"] == "pop" and "팝·록 · 604곡 중 604곡 보기" in pop["cls"] and pop["chips"] == ["전체", "ABC채널(157곡)", "부기드럼채널(38곡)", "앳더드럼채널(174곡)", "세영드럼채널(0곡)", "알려드럼채널(235곡)"] and pop["sums"] == ["ABC채널 157곡", "부기드럼 38곡", "앳더드럼 174곡", "세영드럼 0곡", "알려드럼 235곡"] and pop["cols"] and pop["sumHid"] and pop["n"] == 50 and pop["ph"] == "팝·록 604곡에서 곡명·가수·채널 찾기" and pop["inView"] and pop["ov"] <= 0, pop)
+        check("팝·록 탭 첫 페이지는 ABC genre 팝·록 곡 (첫 행 Ob-La-Di,Ob-La-Da · 전부 data-g=팝·록)", len(prows) == 50 and prows[0]["id"] == "dLhU9HIj67w" and all(r["ch"] is None and r["g"] == "팝·록" for r in prows), prows[:3])
+        pg.evaluate("window.scrollTo(0, 0)")
+        pg.wait_for_timeout(250)
+        pg.screenshot(path=str(HERE / "tab_pop.png"), full_page=False)
+
+        # 팝·록 탭 안에서의 채널·검색·상태 필터
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"boogie\"]').click()")
+        pg.wait_for_timeout(400)
+        pb = pg.evaluate(stats_js)
+        pb_rows = pg.evaluate(ROWS_JS)
+        check("팝·록 탭 · 부기드럼채널 → 38곡 (전부 영문 곡명 · 한글 0)", "팝·록 · 부기드럼채널 · 38곡 중 38곡 보기" in pb["cls"] and pb["n"] == 38 and all(r["ch"] == "boogie" and not re.search("[가-힣]", r["t"]) for r in pb_rows), pb)
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"seyougdrum\"]').click()")
+        pg.wait_for_timeout(400)
+        ps = pg.evaluate(stats_js)
+        check("팝·록 탭 · 세영드럼채널 → 0곡 (한글 제목 채널 · 빈 안내 표시)", "팝·록 · 세영드럼채널 · 0곡 중 0곡 보기" in ps["cls"] and ps["n"] == 0 and ps["empty"], ps)
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"abcdrum\"]').click()")
+        pg.wait_for_timeout(400)
+        pa = pg.evaluate("() => ({cls: document.getElementById('allCount').textContent, g: Array.from(document.querySelectorAll('#pageList .row')).map(r => r.getAttribute('data-g')), n: document.querySelectorAll('#pageList .row').length})")
+        check("팝·록 탭 · ABC채널 → 157곡 (전부 genre 팝·록)", "팝·록 · ABC채널 · 157곡 중 157곡 보기" in pa["cls"] and pa["n"] == 50 and all(x == "팝·록" for x in pa["g"]), pa)
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"all\"]').click()")
+        pg.wait_for_timeout(350)
+        pg.fill("#qAll", "Hotel California")
+        pg.wait_for_timeout(350)
+        ph = pg.evaluate(stats_js)
+        ph_rows = pg.evaluate(ROWS_JS)
+        check("팝·록 탭 검색 'Hotel California' → 2곡 (ABC 팝·록 1 + 알려드럼 영문 1)", "팝·록 · 604곡 중 2곡 보기" in ph["cls"] and len(ph_rows) == 2 and {r["id"] for r in ph_rows} == {"6_2hYl1dMnc", "ch_yIagDVuxO3g"}, ph_rows)
+        pg.fill("#qAll", "사랑했지만")
+        pg.wait_for_timeout(350)
+        p0 = pg.evaluate(stats_js)
+        check("팝·록 탭 검색 '사랑했지만' → 0곡 (가요 곡은 팝·록 탭에 없음)", "604곡 중 0곡 보기" in p0["cls"] and p0["n"] == 0 and p0["empty"], p0)
+        pg.fill("#qAll", "")
+        pg.wait_for_timeout(300)
+
+        # 팝·록 탭 상태 필터(전체/연습 중/완곡) — 탭 안에서 정확히 거름
+        pg.evaluate("document.querySelector('#pageList .row .chip.st[data-st=\"doing\"]').click()")
+        pg.wait_for_timeout(350)
+        marked = pg.evaluate("() => ({id: document.querySelector('#pageList .row').getAttribute('data-id'), sum: document.getElementById('statSum').textContent})")
+        pg.evaluate("document.querySelector('#archStatChips .chip[data-st=\"doing\"]').click()")
+        pg.wait_for_timeout(350)
+        pd = pg.evaluate(stats_js)
+        check("팝·록 탭 상태 '연습 중' → 604곡 중 1곡 (표시한 그 곡만)", "팝·록 · 604곡 중 1곡 보기" in pd["cls"] and pd["n"] == 1 and pd["ids"] == [marked["id"]] and marked["sum"] == "연습 중 1 · 완곡 0", {"pd": pd, "marked": marked})
+        pg.evaluate("document.querySelector('#archStatChips .chip[data-st=\"done\"]').click()")
+        pg.wait_for_timeout(350)
+        pe = pg.evaluate(stats_js)
+        check("팝·록 탭 상태 '완곡' → 604곡 중 0곡 (빈 안내)", "604곡 중 0곡 보기" in pe["cls"] and pe["n"] == 0 and pe["empty"], pe)
+        pg.evaluate("document.querySelector('#archStatChips .chip[data-st=\"all\"]').click()")
+        pg.wait_for_timeout(350)
+        pback = pg.evaluate(stats_js)
+        check("팝·록 탭 상태 '전체' 복귀 → 604곡 · 50행", "604곡 중 604곡 보기" in pback["cls"] and pback["n"] == 50, pback)
+        # 표시 해제(연습 기록 카운트 원상 복구)
+        pg.evaluate("document.querySelector('#pageList .row .chip.st[data-st=\"doing\"]').click()")
+        pg.wait_for_timeout(350)
+        cleared = pg.evaluate("() => ({sum: document.getElementById('statSum').textContent, ls: Object.keys(localStorage).filter(k => k.startsWith('pst_') || k.startsWith('ch_')).length})")
+        check("팝·록 탭 연습 상태 해제 → 연습 중 0 · 로컬 저장 0", cleared["sum"] == "연습 중 0 · 완곡 0" and cleared["ls"] == 0, cleared)
+
+        # 팝·록 탭 604곡 전수 (더 보기로 끝까지) — 한 곡도 빠짐·중복 없이 규칙과 일치
+        for _ in range(16):
+            if pg.evaluate("document.getElementById('moreBtn').hidden"):
+                break
+            pg.evaluate("document.getElementById('moreBtn').click()")
+        allpop = pg.evaluate("""() => {
+          const rows = Array.from(document.querySelectorAll('#pageList .row')); const ids = new Set(); let abc = 0, ch = 0; const bad = []; const hangul = /[가-힣]/;
+          for (const r of rows) {
+            const id = r.getAttribute('data-id'), cr = r.getAttribute('data-ch'), t = r.querySelector('.stitle').textContent.trim();
+            ids.add(id);
+            if (cr) { ch++; if (cr === 'incheondrum' || cr === 'rladudaks' || hangul.test(t)) bad.push(t); }
+            else { abc++; if (r.getAttribute('data-g') !== '팝·록') bad.push(r.getAttribute('data-g') + ':' + t); }
+          }
+          return { n: rows.length, uniq: ids.size, abc: abc, ch: ch, bad: bad.slice(0, 5), cls: document.getElementById('allCount').textContent, moreHid: document.getElementById('moreBtn').hidden };
+        }""")
+        check("팝·록 탭 604곡 전수 — 604행 · 중복 0 · ABC 157(genre 팝·록) + 4채널 447(한글 없는 영문 곡명)", allpop["n"] == 604 and allpop["uniq"] == 604 and allpop["abc"] == 157 and allpop["ch"] == 447 and allpop["bad"] == [] and allpop["moreHid"] and "604곡 중 604곡 보기" in allpop["cls"], allpop)
+
+        # 전체 탭으로 복귀 — 채널 칩·곡 수 요약이 전체 기준 라벨로 되돌아온다 (가요 3,026 + 팝·록 604 = 3,630)
+        pg.evaluate("document.querySelector('#segCatAll').click()")
+        pg.wait_for_timeout(450)
+        back = pg.evaluate(TAB_JS)
+        check("전체 채널 탭 복귀 → 6,291곡 · 채널 칩 8개 라벨 원복 (가요 3,026 + 팝·록 604 = 3,630)", "전체 채널 · 6,291곡 중 6,291곡 보기" in back["cls"] and back["chips"] == ["전체", "ABC채널(643곡)", "부기드럼채널(616곡)", "앳더드럼채널(876곡)", "세영드럼채널(466곡)", "알려드럼채널(1029곡)", "인천쉬운드럼(1914곡)", "CCM·드럼을부탁해(747곡)"] and back["sums"] == ["ABC채널 643곡", "부기드럼 616곡", "앳더드럼 876곡", "세영드럼 466곡", "알려드럼 1029곡", "인천쉬운드럼 1914곡", "드럼을부탁해 747곡"] and back["n"] == 50 and not back["cols"] and not back["sumHid"], back)
+        pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"all\"]').click()")
+        pg.wait_for_timeout(300)
         pg.evaluate("document.querySelector('#chChips .chip[data-ch=\"alyeodrum\"]').click()")
         pg.wait_for_timeout(350)
         aly = pg.evaluate("() => ({cls: document.getElementById('allCount').textContent, head: (()=>{const h=Array.from(document.querySelectorAll('#chChannelHeads .chheadblock')).filter(x=>!x.hidden)[0]; return h?h.innerText.replace(/\\n/g,' | '):'';})(), ov: document.documentElement.scrollWidth - document.documentElement.clientWidth})")
@@ -457,7 +633,7 @@ def main():
           }
           return {n: cards.length, chips: chips.length, clipped, overlap, offscreen};
         }"""
-        for w, h in ((320, 568), (390, 844)):
+        for w, h in ((320, 568), (390, 844), (430, 932)):
             pg.set_viewport_size({"width": w, "height": h})
             for area, tab in [("practice", "tabPad"), ("archive", None)]:
                 pg.evaluate(f"document.querySelector('.area[data-area=\"{area}\"]').click()")
@@ -467,6 +643,20 @@ def main():
                 pg.wait_for_timeout(250)
                 ov = pg.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
                 check(f"{w}px {area} 가로 넘침 0", ov <= 0, ov)
+            # 2027-01-01: 큰 분류 탭 가로 스크롤 — 320/390/430px에서 탭 찌그러짐·잘림 0 · 페이지 가로 넘침 0 · 선택 탭 보임
+            segm = pg.evaluate("""() => {
+              const s = document.querySelector('.segarc'); const cs = getComputedStyle(s); const bs = Array.from(s.querySelectorAll('.segbtn'));
+              return { n: bs.length, ovx: cs.overflowX, disp: cs.display, wrap: cs.flexWrap, sw: s.scrollWidth, cw: s.clientWidth,
+                       minW: Math.min(...bs.map(b => Math.round(b.getBoundingClientRect().width))), cut: bs.filter(b => b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1).length,
+                       docOv: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+            }""")
+            check(f"{w}px 큰 분류 탭 가로 스크롤 (6탭 · overflow-x auto · nowrap · 탭 잘림 0 · 페이지 넘침 0)", segm["n"] == 6 and segm["disp"] == "flex" and segm["ovx"] == "auto" and segm["wrap"] == "nowrap" and segm["sw"] > segm["cw"] and segm["cut"] == 0 and segm["minW"] >= 56 and segm["docOv"] <= 0, segm)
+            pg.evaluate("document.querySelector('#segCatPop').click()")
+            pg.wait_for_timeout(600)
+            popv = pg.evaluate("""() => { const s = document.querySelector('.segarc'); const b = s.querySelector('.segbtn[aria-selected="true"]'); const sr = s.getBoundingClientRect(), br = b.getBoundingClientRect(); return { cat: b.getAttribute('data-cat'), inView: br.left >= sr.left - 1 && br.right <= sr.right + 1, scrollLeft: Math.round(s.scrollLeft), cls: document.getElementById('allCount').textContent, docOv: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }""")
+            check(f"{w}px 팝·록 탭 전환 → 선택 탭이 가로 스크롤 안에 보임 · 604곡 · 넘침 0", popv["cat"] == "pop" and popv["inView"] and "팝·록 · 604곡 중 604곡 보기" in popv["cls"] and popv["docOv"] <= 0, popv)
+            pg.evaluate("document.querySelector('#segCatAll').click()")
+            pg.wait_for_timeout(500)
             lay = pg.evaluate(LAYOUT_JS)
             check(f"{w}px 목록 행 버튼(연습 중·완곡·PDF) 잘림 0·겹침 0·이탈 0", lay["rows"] >= 12 and lay["chips"] >= 36 and lay["clipped"] == 0 and lay["small"] == 0 and lay["overlap"] == 0 and lay["offscreen"] == 0, lay)
             pg.evaluate("document.querySelector('#pageList').scrollIntoView({block:'start'})")

@@ -320,16 +320,19 @@
 
   <!-- ═══════════ 영역 2: JDrum 아카이브 ═══════════ -->
   <section id="areaArchive" role="tabpanel" aria-labelledby="areabtn-archive" hidden>
-    <!-- 1단계 · 큰 분류 (5개 세그먼트, 한 줄) -->
-    <div class="seg segarc seg5" role="tablist" aria-label="아카이브 큰 분류">
+    <!-- 1단계 · 큰 분류 (6개 세그먼트, 한 줄 가로 스크롤 — 2027-01-01 가요 / 팝·록 분리) -->
+    <div class="seg segarc scrollseg" id="segArcTabs" role="tablist" aria-label="아카이브 큰 분류" aria-orientation="horizontal">
       <button class="segbtn" id="segCatAll" type="button" role="tab" aria-selected="true" data-cat="all" aria-controls="archBody">
         <span class="segname">전체 채널</span><span class="segcount">{{CH_ALL_TOTAL}}곡</span>
       </button>
-      <button class="segbtn" id="segCatCover" type="button" role="tab" aria-selected="false" data-cat="cover" aria-controls="archBody" tabindex="-1">
-        <span class="segname">가요·팝<br>밴드</span><span class="segcount">{{CH_COVER_TOTAL}}곡</span>
+      <button class="segbtn" id="segCatGayo" type="button" role="tab" aria-selected="false" data-cat="gayo" aria-controls="archBody" tabindex="-1">
+        <span class="segname">가요</span><span class="segcount">{{CH_GAYO_TOTAL}}곡</span>
+      </button>
+      <button class="segbtn" id="segCatPop" type="button" role="tab" aria-selected="false" data-cat="pop" aria-controls="archBody" tabindex="-1">
+        <span class="segname">팝·록</span><span class="segcount">{{CH_POP_ROCK_TOTAL}}곡</span>
       </button>
       <button class="segbtn" id="segCatEasy" type="button" role="tab" aria-selected="false" data-cat="easy" aria-controls="archBody" tabindex="-1">
-        <span class="segname">쉬운드럼<br>트로트</span><span class="segcount">{{CH_EASY_TOTAL}}곡</span>
+        <span class="segname">쉬운드럼·트로트</span><span class="segcount">{{CH_EASY_TOTAL}}곡</span>
       </button>
       <button class="segbtn" id="segCatCcm" type="button" role="tab" aria-selected="false" data-cat="ccm" aria-controls="archBody" tabindex="-1">
         <span class="segname">CCM·찬양</span><span class="segcount">{{CH_CCM_TOTAL}}곡</span>
@@ -340,7 +343,7 @@
     </div>
 
     <div id="archBody">
-      <!-- 2단계 · 채널 선택 칩 (1단계에 따라 동적으로: 전체=8개 / 가요·팝·밴드=6개 / 쉬운드럼·트로트·CCM·찬양=자동 선택·숨김) -->
+      <!-- 2단계 · 채널 선택 칩 (1단계에 따라 동적으로: 전체=8개 / 가요·팝·록=6개(곡 수도 탭 안 건수로 바뀜) / 쉬운드럼·트로트·CCM·찬양=자동 선택·숨김) -->
       <div class="frow chchipsrow" id="chChipsRow">
         <span class="flab">채널</span>
         <div class="chips" id="chChips" role="group" aria-label="채널 고르기">

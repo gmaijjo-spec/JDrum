@@ -417,21 +417,29 @@ select.jinput{padding-right:34px}
 }
 .jdel .glyph{width:18px;height:18px}
 
-/* ── JDrum 아카이브: 1단계 큰 분류 5개 세그먼트 (한 줄) · 추천 채보 카드 ── */
+/* ── JDrum 아카이브: 1단계 큰 분류 6개 세그먼트 (한 줄 가로 스크롤) · 추천 채보 카드 ── */
 .segarc{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .seg4.segarc{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .seg4.segarc .segbtn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   min-height:52px;padding:4px 2px;min-width:0;border-radius:16px;
 }
-/* 2027-01-01 6채널: 큰 분류가 5개(전체·가요·팝·밴드·쉬운드럼·트로트·CCM·내 유튜브)로 늘어 한 칸을 줄였다 */
-.seg5.segarc{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.seg5.segarc .segbtn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  min-height:56px;padding:4px 1px;min-width:0;border-radius:14px;
+/* 2027-01-01 가요 / 팝·록 탭 분리: 6개(전체 채널·가요·팝·록·쉬운드럼·트로트·CCM·찬양·내 유튜브)를
+   한 줄 가로 스크롤로 — 탭은 찌그러지지 않게 flex:0 0 auto(넉넉한 폭), 스크롤바는 숨긴다. */
+.scrollseg{
+  display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;
+  max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;padding:2px 2px 4px;
+  scroll-padding:0 18px;scroll-snap-type:x proximity;
 }
-.seg5.segarc .segname{font-size:clamp(10.5px,2.95vw,13px);line-height:1.18}
-.seg5.segarc .segcount{font-size:10.5px}
+.scrollseg::-webkit-scrollbar{display:none;width:0;height:0}
+.scrollseg .segbtn{
+  flex:0 0 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:56px;padding:6px 15px;border-radius:16px;white-space:nowrap;scroll-snap-align:center;
+}
+.scrollseg .segname{font-size:clamp(12.5px,3.4vw,14px);line-height:1.2}
+.scrollseg .segcount{font-size:11px}
 .segname{font-size:clamp(11.5px,3.15vw,14px);font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
 .segcount{font-size:11px;font-weight:600;opacity:.75;margin-left:0;line-height:1.2;white-space:nowrap}
 .segbtn[aria-selected="true"] .segcount{opacity:.85}

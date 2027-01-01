@@ -877,6 +877,49 @@ CH_ALL_TOTAL = CH_ABC_COUNT + CH_COUNTS_TOTAL          # 6,291곡
 CH_COVER_TOTAL = CH_ABC_COUNT + 616 + 876 + 466 + 1029 # 3,630곡
 CH_EASY_TOTAL = 1914                                   # 쉬운 드럼 · 트로트 (인천쉬운드럼K뮤직)
 CH_CCM_TOTAL = 747
+# 2027-01-01: 가요·팝·밴드(3,630곡)를 곡 단위로 "가요" / "팝·록" 두 탭으로 분리한다.
+#   · 팝·록 = ABC 643곡 중 genre 가 팝·록(팝·록/팝/록/Pop/Rock)인 곡
+#            + 나머지 4채널(부기·앳더·세영·알려드럼) 중 곡 제목에 한글([가-힣])이 없는 곡(영문 곡명).
+#              "DRUM COVER" 같은 영문 부가어만 있고 실제 곡명이 한글이면 곡 제목에 한글이 있으므로 가요.
+#   · 가요   = 3,630곡 중 팝·록이 아닌 나머지 전부.
+#   · 검증   = 가요 건수 + 팝·록 건수 === 3,630 (1곡도 누락·중복 없음)
+CH_SPLIT_CHANNELS = ["boogie", "atthedrum", "seyougdrum", "alyeodrum"]
+_POPROCK_GENRE_RE = re.compile(r"(팝|록|pop|rock)", re.IGNORECASE)
+_HANGUL_RE = re.compile(r"[가-힣]")
+
+
+def is_poprock_genre(genre):
+    """ABC 채널 genre 분류: 팝·록(팝/록/Pop/Rock/팝·록 등)이면 True."""
+    return bool(_POPROCK_GENRE_RE.search(str(genre or "")))
+
+
+def is_poprock_title(title):
+    """4채널 곡 제목 분류: 제목에 한글([가-힣])이 없으면 영문 곡명 → 팝·록."""
+    return _HANGUL_RE.search(str(title or "")) is None
+
+
+def compute_cover_split(all_songs, chans):
+    """가요·팝·밴드 3,630곡을 가요 / 팝·록으로 곡 단위 분리한 건수(합계 3,630 검증)."""
+    abc_pop = [s for s in all_songs if is_poprock_genre(s.get("genre"))]
+    by_key = {c["key"]: c for c in chans}
+    assert set(by_key) == set(CH_COUNTS_EXPECTED), sorted(by_key)
+    pop_by_ch = {k: sum(1 for v in by_key[k]["videos"] if is_poprock_title(v.get("t"))) for k in CH_SPLIT_CHANNELS}
+    cover_total = len(all_songs) + sum(len(by_key[k]["videos"]) for k in CH_SPLIT_CHANNELS)
+    assert cover_total == CH_COVER_TOTAL == 3630, cover_total
+    pop_total = len(abc_pop) + sum(pop_by_ch.values())
+    gayo_total = cover_total - pop_total
+    assert gayo_total + pop_total == cover_total == 3630, (gayo_total, pop_total)
+    assert 0 < pop_total < cover_total, (gayo_total, pop_total)
+    return {
+        "abc_pop": len(abc_pop),
+        "abc_gayo": len(all_songs) - len(abc_pop),
+        "pop_by_ch": pop_by_ch,
+        "pop_total": pop_total,
+        "gayo_total": gayo_total,
+        "cover_total": cover_total,
+    }
+
+
 # 인기 드럼 유튜브 채널 (2026-12-30 추가, 정재오 님 요청 → 2026-12-30 3단계 계층으로 재정리 → 2027-01-01 6채널)
 #  · 공식 유튜브 채널 링크만 6개(카드/채널 안내 블록당 1개) → 서로 다른 a[href] 100개 이하 유지.
 #  · 개별 영상 5,648편은 channels-data.js(window.JDRUM_CHANNELS_FULL)에서 JS가 50곡씩 행으로 그리고, 개별 <a href> 는 넣지 않는다.
@@ -1371,6 +1414,12 @@ def main():
     assert len(flat_channels) == 6, len(flat_channels)
     assert {c["key"] for c in flat_channels} == set(CH_COUNTS_EXPECTED), sorted(c["key"] for c in flat_channels)
 
+    # 2027-01-01 가요 / 팝·록 탭 분리 — 곡 단위 분류 건수 (가요 + 팝·록 === 3,630)
+    cover_split = compute_cover_split(all_songs, ch_full)
+    assert cover_split["gayo_total"] + cover_split["pop_total"] == CH_COVER_TOTAL == 3630
+    print(f"[build] 가요·팝·록 분리: 가요 {cover_split['gayo_total']:,}곡 + 팝·록 {cover_split['pop_total']:,}곡 = {cover_split['cover_total']:,}곡 "
+          f"(ABC 팝·록 {cover_split['abc_pop']} · 채널별 팝·록 {cover_split['pop_by_ch']} · ABC 가요 {cover_split['abc_gayo']})")
+
     scores = {}
     for vid, tr in TRANSCRIBED.items():
         assert isinstance(tr.get("pages"), int) and tr["pages"] >= 1
@@ -1410,6 +1459,8 @@ def main():
         ("{{CHANNEL_AS_OF}}", CHANNEL_AS_OF),
         ("{{CH_ALL_TOTAL}}", f"{CH_ALL_TOTAL:,}"),
         ("{{CH_COVER_TOTAL}}", f"{CH_COVER_TOTAL:,}"),
+        ("{{CH_GAYO_TOTAL}}", f"{cover_split['gayo_total']:,}"),
+        ("{{CH_POP_ROCK_TOTAL}}", f"{cover_split['pop_total']:,}"),
         ("{{CH_CCM_TOTAL}}", f"{CH_CCM_TOTAL:,}"),
         ("{{CH_EASY_TOTAL}}", f"{CH_EASY_TOTAL:,}"),
         ("{{CH_ABC_COUNT}}", str(CH_ABC_COUNT)),
@@ -1525,7 +1576,10 @@ def main():
     assert f'<a class="btn primary" id="padRefOpen" href="{PAD_REF_URL}" target="_blank" rel="noopener">' in html_out
     assert html_out.count("https://youtu.be/47adS7JIj4c") >= 1
     seg_cats = re.findall(r'<button class="segbtn" id="segCat[A-Za-z]+" type="button" role="tab" aria-selected="(?:true|false)" data-cat="([^"]+)"', html_out)
-    assert seg_cats == ["all", "cover", "easy", "ccm", "yt"], seg_cats
+    assert seg_cats == ["all", "gayo", "pop", "easy", "ccm", "yt"], seg_cats
+    assert f'data-cat="gayo"' in html_out and f'>{cover_split["gayo_total"]:,}곡</span>' in html_out, "가요 탭 건수 자리표시자"
+    assert f'data-cat="pop"' in html_out and f'>{cover_split["pop_total"]:,}곡</span>' in html_out, "팝·록 탭 건수 자리표시자"
+    assert 'id="segCatCover"' not in html_out, "옛 가요·팝·밴드 탭이 남아 있습니다"
     ch_opts = re.findall(r'<button class="chip" type="button" data-ch="([^"]+)"', html_out)
     assert ch_opts == ["all", "abcdrum", "boogie", "atthedrum", "seyougdrum", "alyeodrum", "incheondrum", "rladudaks"], ch_opts
     tabs = re.findall(r'<button class="tab" type="button" role="tab" id="tabbtn-[^"]+" aria-selected="[^"]+" aria-controls="[^"]+" data-tab="([^"]+)"[^>]*>([^<]+)</button>', html_out)
