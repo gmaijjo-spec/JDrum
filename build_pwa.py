@@ -18,7 +18,8 @@
 피클 미니앱과 다른 점(PWA)
   · 링크 한도(서로 다른 a[href] 100개)가 없다 → 6,487곡·편 전부가 진짜 <a href="https://youtu.be/{id}" target="_blank" rel="noopener">.
   · prompt: 버튼·하단 시트 없음. 행 자체의 원탭 유튜브 열기 + 연습 상태(연습 중/완곡) + 채보 완료 곡의 PDF ✓ 악보 보기.
-  · 유료 악보 구매 링크·구글 드라이브 PDF 다운로드 링크 없음.
+  · 유료 악보 구매 링크 없음. 구글 드라이브 PDF 링크는 🔒 회원 전용 모달 안의 '🔑 관리자 PDF 열기' 하나뿐이며,
+    드라이브 폴더 자체가 비공개(소유자 전용)라 소유자 구글 계정으로 로그인한 사람만 열 수 있다(drive_links.json).
   · 표기: 'JDrum · JDrum 연습실' (2027-01-01 브랜드 분리 — 드럼 관련은 JDrum만, '존스뮤직라이브카페'는 2층 라이브카페 전용). '다나존스' 금지. 개인 전화번호·이메일·키 없음.
 """
 import datetime
@@ -39,6 +40,7 @@ SONGS_DATA_JS = WORK / "songs-data.js"             # mini-apps/abcdrum-practice/
 TEMPLATE = WORK / "src" / "template.html"
 CSS = WORK / "src" / "app.css"
 APPJS = WORK / "src" / "app.js"
+DRIVE_LINKS_FILE = WORK / "drive_links.json"  # video_id → 비공개 드라이브 PDF fileId (소유자 전용)
 OUT_HTML = WORK / "index.html"
 OUT_BACKLOG = WORK / "songs_backlog.json"
 SCORES_DIR = WORK / "scores"
@@ -868,6 +870,20 @@ for _sid in PUBLIC_SAMPLE_IDS:
     assert _sid in TRANSCRIBED, f"PUBLIC_SAMPLE_IDS[{_sid}] 가 TRANSCRIBED 에 없습니다"
 LOCKED_IDS = [v for v in TRANSCRIBED if v not in PUBLIC_SAMPLE_IDS]
 
+# ── 비공개 드라이브 PDF 매핑 (2027-01-01 사용자 결정: 드라이브 '나만 보기' 전환 + 🔒 모달에 '🔑 관리자 PDF 열기') ──
+# drive_links.json 의 links[video_id].fileId 를 JDRUM_DRIVE_PDF 로 내보낸다. 공개 index.html 에는 fileId만 들어가고
+# 폴더 ID·공유 URL 은 넣지 않는다. 드라이브가 비공개라 남이 링크를 눌러도 구글에서 권한 없음으로 막힌다.
+_drive_raw = json.loads(DRIVE_LINKS_FILE.read_text(encoding="utf-8"))
+DRIVE_PDF = {}
+for _vid, _ent in (_drive_raw.get("links") or {}).items():
+    if _vid not in TRANSCRIBED:
+        continue  # TRANSCRIBED 에 없는 옛 매핑은 내보내지 않는다
+    _fid = str(_ent.get("fileId", ""))
+    assert re.fullmatch(r"[A-Za-z0-9_-]{20,}", _fid), f"drive_links.json[{_vid}] fileId 형식 오류: {_fid!r}"
+    DRIVE_PDF[_vid] = _fid
+DRIVE_MISSING = [v for v in LOCKED_IDS if v not in DRIVE_PDF]
+assert not DRIVE_MISSING, f"잠금 곡 드라이브 PDF 매핑 누락: {DRIVE_MISSING}"
+
 
 
 # ── 인기 드럼 유튜브 채널 (2026-12-30 추가, 정재오 님 요청 → 2027-01-01 6채널 5,648편으로 확장) ──
@@ -1449,6 +1465,7 @@ def main():
     SCORE_TOTAL_PAGES = sum(tr["pages"] for tr in TRANSCRIBED.values())
     scores_json = json.dumps(scores, ensure_ascii=False)
     locked_json = json.dumps(locked, ensure_ascii=False)
+    drive_pdf_json = json.dumps(DRIVE_PDF, ensure_ascii=False)
 
     ALL_TOTAL = len(all_songs) + CH_COUNTS_TOTAL + pad_total     # 643 + 5,648 + 196 = 6,487
     assert ALL_TOTAL == 6487, ALL_TOTAL
@@ -1459,6 +1476,7 @@ def main():
         ("{{APP_JS}}", APPJS.read_text(encoding="utf-8")),
         ("{{SCORES_JSON}}", scores_json),
         ("{{LOCKED_JSON}}", locked_json),
+        ("{{DRIVE_PDF_JSON}}", drive_pdf_json),
         ("{{SCORE_TOTAL_SONGS}}", str(SCORE_TOTAL_SONGS)),
         ("{{SCORE_TOTAL_PAGES}}", str(SCORE_TOTAL_PAGES)),
         ("{{VOL_CHIPS}}", vol_chips),
@@ -1497,6 +1515,7 @@ def main():
     print(f"[build] ABC채널 {len(all_songs)}곡 · 오늘의 아카이브 {len(archive)}곡 · 대기 {backlog['count']}곡")
     print(f"[build] 정적 <a href=youtu.be>: 행 {len(song_a)}개 + 카드 {len(card_a)}개 · 인기 채널 {ch_js_payload['total']:,}편 · 패드 {pad_total}편 → 총 {ALL_TOTAL:,}곡/편")
     print(f"[build] 채보 완료 {len(TRANSCRIBED)}곡({SCORE_TOTAL_PAGES}쪽) · 무료 맛보기 {len(PUBLIC_SAMPLE_IDS)}곡 · 레슨·회원 전용 {len(LOCKED_IDS)}곡 · scores/ {len(list(SCORES_DIR.glob('*.webp')))}개 파일")
+    print(f"[build] 비공개 드라이브 PDF 링크 {len(DRIVE_PDF)}/{len(TRANSCRIBED)}곡 (잠금 모달 {len(LOCKED_IDS) - len(DRIVE_MISSING)}/{len(LOCKED_IDS)}곡)")
 
     assert len(song_a) == len(all_songs) and len(set(song_a)) == len(all_songs) and set(song_a) == all_ids, f"ABC {len(all_songs)}곡 전부가 <a href> 가 아닙니다"
     assert len(row_ids) == len(all_songs) and set(row_ids) == all_ids
@@ -1511,7 +1530,11 @@ def main():
         t = (WORK / jt).read_text(encoding="utf-8")
         assert "다나존스" not in t, f"{jt}에 금지 표기"
         assert "존스뮤직" not in t, f"{jt}에 라이브카페 표기(존스뮤직)"
-    assert "drive.google" not in html_out and "akbosharp" not in html_out, "외부 PDF 다운로드/판매 링크가 남아 있습니다"
+    _drv_urls = re.findall(r"https?://\S*drive\.google\.com\S*", html_out)
+    assert [u.rstrip("'\"") for u in _drv_urls] == ["https://drive.google.com/file/d/"], f"드라이브 링크는 🔒 모달의 관리자 PDF 열기 하나만 허용: {_drv_urls[:5]}"
+    assert "akbosharp" not in html_out, "외부 PDF 구매 링크가 남아 있습니다"
+    assert DRIVE_LINKS_FILE.name not in html_out and str(_drive_raw.get("folder_id", "\0")) not in html_out, "드라이브 폴더 ID 가 공개 페이지에 있습니다"
+    assert "🔑 관리자 PDF 열기" in html_out and "비공개 드라이브 · 소유자 구글 계정 전용" in html_out, "🔒 모달 관리자 PDF 안내 문구 누락"
     assert "i.ytimg.com" not in html_out, "외부 이미지 URL"
     assert "{{" not in html_out, "치환되지 않은 템플릿 자리표시자"
     assert '<link rel="manifest" href="manifest.json">' in html_out and 'name="theme-color" content="#111111"' in html_out
@@ -1524,6 +1547,12 @@ def main():
     _lk_obj = json.loads(_lk_line[0].split(" = ", 1)[1].rstrip(";"))
     assert set(_sc_obj.keys()) == set(PUBLIC_SAMPLE_IDS) and len(_sc_obj) == 3, f"JDRUM_SCORES 는 맛보기 3곡만: {list(_sc_obj.keys())}"
     assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) - 3, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
+    _dr_line = [l for l in html_out.splitlines() if l.startswith("window.JDRUM_DRIVE_PDF = ")]
+    assert len(_dr_line) == 1, "window.JDRUM_DRIVE_PDF 1줄 필요"
+    _dr_obj = json.loads(_dr_line[0].split(" = ", 1)[1].rstrip(";"))
+    assert _dr_obj == DRIVE_PDF and len(_dr_obj) == len(TRANSCRIBED), f"JDRUM_DRIVE_PDF {len(_dr_obj)}곡 != TRANSCRIBED {len(TRANSCRIBED)}곡"
+    assert all(v in _dr_obj for v in LOCKED_IDS), "잠금 곡 JDRUM_DRIVE_PDF 누락"
+
     for _vid in LOCKED_IDS:
         assert f"scores/{_vid}" not in html_out, f"잠금 곡 이미지 경로가 index.html 에 있습니다: {_vid}"
         assert set(_lk_obj[_vid].keys()) == {"title", "artist", "pages"}, f"JDRUM_LOCKED[{_vid}] 에 이미지 경로 금지"

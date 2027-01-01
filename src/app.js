@@ -2298,6 +2298,18 @@
     if (pages) meta.push('A4 ' + pages + '쪽');
     meta.push('PAS 표준 채보 악보');
     $('mgMeta').textContent = meta.join(' · ');
+    // 🔑 관리자 PDF 열기 — 비공개 드라이브(소유자 구글 계정 전용) · JDRUM_DRIVE_PDF 매핑이 있는 곡만
+    var mgAdmin = $('mgAdmin'), mgPdf = $('mgAdminPdf');
+    var driveFid = (window.JDRUM_DRIVE_PDF || {})[id] || '';
+    if (mgAdmin && mgPdf) {
+      if (driveFid) {
+        mgPdf.setAttribute('href', 'https://drive.google.com/file/d/' + encodeURIComponent(driveFid) + '/view');
+        mgAdmin.hidden = false;
+      } else {
+        mgPdf.setAttribute('href', '#');
+        mgAdmin.hidden = true;
+      }
+    }
     g.hidden = false;
     document.body.classList.add('svopen');
     try { $('mgScroll').scrollTop = 0; } catch (e) {}
@@ -2310,7 +2322,6 @@
     document.body.classList.remove('svopen');
     mgId = null;
   }
-
   /* ─────────── 미채보 곡 PDF 요청(복사) 시트 ───────────
      회색 'PDF' 버튼 → 요청 문구를 클립보드에 바로 복사하고 하단 시트를 연다.
      문구: JDrum 드럼악보 PDF 채보 요청: {곡 제목} — {아티스트 또는 채널명} (https://youtu.be/{videoId}) */

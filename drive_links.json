@@ -1,0 +1,414 @@
+{
+  "schema": "jdrum-drive-links/v1",
+  "updated_at": "2027-01-01",
+  "folder_id": "1E2UPZ3u6XCl0_Y8qw-yZ-OWmdGCmEgcY",
+  "folder_name": "JDrum 드럼악보 PDF 아카이브",
+  "note": "구글 드라이브 폴더는 비공개(소유자 gmaijjo@gmail.com만 보기). video_id → 드라이브 PDF fileId 매핑 — 새 곡을 올리면 여기 함께 추가한다.",
+  "links": {
+    "4odee6N7Ze0": {
+      "fileId": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ",
+      "name": "채보_LongTrainRunnin_4odee6N7Ze0_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "dLhU9HIj67w": {
+      "fileId": "1qLUTnUCT-gHzTWnRsfMFIY2ctPTw2Y8Z",
+      "name": "채보_ObLaDiObLaDa_dLhU9HIj67w_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "jwi9P5NL8rU": {
+      "fileId": "10ulR9VmoxtsJLkDpJ3evVXj621mTAFIw",
+      "name": "채보_사랑이비를맞아요_jwi9P5NL8rU_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "XPsVfi_uJ-c": {
+      "fileId": "1m3tpUxuJjpigpsdJm27Z7f6Top-PdXLc",
+      "name": "채보_사랑했지만_XPsVfi_uJ-c_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "S9soXN5u-Dk": {
+      "fileId": "1_u6PCTjqt-G8jvVmV7XuGIoRRnX3vxb2",
+      "name": "채보_서울의달_S9soXN5u-Dk_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "oXfl07kBv3w": {
+      "fileId": "1bd0SA5ZG4s7_oikK8Ai7myaoMNfq7lN4",
+      "name": "채보_나는못난이_oXfl07kBv3w_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "DfGmAqzeGyo": {
+      "fileId": "15PTR2_lIxrNGRGdiunHEzUOlbocpgkXC",
+      "name": "채보_YouGiveLoveABadName_DfGmAqzeGyo_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "SMxbu_5U6S8": {
+      "fileId": "1l4AaQfddDsUorMAUaZ5dpYt-jVXUSU3e",
+      "name": "채보_달빛창가에서_SMxbu_5U6S8_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "NYYkFP-WF7w": {
+      "fileId": "1r05Q_Hk4UGthJaf6OXdQ67oFhMIIJXsR",
+      "name": "채보_남자인생_NYYkFP-WF7w_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "0D8QjtPOJAo": {
+      "fileId": "1BcH0VxwK3XwJpTAvh775-9PW3zWcVhuJ",
+      "name": "채보_Diana_0D8QjtPOJAo_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "iFXbAJizZeQ": {
+      "fileId": "13PiKwuitnSyUnlWnYsvOiKRQySVJXDbU",
+      "name": "채보_GoodGoodbye_iFXbAJizZeQ_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "C4lvishF9HI": {
+      "fileId": "1W51orgmC7chTe5zs8pJCCQJHBR-9AXAv",
+      "name": "채보_입춘_C4lvishF9HI_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "638BDPkSpf8": {
+      "fileId": "1yQNSBORp83ZH3be5AASak4eWZurIuQHc",
+      "name": "채보_빗속의여인_638BDPkSpf8_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "fYAehmmuhH4": {
+      "fileId": "1IGIbfSZ5FJT4LYx9vQqzcZQSk-gKEIxL",
+      "name": "채보_인생아고마웠다_fYAehmmuhH4_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "ykgdQ2sLSAM": {
+      "fileId": "1hgINjolE1M4aGPI1DznVZacK9sMs7Grk",
+      "name": "채보_YouGotIt_ykgdQ2sLSAM_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "Bvl8vE6_kag": {
+      "fileId": "1aW0Gj0p2LdKLXpOGkCoZzvgsHnker9BN",
+      "name": "채보_사랑해요_Bvl8vE6_kag_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "vVx5bvQAnrQ": {
+      "fileId": "1HWBe3KQRQ8re_YX0x16Etv47SoaMLVxn",
+      "name": "채보_LosingMyReligion_vVx5bvQAnrQ_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "jtRWuKXH1V0": {
+      "fileId": "1LHB4a5OwGHbbPfEBlkTSieI6RRDYt8C8",
+      "name": "채보_꿈속의사랑_jtRWuKXH1V0_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "30HsNvHgyoI": {
+      "fileId": "1tkDpE6ifVZHRpGWr6Fwcl_YafaKPtu3r",
+      "name": "채보_EVERYTHING_30HsNvHgyoI_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "t0HumHC2C8M": {
+      "fileId": "1xzC51OOpxFuLWrfZnuSZnkKHjL9POFwf",
+      "name": "채보_고향역_t0HumHC2C8M_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "nCtwN7xubX4": {
+      "fileId": "14b7FnkWRaK9qSx1lyIGJn92TzZa3jHrS",
+      "name": "채보_허공_nCtwN7xubX4_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "bBY0vWTTKZw": {
+      "fileId": "1t5SxRa2_Xg_sO2fT75gkJt9930Tsljk5",
+      "name": "채보_LoveHurts_bBY0vWTTKZw_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "p7txARLADFE": {
+      "fileId": "13XhSoHZg5IG5YC8PpXP5QNBwF3HH5Oeb",
+      "name": "채보_살다보면_p7txARLADFE_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "yU8VO_ii1e4": {
+      "fileId": "1LDpdVoI97S9xdzg2MpYek0nHGnKrAKkI",
+      "name": "채보_고백_yU8VO_ii1e4_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "eRU0d0gpICU": {
+      "fileId": "1E9zSAzVdZXsh_5Mji2gHerSaB7LvLBRU",
+      "name": "채보_목포의눈물_eRU0d0gpICU_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "KHAE02wsKmk": {
+      "fileId": "1ryMf408bvYCMa-8pQeRcUgPnJGFLjCTZ",
+      "name": "채보_Listen_KHAE02wsKmk_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "k08WaPk7NUs": {
+      "fileId": "1kMYfmh3SH6vnfy0hF5qaG3vlkWJygy2z",
+      "name": "채보_SweetChaos_k08WaPk7NUs_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "SUFGSmWC7jM": {
+      "fileId": "1wQf6OOZtq2noyYWqJTqoDYBpmxjEdAF3",
+      "name": "채보_Golden_SUFGSmWC7jM_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "x0QnnuP1PDE": {
+      "fileId": "1H_WFPrvcXapppog7VQ3R-eAW6M3l2roI",
+      "name": "채보_새벽기차_x0QnnuP1PDE_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "K0gY_WGEu9k": {
+      "fileId": "1P0n1SzxJY3it0c3cdJIrXTRG1DT5a18w",
+      "name": "채보_하늘색꿈_K0gY_WGEu9k_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "9xIiaioONIo": {
+      "fileId": "1D-Tomn3xK4udV9Y-mdmnuoGQp9AEqF10",
+      "name": "채보_WontGoHomeWithoutYou_9xIiaioONIo_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "jlitkHABQ1I": {
+      "fileId": "1NduVr19p0y5kWcL3NFlhKj2i1p8m99Hf",
+      "name": "채보_Congratulations_jlitkHABQ1I_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "98AsWOh-Nug": {
+      "fileId": "16FcWl_14-JrmTmq6C4GroVGiJUmwZ5kg",
+      "name": "채보_멈추지말아요_98AsWOh-Nug_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "Ra_uCzyNRfE": {
+      "fileId": "1T4783NP2KvZe8WqkpK6Z14iz_0plPXKm",
+      "name": "채보_빛으로비추시네_Ra_uCzyNRfE_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "50MSofrFuaA": {
+      "fileId": "1wME0xLdl3DxsUfdkeNDQwRm3RCYdSunQ",
+      "name": "채보_Endless_50MSofrFuaA_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "Rb5yqp1b2K0": {
+      "fileId": "1gPC9-p6nF8kQxLklRTN9bxfZ42bb3rb6",
+      "name": "채보_LivinOnAPrayer_Rb5yqp1b2K0_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "23w4RxO8-P8": {
+      "fileId": "1B1qJVdByHxAGJjQcMjrajGLD95DFMU9R",
+      "name": "채보_Dreams_23w4RxO8-P8_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "DuxWgyuDMcw": {
+      "fileId": "1Quk0S6PrUnhQsdmfKdEwh2oCQwz6Q2J0",
+      "name": "채보_Yellow_DuxWgyuDMcw_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "p4_ejKpszs8": {
+      "fileId": "1WNr6YZZSZZgZR4T4eu1t7MPsHCoKR8Gs",
+      "name": "채보_DontLookBackInAnger_p4_ejKpszs8_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "uyhBmrAc04s": {
+      "fileId": "1cOzr66PoF2XA_ALaBiY0GWLILteEKcK7",
+      "name": "채보_UptownFunk_uyhBmrAc04s_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "I8q9VMu9fpA": {
+      "fileId": "1tiagcVFgw6P5HKB1RS4_gkIVeTGRny_O",
+      "name": "채보_ImNotTheOnlyOne_I8q9VMu9fpA_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "Z1y5eXzJTiY": {
+      "fileId": "1HKIv0HBBS0QX2nBHgolWqNzYcQstalhO",
+      "name": "채보_RollingInTheDeep_Z1y5eXzJTiY_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "JFhtuomfOJM": {
+      "fileId": "1jmQ0rBaQ8OKfWw2uA4k4-2046cTXyYsy",
+      "name": "채보_BeautifulThings_JFhtuomfOJM_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "TSZeMHSU8a0": {
+      "fileId": "1mod08A1LKQf5aCs6Ir680_WG1WlYRsUt",
+      "name": "채보_HAPPY_TSZeMHSU8a0_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "PS7m1N0pMGY": {
+      "fileId": "1M5PjkG7dnO4EjZKjD3EvpocYeNYndFmr",
+      "name": "채보_나는반딧불_PS7m1N0pMGY_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "mwW44xT9XXI": {
+      "fileId": "10lSrYOD8lzvJxm7w8Lhwjmp_dnt46VZm",
+      "name": "채보_예뻤어_mwW44xT9XXI_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "qgCraedAoE8": {
+      "fileId": "1KyS30nxIFfNIsT1eYqDWrrFQ7ANPtWHl",
+      "name": "채보_Drowning_qgCraedAoE8_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "f3gSg3PkScA": {
+      "fileId": "16SUgPbio3rwO_MD1mYW-0yr6loulcgC7",
+      "name": "채보_BirdsOfAFeather_f3gSg3PkScA_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "w_lkohE05E0": {
+      "fileId": "1N42yqSpyT6HXiR5mBxnI1NY9a2SeyoSG",
+      "name": "채보_DieWithASmile_w_lkohE05E0_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "qVP3MUKVcoc": {
+      "fileId": "1xt_a1hEBJqEk-RQTYVHrVVvKkGZGNgdN",
+      "name": "채보_APT_qVP3MUKVcoc_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "ImipZjkK9EA": {
+      "fileId": "1dK6R4x-kN0OUEyMfCS6t5P3z7GZZv7uS",
+      "name": "채보_불꽃처럼_ImipZjkK9EA_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "MkTJOXHPR5E": {
+      "fileId": "1I9Hh4uNTcnfzYIUMUuxjp56rdrvjWKGn",
+      "name": "채보_Wonderful Tonight_MkTJOXHPR5E_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "BRwNSwry-yQ": {
+      "fileId": "1fOkF-1JhYGp4MTudVkuGO9ZwPk1rhyd8",
+      "name": "채보_첨밀밀_BRwNSwry-yQ_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "asInwK-VLXA": {
+      "fileId": "1cVgaA0hdSP0g7bPNkMEmYZ6WnDgn0B-B",
+      "name": "채보_Karma Chameleon_asInwK-VLXA_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "54e66Q5w2J8": {
+      "fileId": "10rO9IZoaP94ksL-jd7-5aur-3x53y-D4",
+      "name": "채보_옛 시인의 노래_54e66Q5w2J8_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "fghN9OPEePA": {
+      "fileId": "1wvQrFMMpo_x-HfUk-COJKCMDohe1c9vk",
+      "name": "채보_눈이내리네_fghN9OPEePA_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "PoOkCwgE8OE": {
+      "fileId": "15AIS5NhiHOITw9y_gR5BrGjWmhEOXOzu",
+      "name": "채보_IWantItThatWay_PoOkCwgE8OE_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "iFIpxEOMJxQ": {
+      "fileId": "1foH82oroUpfrZNxAqKJTvw9UYIYlYnzw",
+      "name": "채보_HowCanITellHer_iFIpxEOMJxQ_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "FqM0ha9TJTI": {
+      "fileId": "1BWqAoJOiz2RC2I-_fX4EucKmiFCxJlbd",
+      "name": "채보_MyLove_FqM0ha9TJTI_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "zMYPuD5MAEA": {
+      "fileId": "1yake5AQF3udZY3yqKuxOfqYNB67vWxO1",
+      "name": "채보_ItsAHeartache_zMYPuD5MAEA_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "0Y62Tx6Bwl4": {
+      "fileId": "1D-DDyK8nsbMV1dkoZXQSodzzWfD3DTk-",
+      "name": "채보_아가에게_0Y62Tx6Bwl4_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "OgkWgaVGRE0": {
+      "fileId": "1eXYgLq8Pc8-m9Pn-JfpeJZkIF9Z5tFDB",
+      "name": "채보_숲바다섬마을_OgkWgaVGRE0_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "UJLg_9kny7w": {
+      "fileId": "1v7Y-VjKu5yWXzh0hS8f9fyNKX8QSNTc_",
+      "name": "채보_흔적_UJLg_9kny7w_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "A4A0GjXa-9Y": {
+      "fileId": "1M1ILsksemHIqYk9mgs4eYZwEeO0nE6lF",
+      "name": "채보_너무아픈사랑은사랑이아니었음을_A4A0GjXa-9Y_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "4NLwMm7rsk8": {
+      "fileId": "1gwJSLIKI2NENoUtAFfKICQGH7mMc2BnN",
+      "name": "채보_그대는나는_4NLwMm7rsk8_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "WUHh0R-1rqI": {
+      "fileId": "11xqBJ8MxpKdwwei_aSS1QYWJHI5amXG4",
+      "name": "채보_GoingBackWest_WUHh0R-1rqI_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "-XvZGNdaNTU": {
+      "fileId": "1HebEfiBjSwQDYEZ5YQeHlN-Mj8Ry1anK",
+      "name": "채보_아니벌써_-XvZGNdaNTU_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "3eJC9agF1_0": {
+      "fileId": "1FXjg6amRcY7aw1ukeWBWoZ4m6Z7ijTMM",
+      "name": "채보_HelpMeMakeItThroughTheNight_3eJC9agF1_0_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "c9sq5lEgGxA": {
+      "fileId": "1ORJ_RtIs7aIfFujWhG12u6BIHfOkIn_U",
+      "name": "채보_기장갈매기_c9sq5lEgGxA_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "AWvRXjD9w3s": {
+      "fileId": "1J0jHtNob5CmX2NacMqK_LF6y4Ha8weYq",
+      "name": "채보_화등_AWvRXjD9w3s_v1.0.pdf",
+      "version": "v1.0"
+    },
+    "lwVZt5xCkCs": {
+      "fileId": "1JWN12DAuckmBhuidAWBfzcOTpkJEWux2",
+      "name": "채보_AsLongAsYouLoveMe_lwVZt5xCkCs_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "VEy7fFeJFRk": {
+      "fileId": "13gbTlDMdKnUDOokkmaXbPgW41e8l_Kgj",
+      "name": "채보_나는너좋아_VEy7fFeJFRk_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "He233k9_fLo": {
+      "fileId": "1bIPXVMmUu-rikQaFfLKwfA4HggZdq06T",
+      "name": "채보_Physical_He233k9_fLo_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "wYmFNkekSDM": {
+      "fileId": "1r1f2d4Oq8_dl7nJt1YZmjJe8Z1fI_9Fq",
+      "name": "채보_영원히내게_wYmFNkekSDM_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "KywLbOMSnQo": {
+      "fileId": "18cVCSOTzA0bIGIIBEyFrQ0S4sHNYQ47L",
+      "name": "채보_AloneAgainNaturally_KywLbOMSnQo_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "rZDQp4A1JEA": {
+      "fileId": "1pWPn9cBhi26zduvLiGNpABezIvGYCaNF",
+      "name": "채보_깊은밤을날아서_rZDQp4A1JEA_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "uUKz6BTPnHg": {
+      "fileId": "12qRd2SHQnw4W9JunSjdqnoYpX_SLeMee",
+      "name": "채보_Tragedy_uUKz6BTPnHg_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "f9rSBSNtZLQ": {
+      "fileId": "14U1N2TPx7QZLTa4kqcwsrFz6QvmZaozB",
+      "name": "채보_길_f9rSBSNtZLQ_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "dlhlPXjqjUA": {
+      "fileId": "1F3sZxx0zNGHepXEqyB7OmrlRh8RU7XQB",
+      "name": "채보_HeartofGold_dlhlPXjqjUA_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "IELlGX859No": {
+      "fileId": "1ZELEm1ksYaqiupeD55hyf2cPACPmYkrk",
+      "name": "채보_빗속에서_IELlGX859No_v2.0.pdf",
+      "version": "v2.0"
+    },
+    "0iqrR--ZkOo": {
+      "fileId": "1hdkD2IhJY4IJ3p4EZEPJFferFX8SE06h",
+      "name": "채보_꽃길만걷게해줄게_0iqrR--ZkOo_v1.0.pdf",
+      "version": "v1.0"
+    }
+  }
+}

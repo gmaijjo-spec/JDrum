@@ -531,6 +531,10 @@
       </div>
       <a class="btn primary mglink" href="https://www.spacecloud.kr/space/83678" target="_blank" rel="noopener">JDrum 연습실 안내 열기</a>
       <p class="mgfoot">이 곡의 PAS 표준 채보 악보는 레슨·회원 전용입니다. 맛보기 3곡은 ‘무료 맛보기’ 배지에서 바로 열어 볼 수 있어요.</p>
+      <p class="mgadmin" id="mgAdmin" hidden>
+        <a class="mgadminlink" id="mgAdminPdf" href="#" target="_blank" rel="noopener">🔑 관리자 PDF 열기</a>
+        <span class="mgadminnote">비공개 드라이브 · 소유자 구글 계정 전용</span>
+      </p>
     </div>
   </div>
   <footer class="svfoot">
@@ -586,6 +590,9 @@ window.JDRUM_SCORES = {{SCORES_JSON}};
 </script>
 <script>
 window.JDRUM_LOCKED = {{LOCKED_JSON}};
+</script>
+<script>
+window.JDRUM_DRIVE_PDF = {{DRIVE_PDF_JSON}};
 </script>
 <script>
 {{APP_JS}}
