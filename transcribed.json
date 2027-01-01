@@ -1,1057 +1,1057 @@
 {
- "schema": "jdrum-transcribed/v1",
- "updated_at": "2027-01-01",
- "note": "JDrum 채보 완료 목록 — build_pwa.py 가 TRANSCRIBED 에 병합한다. GitHub Actions 자동 채보가 이 파일에 곡을 추가한다.",
- "songs": {
-  "0D8QjtPOJAo": {
-   "title": "Diana",
-   "artist": "Paul anka",
-   "pdf": "documents/drum-standard/채보_Diana_0D8QjtPOJAo_v2.0.pdf",
-   "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 3쪽 · 56마디 · 8섹션 · 4마디 1줄 · ♩ = 143 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/0D8QjtPOJAo",
-   "added": "",
-   "source": "manual"
-  },
-  "30HsNvHgyoI": {
-   "title": "EVERYTHING",
-   "artist": "검정치마",
-   "pdf": "documents/drum-standard/채보_EVERYTHING_30HsNvHgyoI_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 66마디 · 8섹션 · 4마디 1줄 · ♩ = 60 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/30HsNvHgyoI",
-   "added": "",
-   "source": "manual"
-  },
-  "4odee6N7Ze0": {
-   "title": "Long Train Runnin' (Doobie Brothers); Drum cover by Sina",
-   "artist": "sina-drums",
-   "pdf": "documents/drum-standard/채보_LongTrainRunnin_4odee6N7Ze0_v2.0.pdf",
-   "version": "v2.0 · 2026-12-28 · 전곡 완곡판 자체 편성 (악보 오버레이 없는 Sina 드럼커버 · A4 5쪽 · 100마디 · 9섹션 · 4마디 1줄 · ♩ = 116 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/4odee6N7Ze0",
-   "added": "",
-   "source": "manual"
-  },
-  "638BDPkSpf8": {
-   "title": "빗속의 여인",
-   "artist": "김건모",
-   "pdf": "documents/drum-standard/채보_빗속의여인_638BDPkSpf8_v2.0.pdf",
-   "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 5쪽 · 88마디 · 8섹션 · 4마디 1줄 · ♩ = 144 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/638BDPkSpf8",
-   "added": "",
-   "source": "manual"
-  },
-  "98AsWOh-Nug": {
-   "title": "멈추지 말아요",
-   "artist": "무당",
-   "pdf": "documents/drum-standard/채보_멈추지말아요_98AsWOh-Nug_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 재대조(60마디 전수 — 크래시 없음 · 킥 1/2.75/3/3.5 + 점8분 쉼표 · 마디 끝 변형 A~E · 16분 3연음 필인 · 오픈 하이햇(21·49) · 60마디 페르마타 Fine) · 전곡 완곡판 (A4 3쪽 · 60마디 · 15섹션 · 4마디 1줄 · ♩ = 70)",
-   "pages": 3,
-   "prefix": "scores/98AsWOh-Nug",
-   "added": "",
-   "source": "manual"
-  },
-  "9xIiaioONIo": {
-   "title": "Won't Go Home Without You",
-   "artist": "Maroon5",
-   "pdf": "documents/drum-standard/채보_WontGoHomeWithoutYou_9xIiaioONIo_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(B II kick 2.75→2.5 10곳 정정) · 전곡 완곡판 (A4 5쪽 · 79마디 · 19섹션 · 4마디 1줄 · ♩ = 110 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/9xIiaioONIo",
-   "added": "",
-   "source": "manual"
-  },
-  "Bvl8vE6_kag": {
-   "title": "사랑해요",
-   "artist": "고은희,이정란",
-   "pdf": "documents/drum-standard/채보_사랑해요_Bvl8vE6_kag_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 67마디 · 10섹션 · 4마디 1줄 · ♩ = 72 · 슬로우 고고 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/Bvl8vE6_kag",
-   "added": "",
-   "source": "manual"
-  },
-  "C4lvishF9HI": {
-   "title": "입춘",
-   "artist": "한로로",
-   "pdf": "documents/drum-standard/채보_입춘_C4lvishF9HI_v2.0.pdf",
-   "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 69마디 · 16섹션 · 4마디 1줄 · ♩ = 80 · 50마디 3/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/C4lvishF9HI",
-   "added": "",
-   "source": "manual"
-  },
-  "DfGmAqzeGyo": {
-   "title": "You Give Love A Bad Name",
-   "artist": "Bonjovi",
-   "pdf": "documents/drum-standard/채보_YouGiveLoveABadName_DfGmAqzeGyo_v2.0.pdf",
-   "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 5쪽 · 86마디 · 13섹션 · 4마디 1줄 · ♩ = 123 · 44마디 2/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/DfGmAqzeGyo",
-   "added": "",
-   "source": "manual"
-  },
-  "K0gY_WGEu9k": {
-   "title": "하늘색 꿈",
-   "artist": "로커스트",
-   "pdf": "documents/drum-standard/채보_하늘색꿈_K0gY_WGEu9k_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(8·10·12·13마디 하이햇 8분 8개, kick 4.75 복원) · 전곡 완곡판 (A4 4쪽 · 68마디 · 15섹션 · 4마디 1줄 · ♩ = 126 (1~15마디 ♩ = 54) · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/K0gY_WGEu9k",
-   "added": "",
-   "source": "manual"
-  },
-  "KHAE02wsKmk": {
-   "title": "Listen",
-   "artist": "Beyoncé",
-   "pdf": "documents/drum-standard/채보_Listen_KHAE02wsKmk_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 3쪽 · 54마디 · 9섹션 · 4마디 1줄 · ♩ = 65 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/KHAE02wsKmk",
-   "added": "",
-   "source": "manual"
-  },
-  "NYYkFP-WF7w": {
-   "title": "남자의 인생",
-   "artist": "나훈아",
-   "pdf": "documents/drum-standard/채보_남자인생_NYYkFP-WF7w_v2.0.pdf",
-   "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 5쪽 · 87마디 · 9섹션 · 4마디 1줄 · ♩ = 126 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/NYYkFP-WF7w",
-   "added": "",
-   "source": "manual"
-  },
-  "S9soXN5u-Dk": {
-   "title": "서울의 달",
-   "artist": "김건모",
-   "pdf": "documents/drum-standard/채보_서울의달_S9soXN5u-Dk_v2.0.pdf",
-   "version": "v2.0 · 2026-12-28 · 12/8 수정판 · 전곡 완곡판 (A4 4쪽 · 68마디 · 8섹션 · 4마디 1줄 · 12/8 · ♩. = 82 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/S9soXN5u-Dk",
-   "added": "",
-   "source": "manual"
-  },
-  "SMxbu_5U6S8": {
-   "title": "달빛 창가에서",
-   "artist": "도시아이들",
-   "pdf": "documents/drum-standard/채보_달빛창가에서_SMxbu_5U6S8_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 60마디 · 9섹션 · 4마디 1줄 · ♩ = 107 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/SMxbu_5U6S8",
-   "added": "",
-   "source": "manual"
-  },
-  "SUFGSmWC7jM": {
-   "title": "Golden",
-   "artist": "HUNTR/X(헌트릭스)",
-   "pdf": "documents/drum-standard/채보_Golden_SUFGSmWC7jM_v1.0.pdf",
-   "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 1~53·58~89마디 대조 · 전곡 완곡판 (A4 5쪽 · 89마디 · 17섹션 · 4마디 1줄 · ♩ = 123 · 8분 3연음(트리플렛) · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/SUFGSmWC7jM",
-   "added": "",
-   "source": "manual"
-  },
-  "XPsVfi_uJ-c": {
-   "title": "사랑했지만",
-   "artist": "김광석",
-   "pdf": "documents/drum-standard/채보_사랑했지만_XPsVfi_uJ-c_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 14~80마디 · 6섹션 · 4마디 1줄 · ♩ = 74 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/XPsVfi_uJ-c",
-   "added": "",
-   "source": "manual"
-  },
-  "bBY0vWTTKZw": {
-   "title": "Love Hurts",
-   "artist": "Nazareth",
-   "pdf": "documents/drum-standard/채보_LoveHurts_bBY0vWTTKZw_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(8·24·25·41마디 ⊗+기본 그루브, 9·17·33·70마디 kick 2.5, 73마디 크래시·킥) · 전곡 완곡판 (A4 4쪽 · 73마디 · 10섹션 · 4마디 1줄 · ♩ = 80 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/bBY0vWTTKZw",
-   "added": "",
-   "source": "manual"
-  },
-  "dLhU9HIj67w": {
-   "title": "Ob-La-Di, Ob-La-Da",
-   "artist": "The Beatles",
-   "pdf": "documents/drum-standard/채보_ObLaDiObLaDa_dLhU9HIj67w_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 71마디 · 7섹션 · 4마디 1줄 · ♩ = 112 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/dLhU9HIj67w",
-   "added": "",
-   "source": "manual"
-  },
-  "eRU0d0gpICU": {
-   "title": "목포의 눈물",
-   "artist": "조용필",
-   "pdf": "documents/drum-standard/채보_목포의눈물_eRU0d0gpICU_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(In II 4~7마디 16분 스네어 필인 제거 → 기본 라이드 그루브 복원) · 전곡 완곡판 (A4 4쪽 · 74마디 · 9섹션 · 4마디 1줄 · ♩ = 123 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/eRU0d0gpICU",
-   "added": "",
-   "source": "manual"
-  },
-  "fYAehmmuhH4": {
-   "title": "인생아 고마웠다",
-   "artist": "조항조",
-   "pdf": "documents/drum-standard/채보_인생아고마웠다_fYAehmmuhH4_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(가사 큐 재배치, 24마디 필인 oH 4.25 복원) · 전곡 완곡판 (A4 4쪽 · 72마디 · 10섹션 · 4마디 1줄 · ♩ = 73 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/fYAehmmuhH4",
-   "added": "",
-   "source": "manual"
-  },
-  "iFXbAJizZeQ": {
-   "title": "Good Goodbye",
-   "artist": "화사(HWASA)",
-   "pdf": "documents/drum-standard/채보_GoodGoodbye_iFXbAJizZeQ_v2.0.pdf",
-   "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 62마디 · 15섹션 · 4마디 1줄 · ♩ = 99 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/iFXbAJizZeQ",
-   "added": "",
-   "source": "manual"
-  },
-  "jlitkHABQ1I": {
-   "title": "Congratulations",
-   "artist": "DAY6(데이식스)",
-   "pdf": "documents/drum-standard/채보_Congratulations_jlitkHABQ1I_v1.0.pdf",
-   "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 3·15·23·39·43·60·64~67마디 대조 · 전곡 완곡판 (A4 4쪽 · 67마디 · 17섹션 · 4마디 1줄 · ♩ = 90 · 스파스/8분 하이햇 · Fine)",
-   "pages": 4,
-   "prefix": "scores/jlitkHABQ1I",
-   "added": "",
-   "source": "manual"
-  },
-  "jtRWuKXH1V0": {
-   "title": "꿈속의 사랑",
-   "artist": "현인",
-   "pdf": "documents/drum-standard/채보_꿈속의사랑_jtRWuKXH1V0_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(셔플 3연음 하이햇 기본형 14마디 → 원본 2:1 셔플 + snare 2·4 + kick 1·3 재기보) · 전곡 완곡판 (A4 4쪽 · 79마디 · 12섹션 · 4마디 1줄 · ♩ = 96 · 4/4 셔플 3연음 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/jtRWuKXH1V0",
-   "added": "",
-   "source": "manual"
-  },
-  "jwi9P5NL8rU": {
-   "title": "사랑이 비를 맞아요",
-   "artist": "배금성",
-   "pdf": "documents/drum-standard/채보_사랑이비를맞아요_jwi9P5NL8rU_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 2쪽 · 29마디 · 5섹션 · 4마디 1줄 · ♩ = 61 · 마디별 가사 큐)",
-   "pages": 2,
-   "prefix": "scores/jwi9P5NL8rU",
-   "added": "",
-   "source": "manual"
-  },
-  "k08WaPk7NUs": {
-   "title": "Sweet Chaos",
-   "artist": "DAY6(데이식스)",
-   "pdf": "documents/drum-standard/채보_SweetChaos_k08WaPk7NUs_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(스윙 8분 트리플렛 feel 적용, 전 마디 오프비트·16분 셔플 격자 재조판) · 전곡 완곡판 (A4 6쪽 · 122마디 · 12섹션 · 4마디 1줄 · ♩ = 200 스윙 · 4/4 · 마디별 가사 큐)",
-   "pages": 6,
-   "prefix": "scores/k08WaPk7NUs",
-   "added": "",
-   "source": "manual"
-  },
-  "nCtwN7xubX4": {
-   "title": "허공",
-   "artist": "조용필",
-   "pdf": "documents/drum-standard/채보_허공_nCtwN7xubX4_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(3/4 기본형 x 1·2·3·3.5 · snare 1.5·2·3 · kick 1.0 정정, 7마디 변형·8마디 필인, 16마디 필인 추가) · 전곡 완곡판 (A4 3쪽 · 56마디 · 9섹션 · 4마디 1줄 · ♩ = 84 · 3/4 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/nCtwN7xubX4",
-   "added": "",
-   "source": "manual"
-  },
-  "oXfl07kBv3w": {
-   "title": "나는 못난이",
-   "artist": "딕훼밀리",
-   "pdf": "documents/drum-standard/채보_나는못난이_oXfl07kBv3w_v2.0.pdf",
-   "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 68마디 · 8섹션 · 4마디 1줄 · ♩ = 118 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/oXfl07kBv3w",
-   "added": "",
-   "source": "manual"
-  },
-  "p7txARLADFE": {
-   "title": "살다보면",
-   "artist": "권진원",
-   "pdf": "documents/drum-standard/채보_살다보면_p7txARLADFE_v1.0.pdf",
-   "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 5쪽 · 89마디 · 10섹션 · 4마디 1줄 · 2/4 픽업 · ♩ = 90 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/p7txARLADFE",
-   "added": "",
-   "source": "manual"
-  },
-  "t0HumHC2C8M": {
-   "title": "고향역",
-   "artist": "나훈아",
-   "pdf": "documents/drum-standard/채보_고향역_t0HumHC2C8M_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 60마디 · 9섹션 · 4마디 1줄 · ♩ = 124 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/t0HumHC2C8M",
-   "added": "",
-   "source": "manual"
-  },
-  "vVx5bvQAnrQ": {
-   "title": "Losing My Religion",
-   "artist": "R.E.M",
-   "pdf": "documents/drum-standard/채보_LosingMyReligion_vVx5bvQAnrQ_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(10~25·34~45 반복 구조 마디별 명시 · 오픈 하이햇 4.5 위치 정정 · 25마디 필인형) · 전곡 완곡판 (A4 5쪽 · 97마디 · 10섹션 · 4마디 1줄 · ♩ = 125 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/vVx5bvQAnrQ",
-   "added": "",
-   "source": "manual"
-  },
-  "x0QnnuP1PDE": {
-   "title": "새벽기차",
-   "artist": "다섯손가락",
-   "pdf": "documents/drum-standard/채보_새벽기차_x0QnnuP1PDE_v1.0.pdf",
-   "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 14·18·22·30·34·42·46·50·54·62~65마디 대조 · 전곡 완곡판 (A4 4쪽 · 65마디 · 14섹션 · 4마디 1줄 · ♩ = 73 · 16분/8분 하이햇 · Fade Out)",
-   "pages": 4,
-   "prefix": "scores/x0QnnuP1PDE",
-   "added": "",
-   "source": "manual"
-  },
-  "yU8VO_ii1e4": {
-   "title": "고백",
-   "artist": "델리스파이스",
-   "pdf": "documents/drum-standard/채보_고백_yU8VO_ii1e4_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 6쪽 · 104마디 · 13섹션 · 4마디 1줄 · ♩ = 80 · 마디별 가사 큐)",
-   "pages": 6,
-   "prefix": "scores/yU8VO_ii1e4",
-   "added": "",
-   "source": "manual"
-  },
-  "ykgdQ2sLSAM": {
-   "title": "You Got It",
-   "artist": "Roy Orbison",
-   "pdf": "documents/drum-standard/채보_YouGotIt_ykgdQ2sLSAM_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(5마디 kick 2.75 삭제, 17~20·45~48 B 재기보, 20마디 필인, 61~65 Bridge·C″ 이동, 66 Fine) · 전곡 완곡판 (A4 4쪽 · 66마디 · 10섹션 · 4마디 1줄 · ♩ = 115 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/ykgdQ2sLSAM",
-   "added": "",
-   "source": "manual"
-  },
-  "Ra_uCzyNRfE": {
-   "title": "빛으로 비추시네",
-   "artist": "만나워십",
-   "pdf": "documents/drum-standard/채보_빛으로비추시네_Ra_uCzyNRfE_v1.0.pdf",
-   "version": "v1.0 · 2026-12-31 · 인쇄 악보 없는 실연 드럼캠 — 연주/오디오 대조(온셋 자기상관 ♩≈108 · 4/4 · 자동 자막 구간 시각) · 전곡 완곡판 (A4 7쪽 · 135마디 · 10섹션 · 4마디 1줄 · G→A 후렴 하프타임 · 마디별 가사 큐)",
-   "pages": 7,
-   "prefix": "scores/Ra_uCzyNRfE",
-   "added": "",
-   "source": "manual"
-  },
-  "50MSofrFuaA": {
-   "title": "Endless",
-   "artist": "플라워",
-   "pdf": "documents/drum-standard/채보_Endless_50MSofrFuaA_v1.0.pdf",
-   "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 판독(1080p 스트립 17시스템 · 72마디) · 전곡 완곡판 (A4 4쪽 · 72마디 · 18섹션 · 4마디 1줄 · ♩ ≈ 74 · 4/4 · 6연음(16분 트리플렛) 필인 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/50MSofrFuaA",
-   "added": "",
-   "source": "manual"
-  },
-  "mwW44xT9XXI": {
-   "title": "예뻤어",
-   "artist": "DAY6(데이식스)",
-   "pdf": "documents/drum-standard/채보_예뻤어_mwW44xT9XXI_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 98마디 · 13섹션 · 4마디 1줄 · ♩ = 84 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/mwW44xT9XXI",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "qgCraedAoE8": {
-   "title": "Drowning",
-   "artist": "WOODZ",
-   "pdf": "documents/drum-standard/채보_Drowning_qgCraedAoE8_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 98마디 · 11섹션 · 4마디 1줄 · ♩ = 112 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/qgCraedAoE8",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "f3gSg3PkScA": {
-   "title": "BIRDS OF A FEATHER",
-   "artist": "Billie Eilish",
-   "pdf": "documents/drum-standard/채보_BirdsOfAFeather_f3gSg3PkScA_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 90마디 · 7섹션 · 4마디 1줄 · ♩ = 105 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/f3gSg3PkScA",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "w_lkohE05E0": {
-   "title": "Die With A Smile",
-   "artist": "Lady GaGa,Bruno Mars",
-   "pdf": "documents/drum-standard/채보_DieWithASmile_w_lkohE05E0_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 45마디 · 8섹션 · 4마디 1줄 · ♩. = 70 · 12/8 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/w_lkohE05E0",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "qVP3MUKVcoc": {
-   "title": "APT.",
-   "artist": "ROSÉ & Bruno Mars",
-   "pdf": "documents/drum-standard/채보_APT_qVP3MUKVcoc_v2.0.pdf",
-   "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 92마디 · 8섹션 · 4마디 1줄 · ♩ = 149 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/qVP3MUKVcoc",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "ImipZjkK9EA": {
-   "title": "불꽃처럼",
-   "artist": "이선희",
-   "pdf": "documents/drum-standard/채보_불꽃처럼_ImipZjkK9EA_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 72마디 · 8섹션 · 4마디 1줄 · ♩ = 110 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/ImipZjkK9EA",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "MkTJOXHPR5E": {
-   "title": "Wonderful Tonight",
-   "artist": "Eric Clapton",
-   "pdf": "documents/drum-standard/채보_Wonderful Tonight_MkTJOXHPR5E_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 63마디 · 6섹션 · 4마디 1줄 · ♩ = 95 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/MkTJOXHPR5E",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "BRwNSwry-yQ": {
-   "title": "첨밀밀",
-   "artist": "등려군",
-   "pdf": "documents/drum-standard/채보_첨밀밀_BRwNSwry-yQ_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 72마디 · 7섹션 · 4마디 1줄 · ♩ = 128 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/BRwNSwry-yQ",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "54e66Q5w2J8": {
-   "title": "옛 시인의 노래",
-   "artist": "한경애",
-   "pdf": "documents/drum-standard/채보_옛 시인의 노래_54e66Q5w2J8_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 60마디 · 8섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/54e66Q5w2J8",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "asInwK-VLXA": {
-   "title": "Karma Chameleon",
-   "artist": "Culture Club",
-   "pdf": "documents/drum-standard/채보_Karma Chameleon_asInwK-VLXA_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 82마디 · 6섹션 · 4마디 1줄 · ♩ = 184 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/asInwK-VLXA",
-   "added": "2026-12-31",
-   "source": "reviewed-v2"
-  },
-  "fghN9OPEePA": {
-   "title": "눈이 내리네",
-   "artist": "이선희",
-   "pdf": "documents/drum-standard/채보_눈이내리네_fghN9OPEePA_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 78마디 · 7섹션 · 4마디 1줄 · ♩ = 89 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/fghN9OPEePA",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "PoOkCwgE8OE": {
-   "title": "I Want It That Way",
-   "artist": "Backstreet Boys",
-   "pdf": "documents/drum-standard/채보_IWantItThatWay_PoOkCwgE8OE_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 72마디 · 8섹션 · 4마디 1줄 · ♩ = 99 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/PoOkCwgE8OE",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "iFIpxEOMJxQ": {
-   "title": "How Can I Tell Her",
-   "artist": "Lobo",
-   "pdf": "documents/drum-standard/채보_HowCanITellHer_iFIpxEOMJxQ_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 78마디 · 6섹션 · 4마디 1줄 · ♩ = 80 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/iFIpxEOMJxQ",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "FqM0ha9TJTI": {
-   "title": "My Love",
-   "artist": "Westlife",
-   "pdf": "documents/drum-standard/채보_MyLove_FqM0ha9TJTI_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 69마디 · 13섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/FqM0ha9TJTI",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "zMYPuD5MAEA": {
-   "title": "It's A Heartache",
-   "artist": "Bonnie Tyler",
-   "pdf": "documents/drum-standard/채보_ItsAHeartache_zMYPuD5MAEA_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 92마디 · 9섹션 · 4마디 1줄 · ♩ = 118 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/zMYPuD5MAEA",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "lwVZt5xCkCs": {
-   "title": "As Long as You Love Me",
-   "artist": "Backstreet Boys",
-   "pdf": "documents/drum-standard/채보_AsLongAsYouLoveMe_lwVZt5xCkCs_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 88마디 · 10섹션 · 4마디 1줄 · ♩ = 98 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/lwVZt5xCkCs",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "VEy7fFeJFRk": {
-   "title": "나는 너 좋아",
-   "artist": "조용필",
-   "pdf": "documents/drum-standard/채보_나는너좋아_VEy7fFeJFRk_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 87마디 · 10섹션 · 4마디 1줄 · ♩ = 149 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/VEy7fFeJFRk",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "He233k9_fLo": {
-   "title": "Physical",
-   "artist": "Olivia Newton John",
-   "pdf": "documents/drum-standard/채보_Physical_He233k9_fLo_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 64마디 · 9섹션 · 4마디 1줄 · ♩ = 125 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/He233k9_fLo",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "wYmFNkekSDM": {
-   "title": "영원히 내게",
-   "artist": "안상수",
-   "pdf": "documents/drum-standard/채보_영원히내게_wYmFNkekSDM_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 48마디 · 7섹션 · 4마디 1줄 · ♩ = 74 · 4/4 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/wYmFNkekSDM",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "KywLbOMSnQo": {
-   "title": "Alone Again (Naturally)",
-   "artist": "Gilbert O'Sullivan",
-   "pdf": "documents/drum-standard/채보_AloneAgainNaturally_KywLbOMSnQo_v2.0.pdf",
-   "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 76마디 · 9섹션 · 4마디 1줄 · ♩ = 84 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/KywLbOMSnQo",
-   "added": "2027-01-01",
-   "source": "reviewed-v2"
-  },
-  "rZDQp4A1JEA": {
-   "title": "깊은 밤을 날아서",
-   "artist": "이문세",
-   "pdf": "documents/drum-standard/채보_깊은밤을날아서_rZDQp4A1JEA_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 83마디 · 4마디 1줄 · 4/4 ♩=125 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/rZDQp4A1JEA",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "uUKz6BTPnHg": {
-   "title": "Tragedy",
-   "artist": "Bee Gees",
-   "pdf": "documents/drum-standard/채보_Tragedy_uUKz6BTPnHg_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 8쪽 · 141마디 · 4마디 1줄 · 4/4 ♩=118 · 마디별 가사 큐)",
-   "pages": 8,
-   "prefix": "scores/uUKz6BTPnHg",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "f9rSBSNtZLQ": {
-   "title": "길",
-   "artist": "김윤아",
-   "pdf": "documents/drum-standard/채보_길_f9rSBSNtZLQ_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 6쪽 · 120마디 · 4마디 1줄 · 4/4 ♩=114 · 마디별 가사 큐)",
-   "pages": 6,
-   "prefix": "scores/f9rSBSNtZLQ",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "dlhlPXjqjUA": {
-   "title": "Heart of Gold",
-   "artist": "Neil Young",
-   "pdf": "documents/drum-standard/채보_HeartofGold_dlhlPXjqjUA_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 64마디 · 4마디 1줄 · 4/4 ♩=85 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/dlhlPXjqjUA",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "IELlGX859No": {
-   "title": "빗속에서",
-   "artist": "이문세",
-   "pdf": "documents/drum-standard/채보_빗속에서_IELlGX859No_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 63마디 · 4마디 1줄 · 12/8 (In 4/4) ♩=70 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/IELlGX859No",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "NsB5WxnUwT0": {
-   "title": "잊을래",
-   "artist": "양수경",
-   "pdf": "documents/drum-standard/채보_잊을래_NsB5WxnUwT0_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 79마디 · 4마디 1줄 · 4/4 ♩=102 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/NsB5WxnUwT0",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "huOFE3jcE40": {
-   "title": "내 눈물속의 그대",
-   "artist": "강승모",
-   "pdf": "documents/drum-standard/채보_내눈물속의그대_huOFE3jcE40_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 73마디 · 4마디 1줄 · 4/4 ♩=63 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/huOFE3jcE40",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "6_2hYl1dMnc": {
-   "title": "Hotel California",
-   "artist": "The Eagles",
-   "pdf": "documents/drum-standard/채보_HotelCalifornia_6_2hYl1dMnc_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 5쪽 · 112마디 · 4마디 1줄 · 4/4 ♩=74 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/6_2hYl1dMnc",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "P42MPwQs-rw": {
-   "title": "내게 남은 사랑을 드릴께요",
-   "artist": "장혜리",
-   "pdf": "documents/drum-standard/채보_내게남은사랑을드릴께요_P42MPwQs-rw_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 74마디 · 4마디 1줄 · 4/4 ♩=74 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/P42MPwQs-rw",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "2I6KP8TnwIU": {
-   "title": "그때 그 사람",
-   "artist": "심수봉",
-   "pdf": "documents/drum-standard/채보_그때그사람_2I6KP8TnwIU_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 5쪽 · 104마디 · 4마디 1줄 · 4/4 ♩=122 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/2I6KP8TnwIU",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "KsDvQqgV38Y": {
-   "title": "기쁜 우리 사랑은",
-   "artist": "최성수",
-   "pdf": "documents/drum-standard/채보_기쁜우리사랑은_KsDvQqgV38Y_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 7쪽 · 140마디 · 4마디 1줄 · 4/4 ♩=128 · 마디별 가사 큐)",
-   "pages": 7,
-   "prefix": "scores/KsDvQqgV38Y",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "O6kOhCeNwkc": {
-   "title": "Heart Of Glass",
-   "artist": "Blondie",
-   "pdf": "documents/drum-standard/채보_HeartOfGlass_O6kOhCeNwkc_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 5쪽 · 101마디 · 4마디 1줄 · 4/4 ♩=115 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/O6kOhCeNwkc",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "qNjiCVl8gB8": {
-   "title": "Suzie Q",
-   "artist": "Creedence Clearwater Revival",
-   "pdf": "documents/drum-standard/채보_SuzieQ_qNjiCVl8gB8_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 82마디 · 4마디 1줄 · 4/4 ♩=124 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/qNjiCVl8gB8",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "VNTZpiTk8k4": {
-   "title": "비와 외로움",
-   "artist": "바람꽃",
-   "pdf": "documents/drum-standard/채보_비와외로움_VNTZpiTk8k4_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 66마디 · 4마디 1줄 · 4/4 ♩=72 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/VNTZpiTk8k4",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "FUOPxHdEJfA": {
-   "title": "한번쯤",
-   "artist": "송창식",
-   "pdf": "documents/drum-standard/채보_한번쯤_FUOPxHdEJfA_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 70마디 · 4마디 1줄 · 4/4 ♩=107 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/FUOPxHdEJfA",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "6eidAIdxIAI": {
-   "title": "너에게로 또 다시",
-   "artist": "변진섭",
-   "pdf": "documents/drum-standard/채보_너에게로또다시_6eidAIdxIAI_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 61마디 · 4마디 1줄 · 4/4 ♩=73 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/6eidAIdxIAI",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "oPOqE0Gm4JU": {
-   "title": "연모 (디스코버전)",
-   "artist": "박우철",
-   "pdf": "documents/drum-standard/채보_연모디스코버전_oPOqE0Gm4JU_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 6쪽 · 107마디 · 4마디 1줄 · 4/4 ♩=132 · 마디별 가사 큐)",
-   "pages": 6,
-   "prefix": "scores/oPOqE0Gm4JU",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "nanZWkHN9uI": {
-   "title": "나는 당신께 사랑을 원하지 않았어요",
-   "artist": "홍서범",
-   "pdf": "documents/drum-standard/채보_나는당신께사랑을원하지않았어요_nanZWkHN9uI_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 3쪽 · 52마디 · 4마디 1줄 · 4/4 ♩=55 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/nanZWkHN9uI",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "Vo5xecRLZaE": {
-   "title": "전화받어",
-   "artist": "미나",
-   "pdf": "documents/drum-standard/채보_전화받어_Vo5xecRLZaE_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 77마디 · 4마디 1줄 · 4/4 ♩=108 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/Vo5xecRLZaE",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "aO8cstHDqmk": {
-   "title": "In Your Letter",
-   "artist": "REO Speedwagon",
-   "pdf": "documents/drum-standard/채보_InYourLetter_aO8cstHDqmk_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 5쪽 · 96마디 · 4마디 1줄 · 4/4 ♩=132 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/aO8cstHDqmk",
-   "added": "2027-01-01",
-   "source": "muse-unreviewed"
-  },
-  "0Y62Tx6Bwl4": {
-   "title": "아가에게",
-   "artist": "송골매",
-   "pdf": "documents/drum-standard/채보_아가에게_0Y62Tx6Bwl4_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 3쪽 · 59마디 · 8섹션 · 4마디 1줄 · ♩ = 93 · 4/4 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/0Y62Tx6Bwl4",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "OgkWgaVGRE0": {
-   "title": "숲바다 섬마을",
-   "artist": "윤수일",
-   "pdf": "documents/drum-standard/채보_숲바다섬마을_OgkWgaVGRE0_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 5쪽 · 95마디 · 11섹션 · 4마디 1줄 · ♩ = 103 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/OgkWgaVGRE0",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "UJLg_9kny7w": {
-   "title": "흔적",
-   "artist": "최유나",
-   "pdf": "documents/drum-standard/채보_흔적_UJLg_9kny7w_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 4쪽 · 63마디 · 11섹션 · 4마디 1줄 · ♩ = 76 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/UJLg_9kny7w",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "A4A0GjXa-9Y": {
-   "title": "너무 아픈 사랑은 사랑이 아니었음을",
-   "artist": "김광석",
-   "pdf": "documents/drum-standard/채보_너무아픈사랑은사랑이아니었음을_A4A0GjXa-9Y_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 5쪽 · 88마디 · 10섹션 · 4마디 1줄 · ♩ = 70 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/A4A0GjXa-9Y",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "4NLwMm7rsk8": {
-   "title": "그대는 나는",
-   "artist": "송골매",
-   "pdf": "documents/drum-standard/채보_그대는나는_4NLwMm7rsk8_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 4쪽 · 68마디 · 10섹션 · 4마디 1줄 · ♩ = 69 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/4NLwMm7rsk8",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "WUHh0R-1rqI": {
-   "title": "Going Back West",
-   "artist": "Boney M",
-   "pdf": "documents/drum-standard/채보_GoingBackWest_WUHh0R-1rqI_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 6쪽 · 117마디 · 10섹션 · 4마디 1줄 · ♩ = 120 · 4/4 · 마디별 가사 큐)",
-   "pages": 6,
-   "prefix": "scores/WUHh0R-1rqI",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "-XvZGNdaNTU": {
-   "title": "아니벌써",
-   "artist": "산울림",
-   "pdf": "documents/drum-standard/채보_아니벌써_-XvZGNdaNTU_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 5쪽 · 96마디 · 9섹션 · 4마디 1줄 · ♩ = 135 · 4/4 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/-XvZGNdaNTU",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "3eJC9agF1_0": {
-   "title": "Help Me Make It Through the Night",
-   "artist": "Kris Kristofferson",
-   "pdf": "documents/drum-standard/채보_HelpMeMakeItThroughTheNight_3eJC9agF1_0_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 3쪽 · 44마디 · 7섹션 · 4마디 1줄 · ♩ = 78 · 4/4 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/3eJC9agF1_0",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "c9sq5lEgGxA": {
-   "title": "기장갈매기",
-   "artist": "나훈아",
-   "pdf": "documents/drum-standard/채보_기장갈매기_c9sq5lEgGxA_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 3쪽 · 64마디 · 10섹션 · 4마디 1줄 · ♩ = 98 · 4/4 · 마디별 가사 큐)",
-   "pages": 3,
-   "prefix": "scores/c9sq5lEgGxA",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "AWvRXjD9w3s": {
-   "title": "화등",
-   "artist": "김수희",
-   "pdf": "documents/drum-standard/채보_화등_AWvRXjD9w3s_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 4쪽 · 73마디 · 17섹션 · 4마디 1줄 · ♩ = 92 · 4/4 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/AWvRXjD9w3s",
-   "added": "2027-01-01",
-   "source": "manual"
-  },
-  "fTCgmXtNMps": {
-   "title": "그날",
-   "artist": "김연숙",
-   "pdf": "documents/drum-standard/채보_그날_fTCgmXtNMps_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 70마디(인쇄 47마디) · 4마디 1줄 · 12/8 ♩ = 72 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/fTCgmXtNMps",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "htjzbxs_KSk": {
-   "title": "종이학",
-   "artist": "전영록",
-   "pdf": "documents/drum-standard/채보_종이학_htjzbxs_KSk_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 96마디(인쇄 92마디) · 4마디 1줄 · 4/4 ♩ = 131 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/htjzbxs_KSk",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "UvSijshk6o4": {
-   "title": "미련 때문에",
-   "artist": "최진희",
-   "pdf": "documents/drum-standard/채보_미련때문에_UvSijshk6o4_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 107마디(인쇄 107마디) · 4마디 1줄 · 4/4 ♩ = 137 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/UvSijshk6o4",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "filaf1Z9RgU": {
-   "title": "같이 있게 해주세요",
-   "artist": "동그라미",
-   "pdf": "documents/drum-standard/채보_같이있게해주세요_filaf1Z9RgU_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 64마디(인쇄 57마디) · 4마디 1줄 · 4/4 ♩ = 82 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/filaf1Z9RgU",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "rdMZuwYukUE": {
-   "title": "어디서 무엇이 되어 다시 만나랴",
-   "artist": "유심초",
-   "pdf": "documents/drum-standard/채보_어디서무엇이되어다시만나랴_rdMZuwYukUE_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 100마디(인쇄 100마디) · 4마디 1줄 · 4/4 ♩ = 126 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/rdMZuwYukUE",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "yRFBZ5l9JbI": {
-   "title": "못난놈",
-   "artist": "진성",
-   "pdf": "documents/drum-standard/채보_못난놈_yRFBZ5l9JbI_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 120마디(인쇄 88마디) · 4마디 1줄 · 4/4 ♩ = 138 · 마디별 가사 큐)",
-   "pages": 6,
-   "prefix": "scores/yRFBZ5l9JbI",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "TZU_SMl9a5Y": {
-   "title": "님이여",
-   "artist": "정의송",
-   "pdf": "documents/drum-standard/채보_님이여_TZU_SMl9a5Y_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 67마디(인쇄 67마디) · 4마디 1줄 · 4/4 ♩ = 64 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/TZU_SMl9a5Y",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "BCEi7tPSvh8": {
-   "title": "일편단심",
-   "artist": "금잔디",
-   "pdf": "documents/drum-standard/채보_일편단심_BCEi7tPSvh8_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 88마디(인쇄 60마디) · 4마디 1줄 · 4/4 ♩ = 104 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/BCEi7tPSvh8",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "nCAGiU4jZEE": {
-   "title": "눈먼사랑",
-   "artist": "유상록",
-   "pdf": "documents/drum-standard/채보_눈먼사랑_nCAGiU4jZEE_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 62마디(인쇄 62마디) · 4마디 1줄 · 12/8 ♩ = 67 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/nCAGiU4jZEE",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "cGNZ9DUgaJQ": {
-   "title": "Yeti",
-   "artist": "Radiorama",
-   "pdf": "documents/drum-standard/채보_Yeti_cGNZ9DUgaJQ_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 7쪽 · 132마디(인쇄 77마디) · 4마디 1줄 · 4/4 ♩ = 105 · 마디별 가사 큐)",
-   "pages": 7,
-   "prefix": "scores/cGNZ9DUgaJQ",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "lhJKL8jxuUQ": {
-   "title": "산다는건",
-   "artist": "홍진영",
-   "pdf": "documents/drum-standard/채보_산다는건_lhJKL8jxuUQ_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 88마디(인쇄 72마디) · 4마디 1줄 · 4/4 ♩ = 107 · 마디별 가사 큐)",
-   "pages": 5,
-   "prefix": "scores/lhJKL8jxuUQ",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "KrVU9wyd_Gg": {
-   "title": "군산항아",
-   "artist": "철희",
-   "pdf": "documents/drum-standard/채보_군산항아_KrVU9wyd_Gg_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 7쪽 · 125마디(인쇄 77마디) · 4마디 1줄 · 4/4 ♩ = 136 · 마디별 가사 큐)",
-   "pages": 7,
-   "prefix": "scores/KrVU9wyd_Gg",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "tuLKUo3p4h4": {
-   "title": "Keep On Loving You",
-   "artist": "REO Speedwagon",
-   "pdf": "documents/drum-standard/채보_KeepOnLovingYou_tuLKUo3p4h4_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 72마디(인쇄 72마디) · 4마디 1줄 · 4/4 ♩ = 85 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/tuLKUo3p4h4",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "kLIi_a7XM6w": {
-   "title": "정거장",
-   "artist": "김수희",
-   "pdf": "documents/drum-standard/채보_정거장_kLIi_a7XM6w_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 78마디(인쇄 62마디) · 4마디 1줄 · 4/4 ♩ = 134 · 마디별 가사 큐)",
-   "pages": 6,
-   "prefix": "scores/kLIi_a7XM6w",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "uS1QjIiLfaI": {
-   "title": "잃어버린 우산",
-   "artist": "우순실",
-   "pdf": "documents/drum-standard/채보_잃어버린우산_uS1QjIiLfaI_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 66마디(인쇄 66마디) · 4마디 1줄 · 4/4 ♩ = 70 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/uS1QjIiLfaI",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "ZxAN_s4otjI": {
-   "title": "모르고",
-   "artist": "나훈아",
-   "pdf": "documents/drum-standard/채보_모르고_ZxAN_s4otjI_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 59마디(인쇄 43마디) · 4마디 1줄 · 4/4 ♩ = 106 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/ZxAN_s4otjI",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "9StxXaMo_2s": {
-   "title": "가져가",
-   "artist": "최진희",
-   "pdf": "documents/drum-standard/채보_가져가_9StxXaMo_2s_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 70마디(인쇄 52마디) · 4마디 1줄 · 4/4 ♩ = 95 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/9StxXaMo_2s",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "e1qKJAEtrP8": {
-   "title": "별빛 같은 나의 사랑아",
-   "artist": "임영웅",
-   "pdf": "documents/drum-standard/채보_별빛같은나의사랑아_e1qKJAEtrP8_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 66마디(인쇄 54마디) · 4마디 1줄 · 12/8 ♩ = 74 · 마디별 가사 큐)",
-   "pages": 4,
-   "prefix": "scores/e1qKJAEtrP8",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "P1h28iyrPV0": {
-   "title": "하늘이여",
-   "artist": "김학래",
-   "pdf": "documents/drum-standard/채보_하늘이여_P1h28iyrPV0_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 109마디(인쇄 99마디) · 4마디 1줄 · 4/4 ♩ = 113 · 마디별 가사 큐)",
-   "pages": 6,
-   "prefix": "scores/P1h28iyrPV0",
-   "added": "2027-01-01",
-   "source": "muse"
-  },
-  "zyQoDNoZtoI": {
-   "title": "It's My Life",
-   "artist": "Bon Jovi",
-   "pdf": "documents/drum-standard/채보_It'sMyLife_zyQoDNoZtoI_v1.0.pdf",
-   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 111마디(인쇄 86마디) · 4마디 1줄 · 4/4 ♩ = 120 · 마디별 가사 큐)",
-   "pages": 6,
-   "prefix": "scores/zyQoDNoZtoI",
-   "added": "2027-01-01",
-   "source": "muse"
+  "schema": "jdrum-transcribed/v1",
+  "updated_at": "2027-01-01",
+  "note": "JDrum 채보 완료 목록 — build_pwa.py 가 TRANSCRIBED 에 병합한다. GitHub Actions 자동 채보가 이 파일에 곡을 추가한다.",
+  "songs": {
+    "0D8QjtPOJAo": {
+      "title": "Diana",
+      "artist": "Paul anka",
+      "pdf": "documents/drum-standard/채보_Diana_0D8QjtPOJAo_v2.0.pdf",
+      "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 3쪽 · 56마디 · 8섹션 · 4마디 1줄 · ♩ = 143 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/0D8QjtPOJAo",
+      "added": "",
+      "source": "manual"
+    },
+    "30HsNvHgyoI": {
+      "title": "EVERYTHING",
+      "artist": "검정치마",
+      "pdf": "documents/drum-standard/채보_EVERYTHING_30HsNvHgyoI_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 66마디 · 8섹션 · 4마디 1줄 · ♩ = 60 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/30HsNvHgyoI",
+      "added": "",
+      "source": "manual"
+    },
+    "4odee6N7Ze0": {
+      "title": "Long Train Runnin' (Doobie Brothers); Drum cover by Sina",
+      "artist": "sina-drums",
+      "pdf": "documents/drum-standard/채보_LongTrainRunnin_4odee6N7Ze0_v2.0.pdf",
+      "version": "v2.0 · 2026-12-28 · 전곡 완곡판 자체 편성 (악보 오버레이 없는 Sina 드럼커버 · A4 5쪽 · 100마디 · 9섹션 · 4마디 1줄 · ♩ = 116 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/4odee6N7Ze0",
+      "added": "",
+      "source": "manual"
+    },
+    "638BDPkSpf8": {
+      "title": "빗속의 여인",
+      "artist": "김건모",
+      "pdf": "documents/drum-standard/채보_빗속의여인_638BDPkSpf8_v2.0.pdf",
+      "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 5쪽 · 88마디 · 8섹션 · 4마디 1줄 · ♩ = 144 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/638BDPkSpf8",
+      "added": "",
+      "source": "manual"
+    },
+    "98AsWOh-Nug": {
+      "title": "멈추지 말아요",
+      "artist": "무당",
+      "pdf": "documents/drum-standard/채보_멈추지말아요_98AsWOh-Nug_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 재대조(60마디 전수 — 크래시 없음 · 킥 1/2.75/3/3.5 + 점8분 쉼표 · 마디 끝 변형 A~E · 16분 3연음 필인 · 오픈 하이햇(21·49) · 60마디 페르마타 Fine) · 전곡 완곡판 (A4 3쪽 · 60마디 · 15섹션 · 4마디 1줄 · ♩ = 70)",
+      "pages": 3,
+      "prefix": "scores/98AsWOh-Nug",
+      "added": "",
+      "source": "manual"
+    },
+    "9xIiaioONIo": {
+      "title": "Won't Go Home Without You",
+      "artist": "Maroon5",
+      "pdf": "documents/drum-standard/채보_WontGoHomeWithoutYou_9xIiaioONIo_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(B II kick 2.75→2.5 10곳 정정) · 전곡 완곡판 (A4 5쪽 · 79마디 · 19섹션 · 4마디 1줄 · ♩ = 110 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/9xIiaioONIo",
+      "added": "",
+      "source": "manual"
+    },
+    "Bvl8vE6_kag": {
+      "title": "사랑해요",
+      "artist": "고은희,이정란",
+      "pdf": "documents/drum-standard/채보_사랑해요_Bvl8vE6_kag_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 67마디 · 10섹션 · 4마디 1줄 · ♩ = 72 · 슬로우 고고 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/Bvl8vE6_kag",
+      "added": "",
+      "source": "manual"
+    },
+    "C4lvishF9HI": {
+      "title": "입춘",
+      "artist": "한로로",
+      "pdf": "documents/drum-standard/채보_입춘_C4lvishF9HI_v2.0.pdf",
+      "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 69마디 · 16섹션 · 4마디 1줄 · ♩ = 80 · 50마디 3/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/C4lvishF9HI",
+      "added": "",
+      "source": "manual"
+    },
+    "DfGmAqzeGyo": {
+      "title": "You Give Love A Bad Name",
+      "artist": "Bonjovi",
+      "pdf": "documents/drum-standard/채보_YouGiveLoveABadName_DfGmAqzeGyo_v2.0.pdf",
+      "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 5쪽 · 86마디 · 13섹션 · 4마디 1줄 · ♩ = 123 · 44마디 2/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/DfGmAqzeGyo",
+      "added": "",
+      "source": "manual"
+    },
+    "K0gY_WGEu9k": {
+      "title": "하늘색 꿈",
+      "artist": "로커스트",
+      "pdf": "documents/drum-standard/채보_하늘색꿈_K0gY_WGEu9k_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(8·10·12·13마디 하이햇 8분 8개, kick 4.75 복원) · 전곡 완곡판 (A4 4쪽 · 68마디 · 15섹션 · 4마디 1줄 · ♩ = 126 (1~15마디 ♩ = 54) · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/K0gY_WGEu9k",
+      "added": "",
+      "source": "manual"
+    },
+    "KHAE02wsKmk": {
+      "title": "Listen",
+      "artist": "Beyoncé",
+      "pdf": "documents/drum-standard/채보_Listen_KHAE02wsKmk_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 3쪽 · 54마디 · 9섹션 · 4마디 1줄 · ♩ = 65 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/KHAE02wsKmk",
+      "added": "",
+      "source": "manual"
+    },
+    "NYYkFP-WF7w": {
+      "title": "남자의 인생",
+      "artist": "나훈아",
+      "pdf": "documents/drum-standard/채보_남자인생_NYYkFP-WF7w_v2.0.pdf",
+      "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 5쪽 · 87마디 · 9섹션 · 4마디 1줄 · ♩ = 126 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/NYYkFP-WF7w",
+      "added": "",
+      "source": "manual"
+    },
+    "S9soXN5u-Dk": {
+      "title": "서울의 달",
+      "artist": "김건모",
+      "pdf": "documents/drum-standard/채보_서울의달_S9soXN5u-Dk_v2.0.pdf",
+      "version": "v2.0 · 2026-12-28 · 12/8 수정판 · 전곡 완곡판 (A4 4쪽 · 68마디 · 8섹션 · 4마디 1줄 · 12/8 · ♩. = 82 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/S9soXN5u-Dk",
+      "added": "",
+      "source": "manual"
+    },
+    "SMxbu_5U6S8": {
+      "title": "달빛 창가에서",
+      "artist": "도시아이들",
+      "pdf": "documents/drum-standard/채보_달빛창가에서_SMxbu_5U6S8_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 60마디 · 9섹션 · 4마디 1줄 · ♩ = 107 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/SMxbu_5U6S8",
+      "added": "",
+      "source": "manual"
+    },
+    "SUFGSmWC7jM": {
+      "title": "Golden",
+      "artist": "HUNTR/X(헌트릭스)",
+      "pdf": "documents/drum-standard/채보_Golden_SUFGSmWC7jM_v1.0.pdf",
+      "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 1~53·58~89마디 대조 · 전곡 완곡판 (A4 5쪽 · 89마디 · 17섹션 · 4마디 1줄 · ♩ = 123 · 8분 3연음(트리플렛) · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/SUFGSmWC7jM",
+      "added": "",
+      "source": "manual"
+    },
+    "XPsVfi_uJ-c": {
+      "title": "사랑했지만",
+      "artist": "김광석",
+      "pdf": "documents/drum-standard/채보_사랑했지만_XPsVfi_uJ-c_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 14~80마디 · 6섹션 · 4마디 1줄 · ♩ = 74 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/XPsVfi_uJ-c",
+      "added": "",
+      "source": "manual"
+    },
+    "bBY0vWTTKZw": {
+      "title": "Love Hurts",
+      "artist": "Nazareth",
+      "pdf": "documents/drum-standard/채보_LoveHurts_bBY0vWTTKZw_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(8·24·25·41마디 ⊗+기본 그루브, 9·17·33·70마디 kick 2.5, 73마디 크래시·킥) · 전곡 완곡판 (A4 4쪽 · 73마디 · 10섹션 · 4마디 1줄 · ♩ = 80 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/bBY0vWTTKZw",
+      "added": "",
+      "source": "manual"
+    },
+    "dLhU9HIj67w": {
+      "title": "Ob-La-Di, Ob-La-Da",
+      "artist": "The Beatles",
+      "pdf": "documents/drum-standard/채보_ObLaDiObLaDa_dLhU9HIj67w_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 71마디 · 7섹션 · 4마디 1줄 · ♩ = 112 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/dLhU9HIj67w",
+      "added": "",
+      "source": "manual"
+    },
+    "eRU0d0gpICU": {
+      "title": "목포의 눈물",
+      "artist": "조용필",
+      "pdf": "documents/drum-standard/채보_목포의눈물_eRU0d0gpICU_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(In II 4~7마디 16분 스네어 필인 제거 → 기본 라이드 그루브 복원) · 전곡 완곡판 (A4 4쪽 · 74마디 · 9섹션 · 4마디 1줄 · ♩ = 123 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/eRU0d0gpICU",
+      "added": "",
+      "source": "manual"
+    },
+    "fYAehmmuhH4": {
+      "title": "인생아 고마웠다",
+      "artist": "조항조",
+      "pdf": "documents/drum-standard/채보_인생아고마웠다_fYAehmmuhH4_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(가사 큐 재배치, 24마디 필인 oH 4.25 복원) · 전곡 완곡판 (A4 4쪽 · 72마디 · 10섹션 · 4마디 1줄 · ♩ = 73 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/fYAehmmuhH4",
+      "added": "",
+      "source": "manual"
+    },
+    "iFXbAJizZeQ": {
+      "title": "Good Goodbye",
+      "artist": "화사(HWASA)",
+      "pdf": "documents/drum-standard/채보_GoodGoodbye_iFXbAJizZeQ_v2.0.pdf",
+      "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 62마디 · 15섹션 · 4마디 1줄 · ♩ = 99 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/iFXbAJizZeQ",
+      "added": "",
+      "source": "manual"
+    },
+    "jlitkHABQ1I": {
+      "title": "Congratulations",
+      "artist": "DAY6(데이식스)",
+      "pdf": "documents/drum-standard/채보_Congratulations_jlitkHABQ1I_v1.0.pdf",
+      "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 3·15·23·39·43·60·64~67마디 대조 · 전곡 완곡판 (A4 4쪽 · 67마디 · 17섹션 · 4마디 1줄 · ♩ = 90 · 스파스/8분 하이햇 · Fine)",
+      "pages": 4,
+      "prefix": "scores/jlitkHABQ1I",
+      "added": "",
+      "source": "manual"
+    },
+    "jtRWuKXH1V0": {
+      "title": "꿈속의 사랑",
+      "artist": "현인",
+      "pdf": "documents/drum-standard/채보_꿈속의사랑_jtRWuKXH1V0_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(셔플 3연음 하이햇 기본형 14마디 → 원본 2:1 셔플 + snare 2·4 + kick 1·3 재기보) · 전곡 완곡판 (A4 4쪽 · 79마디 · 12섹션 · 4마디 1줄 · ♩ = 96 · 4/4 셔플 3연음 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/jtRWuKXH1V0",
+      "added": "",
+      "source": "manual"
+    },
+    "jwi9P5NL8rU": {
+      "title": "사랑이 비를 맞아요",
+      "artist": "배금성",
+      "pdf": "documents/drum-standard/채보_사랑이비를맞아요_jwi9P5NL8rU_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 2쪽 · 29마디 · 5섹션 · 4마디 1줄 · ♩ = 61 · 마디별 가사 큐)",
+      "pages": 2,
+      "prefix": "scores/jwi9P5NL8rU",
+      "added": "",
+      "source": "manual"
+    },
+    "k08WaPk7NUs": {
+      "title": "Sweet Chaos",
+      "artist": "DAY6(데이식스)",
+      "pdf": "documents/drum-standard/채보_SweetChaos_k08WaPk7NUs_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(스윙 8분 트리플렛 feel 적용, 전 마디 오프비트·16분 셔플 격자 재조판) · 전곡 완곡판 (A4 6쪽 · 122마디 · 12섹션 · 4마디 1줄 · ♩ = 200 스윙 · 4/4 · 마디별 가사 큐)",
+      "pages": 6,
+      "prefix": "scores/k08WaPk7NUs",
+      "added": "",
+      "source": "manual"
+    },
+    "nCtwN7xubX4": {
+      "title": "허공",
+      "artist": "조용필",
+      "pdf": "documents/drum-standard/채보_허공_nCtwN7xubX4_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(3/4 기본형 x 1·2·3·3.5 · snare 1.5·2·3 · kick 1.0 정정, 7마디 변형·8마디 필인, 16마디 필인 추가) · 전곡 완곡판 (A4 3쪽 · 56마디 · 9섹션 · 4마디 1줄 · ♩ = 84 · 3/4 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/nCtwN7xubX4",
+      "added": "",
+      "source": "manual"
+    },
+    "oXfl07kBv3w": {
+      "title": "나는 못난이",
+      "artist": "딕훼밀리",
+      "pdf": "documents/drum-standard/채보_나는못난이_oXfl07kBv3w_v2.0.pdf",
+      "version": "v2.0 · 2026-12-28 · 유튜브 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 68마디 · 8섹션 · 4마디 1줄 · ♩ = 118 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/oXfl07kBv3w",
+      "added": "",
+      "source": "manual"
+    },
+    "p7txARLADFE": {
+      "title": "살다보면",
+      "artist": "권진원",
+      "pdf": "documents/drum-standard/채보_살다보면_p7txARLADFE_v1.0.pdf",
+      "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 시작부·마지막 시스템 대조 · 전곡 완곡판 (A4 5쪽 · 89마디 · 10섹션 · 4마디 1줄 · 2/4 픽업 · ♩ = 90 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/p7txARLADFE",
+      "added": "",
+      "source": "manual"
+    },
+    "t0HumHC2C8M": {
+      "title": "고향역",
+      "artist": "나훈아",
+      "pdf": "documents/drum-standard/채보_고향역_t0HumHC2C8M_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 4쪽 · 60마디 · 9섹션 · 4마디 1줄 · ♩ = 124 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/t0HumHC2C8M",
+      "added": "",
+      "source": "manual"
+    },
+    "vVx5bvQAnrQ": {
+      "title": "Losing My Religion",
+      "artist": "R.E.M",
+      "pdf": "documents/drum-standard/채보_LosingMyReligion_vVx5bvQAnrQ_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(10~25·34~45 반복 구조 마디별 명시 · 오픈 하이햇 4.5 위치 정정 · 25마디 필인형) · 전곡 완곡판 (A4 5쪽 · 97마디 · 10섹션 · 4마디 1줄 · ♩ = 125 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/vVx5bvQAnrQ",
+      "added": "",
+      "source": "manual"
+    },
+    "x0QnnuP1PDE": {
+      "title": "새벽기차",
+      "artist": "다섯손가락",
+      "pdf": "documents/drum-standard/채보_새벽기차_x0QnnuP1PDE_v1.0.pdf",
+      "version": "v1.0 · 2026-12-30 · 유튜브 오버레이 14·18·22·30·34·42·46·50·54·62~65마디 대조 · 전곡 완곡판 (A4 4쪽 · 65마디 · 14섹션 · 4마디 1줄 · ♩ = 73 · 16분/8분 하이햇 · Fade Out)",
+      "pages": 4,
+      "prefix": "scores/x0QnnuP1PDE",
+      "added": "",
+      "source": "manual"
+    },
+    "yU8VO_ii1e4": {
+      "title": "고백",
+      "artist": "델리스파이스",
+      "pdf": "documents/drum-standard/채보_고백_yU8VO_ii1e4_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 수정판 · 전곡 완곡판 (A4 6쪽 · 104마디 · 13섹션 · 4마디 1줄 · ♩ = 80 · 마디별 가사 큐)",
+      "pages": 6,
+      "prefix": "scores/yU8VO_ii1e4",
+      "added": "",
+      "source": "manual"
+    },
+    "ykgdQ2sLSAM": {
+      "title": "You Got It",
+      "artist": "Roy Orbison",
+      "pdf": "documents/drum-standard/채보_YouGotIt_ykgdQ2sLSAM_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 대조 재검수판(5마디 kick 2.75 삭제, 17~20·45~48 B 재기보, 20마디 필인, 61~65 Bridge·C″ 이동, 66 Fine) · 전곡 완곡판 (A4 4쪽 · 66마디 · 10섹션 · 4마디 1줄 · ♩ = 115 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/ykgdQ2sLSAM",
+      "added": "",
+      "source": "manual"
+    },
+    "Ra_uCzyNRfE": {
+      "title": "빛으로 비추시네",
+      "artist": "만나워십",
+      "pdf": "documents/drum-standard/채보_빛으로비추시네_Ra_uCzyNRfE_v1.0.pdf",
+      "version": "v1.0 · 2026-12-31 · 인쇄 악보 없는 실연 드럼캠 — 연주/오디오 대조(온셋 자기상관 ♩≈108 · 4/4 · 자동 자막 구간 시각) · 전곡 완곡판 (A4 7쪽 · 135마디 · 10섹션 · 4마디 1줄 · G→A 후렴 하프타임 · 마디별 가사 큐)",
+      "pages": 7,
+      "prefix": "scores/Ra_uCzyNRfE",
+      "added": "",
+      "source": "manual"
+    },
+    "50MSofrFuaA": {
+      "title": "Endless",
+      "artist": "플라워",
+      "pdf": "documents/drum-standard/채보_Endless_50MSofrFuaA_v1.0.pdf",
+      "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 판독(1080p 스트립 17시스템 · 72마디) · 전곡 완곡판 (A4 4쪽 · 72마디 · 18섹션 · 4마디 1줄 · ♩ ≈ 74 · 4/4 · 6연음(16분 트리플렛) 필인 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/50MSofrFuaA",
+      "added": "",
+      "source": "manual"
+    },
+    "mwW44xT9XXI": {
+      "title": "예뻤어",
+      "artist": "DAY6(데이식스)",
+      "pdf": "documents/drum-standard/채보_예뻤어_mwW44xT9XXI_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 98마디 · 13섹션 · 4마디 1줄 · ♩ = 84 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/mwW44xT9XXI",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "qgCraedAoE8": {
+      "title": "Drowning",
+      "artist": "WOODZ",
+      "pdf": "documents/drum-standard/채보_Drowning_qgCraedAoE8_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 98마디 · 11섹션 · 4마디 1줄 · ♩ = 112 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/qgCraedAoE8",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "f3gSg3PkScA": {
+      "title": "BIRDS OF A FEATHER",
+      "artist": "Billie Eilish",
+      "pdf": "documents/drum-standard/채보_BirdsOfAFeather_f3gSg3PkScA_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 90마디 · 7섹션 · 4마디 1줄 · ♩ = 105 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/f3gSg3PkScA",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "w_lkohE05E0": {
+      "title": "Die With A Smile",
+      "artist": "Lady GaGa,Bruno Mars",
+      "pdf": "documents/drum-standard/채보_DieWithASmile_w_lkohE05E0_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 45마디 · 8섹션 · 4마디 1줄 · ♩. = 70 · 12/8 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/w_lkohE05E0",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "qVP3MUKVcoc": {
+      "title": "APT.",
+      "artist": "ROSÉ & Bruno Mars",
+      "pdf": "documents/drum-standard/채보_APT_qVP3MUKVcoc_v2.0.pdf",
+      "version": "v2.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 92마디 · 8섹션 · 4마디 1줄 · ♩ = 149 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/qVP3MUKVcoc",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "ImipZjkK9EA": {
+      "title": "불꽃처럼",
+      "artist": "이선희",
+      "pdf": "documents/drum-standard/채보_불꽃처럼_ImipZjkK9EA_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 72마디 · 8섹션 · 4마디 1줄 · ♩ = 110 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/ImipZjkK9EA",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "MkTJOXHPR5E": {
+      "title": "Wonderful Tonight",
+      "artist": "Eric Clapton",
+      "pdf": "documents/drum-standard/채보_Wonderful Tonight_MkTJOXHPR5E_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 63마디 · 6섹션 · 4마디 1줄 · ♩ = 95 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/MkTJOXHPR5E",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "BRwNSwry-yQ": {
+      "title": "첨밀밀",
+      "artist": "등려군",
+      "pdf": "documents/drum-standard/채보_첨밀밀_BRwNSwry-yQ_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 72마디 · 7섹션 · 4마디 1줄 · ♩ = 128 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/BRwNSwry-yQ",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "54e66Q5w2J8": {
+      "title": "옛 시인의 노래",
+      "artist": "한경애",
+      "pdf": "documents/drum-standard/채보_옛 시인의 노래_54e66Q5w2J8_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 60마디 · 8섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/54e66Q5w2J8",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "asInwK-VLXA": {
+      "title": "Karma Chameleon",
+      "artist": "Culture Club",
+      "pdf": "documents/drum-standard/채보_Karma Chameleon_asInwK-VLXA_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 82마디 · 6섹션 · 4마디 1줄 · ♩ = 184 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/asInwK-VLXA",
+      "added": "2026-12-31",
+      "source": "reviewed-v2"
+    },
+    "fghN9OPEePA": {
+      "title": "눈이 내리네",
+      "artist": "이선희",
+      "pdf": "documents/drum-standard/채보_눈이내리네_fghN9OPEePA_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 78마디 · 7섹션 · 4마디 1줄 · ♩ = 89 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/fghN9OPEePA",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "PoOkCwgE8OE": {
+      "title": "I Want It That Way",
+      "artist": "Backstreet Boys",
+      "pdf": "documents/drum-standard/채보_IWantItThatWay_PoOkCwgE8OE_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 72마디 · 8섹션 · 4마디 1줄 · ♩ = 99 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/PoOkCwgE8OE",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "iFIpxEOMJxQ": {
+      "title": "How Can I Tell Her",
+      "artist": "Lobo",
+      "pdf": "documents/drum-standard/채보_HowCanITellHer_iFIpxEOMJxQ_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 78마디 · 6섹션 · 4마디 1줄 · ♩ = 80 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/iFIpxEOMJxQ",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "FqM0ha9TJTI": {
+      "title": "My Love",
+      "artist": "Westlife",
+      "pdf": "documents/drum-standard/채보_MyLove_FqM0ha9TJTI_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 69마디 · 13섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/FqM0ha9TJTI",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "zMYPuD5MAEA": {
+      "title": "It's A Heartache",
+      "artist": "Bonnie Tyler",
+      "pdf": "documents/drum-standard/채보_ItsAHeartache_zMYPuD5MAEA_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 92마디 · 9섹션 · 4마디 1줄 · ♩ = 118 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/zMYPuD5MAEA",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "lwVZt5xCkCs": {
+      "title": "As Long as You Love Me",
+      "artist": "Backstreet Boys",
+      "pdf": "documents/drum-standard/채보_AsLongAsYouLoveMe_lwVZt5xCkCs_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 88마디 · 10섹션 · 4마디 1줄 · ♩ = 98 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/lwVZt5xCkCs",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "VEy7fFeJFRk": {
+      "title": "나는 너 좋아",
+      "artist": "조용필",
+      "pdf": "documents/drum-standard/채보_나는너좋아_VEy7fFeJFRk_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 87마디 · 10섹션 · 4마디 1줄 · ♩ = 149 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/VEy7fFeJFRk",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "He233k9_fLo": {
+      "title": "Physical",
+      "artist": "Olivia Newton John",
+      "pdf": "documents/drum-standard/채보_Physical_He233k9_fLo_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 64마디 · 9섹션 · 4마디 1줄 · ♩ = 125 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/He233k9_fLo",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "wYmFNkekSDM": {
+      "title": "영원히 내게",
+      "artist": "안상수",
+      "pdf": "documents/drum-standard/채보_영원히내게_wYmFNkekSDM_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 48마디 · 7섹션 · 4마디 1줄 · ♩ = 74 · 4/4 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/wYmFNkekSDM",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "KywLbOMSnQo": {
+      "title": "Alone Again (Naturally)",
+      "artist": "Gilbert O'Sullivan",
+      "pdf": "documents/drum-standard/채보_AloneAgainNaturally_KywLbOMSnQo_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 76마디 · 9섹션 · 4마디 1줄 · ♩ = 84 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/KywLbOMSnQo",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "rZDQp4A1JEA": {
+      "title": "깊은 밤을 날아서",
+      "artist": "이문세",
+      "pdf": "documents/drum-standard/채보_깊은밤을날아서_rZDQp4A1JEA_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 63마디 · 9섹션 · 4마디 1줄 · ♩ = 125 · 4/4 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/rZDQp4A1JEA",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "uUKz6BTPnHg": {
+      "title": "Tragedy",
+      "artist": "Bee Gees",
+      "pdf": "documents/drum-standard/채보_Tragedy_uUKz6BTPnHg_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 80마디 · 9섹션 · 4마디 1줄 · ♩ = 118 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/uUKz6BTPnHg",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "f9rSBSNtZLQ": {
+      "title": "길",
+      "artist": "김윤아",
+      "pdf": "documents/drum-standard/채보_길_f9rSBSNtZLQ_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 70마디 · 12섹션 · 4마디 1줄 · ♩ = 114 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/f9rSBSNtZLQ",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "dlhlPXjqjUA": {
+      "title": "Heart of Gold",
+      "artist": "Neil Young",
+      "pdf": "documents/drum-standard/채보_HeartofGold_dlhlPXjqjUA_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 64마디 · 18섹션 · 4마디 1줄 · ♩ = 85 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/dlhlPXjqjUA",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "IELlGX859No": {
+      "title": "빗속에서",
+      "artist": "이문세",
+      "pdf": "documents/drum-standard/채보_빗속에서_IELlGX859No_v2.0.pdf",
+      "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 56마디 · 8섹션 · 4마디 1줄 · ♩. = 70 · 12/8 (1~4마디 4/4) · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/IELlGX859No",
+      "added": "2027-01-01",
+      "source": "reviewed-v2"
+    },
+    "NsB5WxnUwT0": {
+      "title": "잊을래",
+      "artist": "양수경",
+      "pdf": "documents/drum-standard/채보_잊을래_NsB5WxnUwT0_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 79마디 · 4마디 1줄 · 4/4 ♩=102 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/NsB5WxnUwT0",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "huOFE3jcE40": {
+      "title": "내 눈물속의 그대",
+      "artist": "강승모",
+      "pdf": "documents/drum-standard/채보_내눈물속의그대_huOFE3jcE40_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 73마디 · 4마디 1줄 · 4/4 ♩=63 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/huOFE3jcE40",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "6_2hYl1dMnc": {
+      "title": "Hotel California",
+      "artist": "The Eagles",
+      "pdf": "documents/drum-standard/채보_HotelCalifornia_6_2hYl1dMnc_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 5쪽 · 112마디 · 4마디 1줄 · 4/4 ♩=74 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/6_2hYl1dMnc",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "P42MPwQs-rw": {
+      "title": "내게 남은 사랑을 드릴께요",
+      "artist": "장혜리",
+      "pdf": "documents/drum-standard/채보_내게남은사랑을드릴께요_P42MPwQs-rw_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 74마디 · 4마디 1줄 · 4/4 ♩=74 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/P42MPwQs-rw",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "2I6KP8TnwIU": {
+      "title": "그때 그 사람",
+      "artist": "심수봉",
+      "pdf": "documents/drum-standard/채보_그때그사람_2I6KP8TnwIU_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 5쪽 · 104마디 · 4마디 1줄 · 4/4 ♩=122 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/2I6KP8TnwIU",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "KsDvQqgV38Y": {
+      "title": "기쁜 우리 사랑은",
+      "artist": "최성수",
+      "pdf": "documents/drum-standard/채보_기쁜우리사랑은_KsDvQqgV38Y_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 7쪽 · 140마디 · 4마디 1줄 · 4/4 ♩=128 · 마디별 가사 큐)",
+      "pages": 7,
+      "prefix": "scores/KsDvQqgV38Y",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "O6kOhCeNwkc": {
+      "title": "Heart Of Glass",
+      "artist": "Blondie",
+      "pdf": "documents/drum-standard/채보_HeartOfGlass_O6kOhCeNwkc_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 5쪽 · 101마디 · 4마디 1줄 · 4/4 ♩=115 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/O6kOhCeNwkc",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "qNjiCVl8gB8": {
+      "title": "Suzie Q",
+      "artist": "Creedence Clearwater Revival",
+      "pdf": "documents/drum-standard/채보_SuzieQ_qNjiCVl8gB8_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 82마디 · 4마디 1줄 · 4/4 ♩=124 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/qNjiCVl8gB8",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "VNTZpiTk8k4": {
+      "title": "비와 외로움",
+      "artist": "바람꽃",
+      "pdf": "documents/drum-standard/채보_비와외로움_VNTZpiTk8k4_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 66마디 · 4마디 1줄 · 4/4 ♩=72 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/VNTZpiTk8k4",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "FUOPxHdEJfA": {
+      "title": "한번쯤",
+      "artist": "송창식",
+      "pdf": "documents/drum-standard/채보_한번쯤_FUOPxHdEJfA_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 70마디 · 4마디 1줄 · 4/4 ♩=107 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/FUOPxHdEJfA",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "6eidAIdxIAI": {
+      "title": "너에게로 또 다시",
+      "artist": "변진섭",
+      "pdf": "documents/drum-standard/채보_너에게로또다시_6eidAIdxIAI_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 61마디 · 4마디 1줄 · 4/4 ♩=73 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/6eidAIdxIAI",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "oPOqE0Gm4JU": {
+      "title": "연모 (디스코버전)",
+      "artist": "박우철",
+      "pdf": "documents/drum-standard/채보_연모디스코버전_oPOqE0Gm4JU_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 6쪽 · 107마디 · 4마디 1줄 · 4/4 ♩=132 · 마디별 가사 큐)",
+      "pages": 6,
+      "prefix": "scores/oPOqE0Gm4JU",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "nanZWkHN9uI": {
+      "title": "나는 당신께 사랑을 원하지 않았어요",
+      "artist": "홍서범",
+      "pdf": "documents/drum-standard/채보_나는당신께사랑을원하지않았어요_nanZWkHN9uI_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 3쪽 · 52마디 · 4마디 1줄 · 4/4 ♩=55 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/nanZWkHN9uI",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "Vo5xecRLZaE": {
+      "title": "전화받어",
+      "artist": "미나",
+      "pdf": "documents/drum-standard/채보_전화받어_Vo5xecRLZaE_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 4쪽 · 77마디 · 4마디 1줄 · 4/4 ♩=108 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/Vo5xecRLZaE",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "aO8cstHDqmk": {
+      "title": "In Your Letter",
+      "artist": "REO Speedwagon",
+      "pdf": "documents/drum-standard/채보_InYourLetter_aO8cstHDqmk_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 인쇄 악보 판독·자체검수 PASS·피클 검수 전 (A4 5쪽 · 96마디 · 4마디 1줄 · 4/4 ♩=132 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/aO8cstHDqmk",
+      "added": "2027-01-01",
+      "source": "muse-unreviewed"
+    },
+    "0Y62Tx6Bwl4": {
+      "title": "아가에게",
+      "artist": "송골매",
+      "pdf": "documents/drum-standard/채보_아가에게_0Y62Tx6Bwl4_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 3쪽 · 59마디 · 8섹션 · 4마디 1줄 · ♩ = 93 · 4/4 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/0Y62Tx6Bwl4",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "OgkWgaVGRE0": {
+      "title": "숲바다 섬마을",
+      "artist": "윤수일",
+      "pdf": "documents/drum-standard/채보_숲바다섬마을_OgkWgaVGRE0_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 5쪽 · 95마디 · 11섹션 · 4마디 1줄 · ♩ = 103 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/OgkWgaVGRE0",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "UJLg_9kny7w": {
+      "title": "흔적",
+      "artist": "최유나",
+      "pdf": "documents/drum-standard/채보_흔적_UJLg_9kny7w_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 4쪽 · 63마디 · 11섹션 · 4마디 1줄 · ♩ = 76 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/UJLg_9kny7w",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "A4A0GjXa-9Y": {
+      "title": "너무 아픈 사랑은 사랑이 아니었음을",
+      "artist": "김광석",
+      "pdf": "documents/drum-standard/채보_너무아픈사랑은사랑이아니었음을_A4A0GjXa-9Y_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 5쪽 · 88마디 · 10섹션 · 4마디 1줄 · ♩ = 70 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/A4A0GjXa-9Y",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "4NLwMm7rsk8": {
+      "title": "그대는 나는",
+      "artist": "송골매",
+      "pdf": "documents/drum-standard/채보_그대는나는_4NLwMm7rsk8_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 4쪽 · 68마디 · 10섹션 · 4마디 1줄 · ♩ = 69 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/4NLwMm7rsk8",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "WUHh0R-1rqI": {
+      "title": "Going Back West",
+      "artist": "Boney M",
+      "pdf": "documents/drum-standard/채보_GoingBackWest_WUHh0R-1rqI_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 6쪽 · 117마디 · 10섹션 · 4마디 1줄 · ♩ = 120 · 4/4 · 마디별 가사 큐)",
+      "pages": 6,
+      "prefix": "scores/WUHh0R-1rqI",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "-XvZGNdaNTU": {
+      "title": "아니벌써",
+      "artist": "산울림",
+      "pdf": "documents/drum-standard/채보_아니벌써_-XvZGNdaNTU_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 5쪽 · 96마디 · 9섹션 · 4마디 1줄 · ♩ = 135 · 4/4 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/-XvZGNdaNTU",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "3eJC9agF1_0": {
+      "title": "Help Me Make It Through the Night",
+      "artist": "Kris Kristofferson",
+      "pdf": "documents/drum-standard/채보_HelpMeMakeItThroughTheNight_3eJC9agF1_0_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 3쪽 · 44마디 · 7섹션 · 4마디 1줄 · ♩ = 78 · 4/4 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/3eJC9agF1_0",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "c9sq5lEgGxA": {
+      "title": "기장갈매기",
+      "artist": "나훈아",
+      "pdf": "documents/drum-standard/채보_기장갈매기_c9sq5lEgGxA_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 3쪽 · 64마디 · 10섹션 · 4마디 1줄 · ♩ = 98 · 4/4 · 마디별 가사 큐)",
+      "pages": 3,
+      "prefix": "scores/c9sq5lEgGxA",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "AWvRXjD9w3s": {
+      "title": "화등",
+      "artist": "김수희",
+      "pdf": "documents/drum-standard/채보_화등_AWvRXjD9w3s_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 유튜브 인쇄 차트 프레임 판독 · 전곡 완곡판 (A4 4쪽 · 73마디 · 17섹션 · 4마디 1줄 · ♩ = 92 · 4/4 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/AWvRXjD9w3s",
+      "added": "2027-01-01",
+      "source": "manual"
+    },
+    "fTCgmXtNMps": {
+      "title": "그날",
+      "artist": "김연숙",
+      "pdf": "documents/drum-standard/채보_그날_fTCgmXtNMps_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 70마디(인쇄 47마디) · 4마디 1줄 · 12/8 ♩ = 72 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/fTCgmXtNMps",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "htjzbxs_KSk": {
+      "title": "종이학",
+      "artist": "전영록",
+      "pdf": "documents/drum-standard/채보_종이학_htjzbxs_KSk_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 96마디(인쇄 92마디) · 4마디 1줄 · 4/4 ♩ = 131 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/htjzbxs_KSk",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "UvSijshk6o4": {
+      "title": "미련 때문에",
+      "artist": "최진희",
+      "pdf": "documents/drum-standard/채보_미련때문에_UvSijshk6o4_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 107마디(인쇄 107마디) · 4마디 1줄 · 4/4 ♩ = 137 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/UvSijshk6o4",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "filaf1Z9RgU": {
+      "title": "같이 있게 해주세요",
+      "artist": "동그라미",
+      "pdf": "documents/drum-standard/채보_같이있게해주세요_filaf1Z9RgU_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 64마디(인쇄 57마디) · 4마디 1줄 · 4/4 ♩ = 82 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/filaf1Z9RgU",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "rdMZuwYukUE": {
+      "title": "어디서 무엇이 되어 다시 만나랴",
+      "artist": "유심초",
+      "pdf": "documents/drum-standard/채보_어디서무엇이되어다시만나랴_rdMZuwYukUE_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 100마디(인쇄 100마디) · 4마디 1줄 · 4/4 ♩ = 126 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/rdMZuwYukUE",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "yRFBZ5l9JbI": {
+      "title": "못난놈",
+      "artist": "진성",
+      "pdf": "documents/drum-standard/채보_못난놈_yRFBZ5l9JbI_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 120마디(인쇄 88마디) · 4마디 1줄 · 4/4 ♩ = 138 · 마디별 가사 큐)",
+      "pages": 6,
+      "prefix": "scores/yRFBZ5l9JbI",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "TZU_SMl9a5Y": {
+      "title": "님이여",
+      "artist": "정의송",
+      "pdf": "documents/drum-standard/채보_님이여_TZU_SMl9a5Y_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 67마디(인쇄 67마디) · 4마디 1줄 · 4/4 ♩ = 64 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/TZU_SMl9a5Y",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "BCEi7tPSvh8": {
+      "title": "일편단심",
+      "artist": "금잔디",
+      "pdf": "documents/drum-standard/채보_일편단심_BCEi7tPSvh8_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 88마디(인쇄 60마디) · 4마디 1줄 · 4/4 ♩ = 104 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/BCEi7tPSvh8",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "nCAGiU4jZEE": {
+      "title": "눈먼사랑",
+      "artist": "유상록",
+      "pdf": "documents/drum-standard/채보_눈먼사랑_nCAGiU4jZEE_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 62마디(인쇄 62마디) · 4마디 1줄 · 12/8 ♩ = 67 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/nCAGiU4jZEE",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "cGNZ9DUgaJQ": {
+      "title": "Yeti",
+      "artist": "Radiorama",
+      "pdf": "documents/drum-standard/채보_Yeti_cGNZ9DUgaJQ_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 7쪽 · 132마디(인쇄 77마디) · 4마디 1줄 · 4/4 ♩ = 105 · 마디별 가사 큐)",
+      "pages": 7,
+      "prefix": "scores/cGNZ9DUgaJQ",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "lhJKL8jxuUQ": {
+      "title": "산다는건",
+      "artist": "홍진영",
+      "pdf": "documents/drum-standard/채보_산다는건_lhJKL8jxuUQ_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 88마디(인쇄 72마디) · 4마디 1줄 · 4/4 ♩ = 107 · 마디별 가사 큐)",
+      "pages": 5,
+      "prefix": "scores/lhJKL8jxuUQ",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "KrVU9wyd_Gg": {
+      "title": "군산항아",
+      "artist": "철희",
+      "pdf": "documents/drum-standard/채보_군산항아_KrVU9wyd_Gg_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 7쪽 · 125마디(인쇄 77마디) · 4마디 1줄 · 4/4 ♩ = 136 · 마디별 가사 큐)",
+      "pages": 7,
+      "prefix": "scores/KrVU9wyd_Gg",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "tuLKUo3p4h4": {
+      "title": "Keep On Loving You",
+      "artist": "REO Speedwagon",
+      "pdf": "documents/drum-standard/채보_KeepOnLovingYou_tuLKUo3p4h4_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 72마디(인쇄 72마디) · 4마디 1줄 · 4/4 ♩ = 85 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/tuLKUo3p4h4",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "kLIi_a7XM6w": {
+      "title": "정거장",
+      "artist": "김수희",
+      "pdf": "documents/drum-standard/채보_정거장_kLIi_a7XM6w_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 78마디(인쇄 62마디) · 4마디 1줄 · 4/4 ♩ = 134 · 마디별 가사 큐)",
+      "pages": 6,
+      "prefix": "scores/kLIi_a7XM6w",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "uS1QjIiLfaI": {
+      "title": "잃어버린 우산",
+      "artist": "우순실",
+      "pdf": "documents/drum-standard/채보_잃어버린우산_uS1QjIiLfaI_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 66마디(인쇄 66마디) · 4마디 1줄 · 4/4 ♩ = 70 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/uS1QjIiLfaI",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "ZxAN_s4otjI": {
+      "title": "모르고",
+      "artist": "나훈아",
+      "pdf": "documents/drum-standard/채보_모르고_ZxAN_s4otjI_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 59마디(인쇄 43마디) · 4마디 1줄 · 4/4 ♩ = 106 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/ZxAN_s4otjI",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "9StxXaMo_2s": {
+      "title": "가져가",
+      "artist": "최진희",
+      "pdf": "documents/drum-standard/채보_가져가_9StxXaMo_2s_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 70마디(인쇄 52마디) · 4마디 1줄 · 4/4 ♩ = 95 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/9StxXaMo_2s",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "e1qKJAEtrP8": {
+      "title": "별빛 같은 나의 사랑아",
+      "artist": "임영웅",
+      "pdf": "documents/drum-standard/채보_별빛같은나의사랑아_e1qKJAEtrP8_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 66마디(인쇄 54마디) · 4마디 1줄 · 12/8 ♩ = 74 · 마디별 가사 큐)",
+      "pages": 4,
+      "prefix": "scores/e1qKJAEtrP8",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "P1h28iyrPV0": {
+      "title": "하늘이여",
+      "artist": "김학래",
+      "pdf": "documents/drum-standard/채보_하늘이여_P1h28iyrPV0_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 109마디(인쇄 99마디) · 4마디 1줄 · 4/4 ♩ = 113 · 마디별 가사 큐)",
+      "pages": 6,
+      "prefix": "scores/P1h28iyrPV0",
+      "added": "2027-01-01",
+      "source": "muse"
+    },
+    "zyQoDNoZtoI": {
+      "title": "It's My Life",
+      "artist": "Bon Jovi",
+      "pdf": "documents/drum-standard/채보_It'sMyLife_zyQoDNoZtoI_v1.0.pdf",
+      "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 111마디(인쇄 86마디) · 4마디 1줄 · 4/4 ♩ = 120 · 마디별 가사 큐)",
+      "pages": 6,
+      "prefix": "scores/zyQoDNoZtoI",
+      "added": "2027-01-01",
+      "source": "muse"
+    }
   }
- }
 }

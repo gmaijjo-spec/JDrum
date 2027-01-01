@@ -772,6 +772,53 @@ TRANSCRIBED = {
         "prefix": "scores/KywLbOMSnQo",
     },
 
+    # ── 매일 5곡 전곡 채보 10회차 (#67~#71, 2027-01-01 19:00 → 유튜브 인쇄 악보 1:1 대조 판독 v2.0 재채보) ──
+    # #67 · 뮤즈 자동 채보(83마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 ♩125 · 63마디 · In 1~8 · A 9~16 · C 17~24 · A″ 25~32 · 간주 33~40 · C′ 41~48(♩=65 휴지) · A″ 49~56 · 계속 57~59 · Out 60~63 Fine)
+    "rZDQp4A1JEA": {
+        "title": "깊은 밤을 날아서",
+        "artist": "이문세",
+        "pdf": "documents/drum-standard/채보_깊은밤을날아서_rZDQp4A1JEA_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 63마디 · 9섹션 · 4마디 1줄 · ♩ = 125 · 4/4 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/rZDQp4A1JEA",
+    },
+    # #68 · 뮤즈 자동 채보(141마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 ♩118 · 80마디 · In 1~14 · A 15~29 · 2/4 30 · A(계속) 31~32 · C 33~52 · 간주 53~60 · 브레이크 61~63 · C′ 64~75 · Out 76~80)
+    "uUKz6BTPnHg": {
+        "title": "Tragedy",
+        "artist": "Bee Gees",
+        "pdf": "documents/drum-standard/채보_Tragedy_uUKz6BTPnHg_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 5쪽 · 80마디 · 9섹션 · 4마디 1줄 · ♩ = 118 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/uUKz6BTPnHg",
+    },
+    # #69 · 뮤즈 자동 채보(120마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 ♩114 · 70마디 · (Ride) In 1~8 · A 9~20 · (Ride) 21~24 · A′ 25~32 · 계속 33~40 · C 41~48 · (Ride) 49~54 · (H.H) 55~56 · 간주(Ride) 57~64 · Out(Ride) 65~68 · rit. 69 · Fine 70)
+    "f9rSBSNtZLQ": {
+        "title": "길",
+        "artist": "김윤아",
+        "pdf": "documents/drum-standard/채보_길_f9rSBSNtZLQ_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 70마디 · 12섹션 · 4마디 1줄 · ♩ = 114 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/f9rSBSNtZLQ",
+    },
+    # #70 · 뮤즈 자동 채보(64마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 ♩85 · 64마디 · In 1~4 · C(Ride) 5~8 · 계속 9~12 · A 13~18 · B 19~20 · (Ride) 21~22 · (H.H) 23~24 · (Ride) 25~26 · C′(Ride) 27~30 · 계속 31~34 · A′ 35~40 · B′ 41~42 · (Ride) 43~44 · (H.H) 45~46 · (Ride) 47~48 · C″(Ride) 49~54 · Out(H.H) 55~62 · (Ride) 63~64 Fine)
+    "dlhlPXjqjUA": {
+        "title": "Heart of Gold",
+        "artist": "Neil Young",
+        "pdf": "documents/drum-standard/채보_HeartofGold_dlhlPXjqjUA_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 4쪽 · 64마디 · 18섹션 · 4마디 1줄 · ♩ = 85 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/dlhlPXjqjUA",
+    },
+    # #71 · 뮤즈 자동 채보(63마디) → 유튜브 인쇄 악보 1:1 대조 v2.0(4/4 1~4 → 12/8 5~56 · ♩. = 70 · 56마디 · In 1~4(4/4) · A 5~8(휴지) · A′ 9~16 · C 17~24 · A″ 25~32 · (Ride) 간주 33~40 · C′ 41~48 · A‴ 49~56(55 rit. · 56 Fine))
+    "IELlGX859No": {
+        "title": "빗속에서",
+        "artist": "이문세",
+        "pdf": "documents/drum-standard/채보_빗속에서_IELlGX859No_v2.0.pdf",
+        "version": "v2.0 · 2027-01-01 · 유튜브 인쇄 악보 1:1 대조 재채보(뮤즈 자동 채보 검수 수정) · 전곡 완곡판 (A4 3쪽 · 56마디 · 8섹션 · 4마디 1줄 · ♩. = 70 · 12/8 (1~4마디 4/4) · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/IELlGX859No",
+    },
+
 }
 # [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
