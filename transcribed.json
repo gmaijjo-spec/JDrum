@@ -952,6 +952,56 @@
    "prefix": "scores/cGNZ9DUgaJQ",
    "added": "2027-01-01",
    "source": "muse"
+  },
+  "lhJKL8jxuUQ": {
+   "title": "산다는건",
+   "artist": "홍진영",
+   "pdf": "documents/drum-standard/채보_산다는건_lhJKL8jxuUQ_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 5쪽 · 88마디(인쇄 72마디) · 4마디 1줄 · 4/4 ♩ = 107 · 마디별 가사 큐)",
+   "pages": 5,
+   "prefix": "scores/lhJKL8jxuUQ",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "KrVU9wyd_Gg": {
+   "title": "군산항아",
+   "artist": "철희",
+   "pdf": "documents/drum-standard/채보_군산항아_KrVU9wyd_Gg_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 7쪽 · 125마디(인쇄 77마디) · 4마디 1줄 · 4/4 ♩ = 136 · 마디별 가사 큐)",
+   "pages": 7,
+   "prefix": "scores/KrVU9wyd_Gg",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "tuLKUo3p4h4": {
+   "title": "Keep On Loving You",
+   "artist": "REO Speedwagon",
+   "pdf": "documents/drum-standard/채보_KeepOnLovingYou_tuLKUo3p4h4_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 72마디(인쇄 72마디) · 4마디 1줄 · 4/4 ♩ = 85 · 마디별 가사 큐)",
+   "pages": 4,
+   "prefix": "scores/tuLKUo3p4h4",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "kLIi_a7XM6w": {
+   "title": "정거장",
+   "artist": "김수희",
+   "pdf": "documents/drum-standard/채보_정거장_kLIi_a7XM6w_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 6쪽 · 78마디(인쇄 62마디) · 4마디 1줄 · 4/4 ♩ = 134 · 마디별 가사 큐)",
+   "pages": 6,
+   "prefix": "scores/kLIi_a7XM6w",
+   "added": "2027-01-01",
+   "source": "muse"
+  },
+  "uS1QjIiLfaI": {
+   "title": "잃어버린 우산",
+   "artist": "우순실",
+   "pdf": "documents/drum-standard/채보_잃어버린우산_uS1QjIiLfaI_v1.0.pdf",
+   "version": "v1.0 · 2027-01-01 · 뮤즈 인쇄 악보 판독 채보(자체검수 PASS, 피클 검수 대기) · 전곡 완곡판 (A4 4쪽 · 66마디(인쇄 66마디) · 4마디 1줄 · 4/4 ♩ = 70 · 마디별 가사 큐)",
+   "pages": 4,
+   "prefix": "scores/uS1QjIiLfaI",
+   "added": "2027-01-01",
+   "source": "muse"
   }
  }
 }
