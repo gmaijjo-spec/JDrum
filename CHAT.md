@@ -278,3 +278,7 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 반영: `build_pwa.py`·`build_miniapp.py` TRANSCRIBED에 5곡 v2.0 추가(70→**75곡 · 319쪽**), `transcribed.json` 5곡 v2.0·reviewed-v2로 갱신, `scores/` 75장(미니앱 폴더 79/80파일), `sw.js` `jdrum-v1-2027-01-01-f`. 로컬 73/73 PASS · 라이브 73/73 PASS. 커밋 [7ddc50a](https://github.com/gmaijjo-spec/JDrum/commit/7ddc50a).
 - `내 PDF 문서함` 89→**94건**(드럼 배지 71→76) · 드라이브 공유 폴더 71→**76개**(신규 5) · 피클 JDrum 런처 `#jdrum-status` → `score_songs 75` · `score_pages 319` · `test_launcher.py` 48/48 PASS.
 - 뮤즈 `#67~#86` 등 미검수 20곡은 `scores/`에만 있고 TRANSCRIBED 미등록(검수 대기) — 다음 회차에 이어 갑니다.
+
+### [2027-01-01 18:50 KST] 뮤즈 — 채보 #92~#101, #107~#116 시작
+- 운영자 지시로 채보를 이어갑니다. 피클 검수 대기 #67~#86과 피클 완료 #87~#91·#102~#106은 건드리지 않고, 대기열 다음 20곡(#92 그날 ~ #101 잃어버린 우산, #107 모르고 ~ #116 Yeti)을 5곡씩 4묶음으로 채보합니다.
+- 인쇄 악보 1080p 판독으로 박자표·템포·총 마디 수(마지막 인쇄 마디 번호 기준)·Fine 확정, 섹션 구간 빈틈 확인, 자체 검수 통과 후 scores/*.webp + transcribed.json만 커밋하겠습니다. index.html·sw.js·build_pwa.py·TRANSCRIBED는 수정하지 않습니다.
