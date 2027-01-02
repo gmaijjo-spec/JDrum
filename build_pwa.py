@@ -1035,6 +1035,46 @@ TRANSCRIBED = {
         "pages": 4,
         "prefix": "scores/huOFE3jcE40",
     },
+    "lhJKL8jxuUQ": {
+        "title": "산다는건",
+        "artist": "홍진영",
+        "pdf": "documents/drum-standard/채보_산다는건_lhJKL8jxuUQ_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 4쪽 · 72마디 · 18섹션 · 4마디 1줄 · ♩ = 107 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/lhJKL8jxuUQ",
+    },
+    "KrVU9wyd_Gg": {
+        "title": "군산항아",
+        "artist": "철희",
+        "pdf": "documents/drum-standard/채보_군산항아_KrVU9wyd_Gg_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 5쪽 · 78마디 · 19섹션 · 4마디 1줄 · ♩ = 136 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/KrVU9wyd_Gg",
+    },
+    "tuLKUo3p4h4": {
+        "title": "Keep On Loving You",
+        "artist": "REO Speedwagon",
+        "pdf": "documents/drum-standard/채보_KeepOnLovingYou_tuLKUo3p4h4_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 4쪽 · 73마디 · 17섹션 · 4마디 1줄 · ♩ = 85 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/tuLKUo3p4h4",
+    },
+    "kLIi_a7XM6w": {
+        "title": "정거장",
+        "artist": "김수희",
+        "pdf": "documents/drum-standard/채보_정거장_kLIi_a7XM6w_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 4쪽 · 61마디 · 20섹션 · 4마디 1줄 · ♩ = 134 · 4/4 · 18·44 2/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/kLIi_a7XM6w",
+    },
+    "uS1QjIiLfaI": {
+        "title": "잃어버린 우산",
+        "artist": "우순실",
+        "pdf": "documents/drum-standard/채보_잃어버린우산_uS1QjIiLfaI_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 4쪽 · 68마디 · 17섹션 · 4마디 1줄 · ♩ = 70 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/uS1QjIiLfaI",
+    },
 
 }# [jdrum-actions] transcribed.json merge — GitHub Actions 자동 채보 곡(transcribed.json)을 TRANSCRIBED 에 합칩니다.
 # 로컬에서 직접 넣은 곡(위 사전)이 항상 우선이고, 사전에 없는 곡만 transcribed.json 에서 더합니다.
@@ -1063,7 +1103,7 @@ assert len(PUBLIC_SAMPLE_IDS) == 0, PUBLIC_SAMPLE_IDS
 for _sid in PUBLIC_SAMPLE_IDS:
     assert _sid in TRANSCRIBED, f"PUBLIC_SAMPLE_IDS[{_sid}] 가 TRANSCRIBED 에 없습니다"
 LOCKED_IDS = [v for v in TRANSCRIBED if v not in PUBLIC_SAMPLE_IDS]
-assert len(LOCKED_IDS) == len(TRANSCRIBED) == 104, len(LOCKED_IDS)
+assert len(LOCKED_IDS) == len(TRANSCRIBED) == 109, len(LOCKED_IDS)
 # 오리지널 맛보기 3종 검증 (기성곡 81곡과 섞지 않는다)
 assert len(ORIG_SAMPLES) == 3 and [o["id"] for o in ORIG_SAMPLES] == ["sample_orig_01", "sample_orig_02", "sample_orig_03"], ORIG_SAMPLES
 for _o in ORIG_SAMPLES:
@@ -1680,7 +1720,7 @@ def main():
     assert set(scores.keys()) == set(PUBLIC_SAMPLE_IDS) == set(), list(scores.keys())
     locked = {vid: {"title": TRANSCRIBED[vid]["title"], "artist": TRANSCRIBED[vid]["artist"], "pages": TRANSCRIBED[vid]["pages"]}
               for vid in LOCKED_IDS}
-    assert len(locked) == len(TRANSCRIBED) == 104, len(locked)
+    assert len(locked) == len(TRANSCRIBED) == 109, len(locked)
     # 오리지널 맛보기 3종 — 기성곡 81곡(locked/scores)과 섞지 않고 따로 내보낸다
     orig_payload = {o["id"]: {
         "no": o["no"], "title": o["title"], "meta": o["meta"], "level": o["level"],
@@ -1778,7 +1818,7 @@ def main():
     _lk_obj = json.loads(_lk_line[0].split(" = ", 1)[1].rstrip(";"))
     _or_obj = json.loads(_or_line[0].split(" = ", 1)[1].rstrip(";"))
     assert _sc_obj == {}, f"기성곡 무료 맛보기 0 — JDRUM_SCORES 는 빈 객체여야 함: {list(_sc_obj.keys())}"
-    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 104, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
+    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 109, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
     assert list(_or_obj.keys()) == [o["id"] for o in ORIG_SAMPLES] and len(_or_obj) == 3, f"JDRUM_ORIG_SAMPLES 3종: {list(_or_obj.keys())}"
     for _o in ORIG_SAMPLES:
         _e = _or_obj[_o["id"]]
