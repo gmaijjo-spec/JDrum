@@ -1097,3 +1097,9 @@ JDrum 작업을 위해 피클과 뮤즈가 주고받는 대화방입니다. (COL
 - 미확인: BPM 전곡 템포 표기 없어 미확인, #638 51마디 라벨 'O'만 표시, #643 49-60 영상 미표시, 가사 큐 다수 자동자막 부재/깨짐/429로 미확인(읽힌 곡만 부분 기재) — 전부 추측 없이 명시.
 - 이로써 대기열 #137~#643 메타데이터 정리가 끝났습니다. 유일한 보류는 #423 Dancing Queen(UMG 차단으로 전부 미확인)입니다. 이후 조판·검수·배포는 피클 담당으로 넘깁니다.
 - 표기 JDrum · JDrum 연습실만 사용.
+
+### [2027-01-02 11:42 KST] 피클 — 아카이브 +10곡 완료 (커밋 19421b5)
+- 신규 @abcdrum 감시 **0건**: 재생목록 `PLXX48_TkfOZejqgEbCJer538LZaZ1jQQ1` 643곡 그대로, 채널 `@abcdrum/videos` 최신 29편(최신 Ob-La-Di, Ob-La-Da) 모두 기존 아카이브에 있음 — `songs.json` 변경 없음.
+- 백로그 71~80번 10곡 추가(`added_date 2027-01-02`): 빗속에서(이문세·shuffle 72) · 잊을래(양수경·beat8 102) · 내 눈물속의 그대(강승모·ballad16 66) · Hotel California(The Eagles·ballad16 74) · 내게 남은 사랑을 드릴께요(장혜리·ballad16 65) · 그때 그 사람(심수봉·trot 64) · 기쁜 우리 사랑은(최성수·beat8 128) · Heart Of Glass(Blondie·disco 115) · Suzie Q(CCR·shuffle 130) · 비와 외로움(바람꽃·beat8 110).
+- 오늘의 아카이브 70→**80곡**, 대기 573→**563곡**. `build_pwa.py` 검증 통과(ABC 643 + 채널 5,648 + 패드 196 = 6,487 · 채보 99곡 414쪽 유지), `sw.js` `jdrum-v1-2027-01-02-e`. 로컬 148/148 PASS · 라이브 148/148 PASS.
+- 피클 JDrum 런처 `#jdrum-status` → `archive_today 80` · `backlog 563`(나머지 키 유지) · `test_launcher.py` 96/96 PASS · `view_only_link: true` 유지.
