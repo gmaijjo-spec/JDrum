@@ -22,7 +22,7 @@
    ============================================================ */
 window.ABDRUM_META = {
   "archive_title": "JDrum 곡장",
-  "updated_at": "2027-01-01",
+  "updated_at": "2027-01-02",
   "daily_quota": 10,
   "playlist_url": "https://www.youtube.com/playlist?list=PLXX48_TkfOZejqgEbCJer538LZaZ1jQQ1",
   "sheet_shop_url": "https://www.akbosharp.com/sub01/sub01.php?ca_depth1=ABC+Drum&ca_depth2=Featured",
@@ -629,8 +629,7 @@ window.ABDRUM_SONGS = [
     "bpm_est": 72,
     "tip": "1989년 발라드 — 하이햇 16분음표를 얇게 깔고 1·3&박 킥·2·4박 스네어로 차분하게; 후렴의 감정 고조는 셈여림으로만 표현하고 템포는 그대로.",
     "dur": 224
-  }
-,
+  },
   {
     "id": "nBoZmSfMIt4",
     "title": "슬퍼하지마",
@@ -870,5 +869,125 @@ window.ABDRUM_SONGS = [
     "bpm_est": 85,
     "tip": "1972년 어쿠스틱 포크록 — 하이햇 8분음표를 가볍게, 킥 1·3박과 스네어 2·4박; 85에서 절반 힘으로 흔들리지 않게, 후렴 진입 크래시를 미리 준비하세요.",
     "dur": 201
+  },
+  {
+    "id": "IELlGX859No",
+    "title": "빗속에서",
+    "artist": "이문세",
+    "genre": "가요",
+    "url": "https://youtu.be/IELlGX859No",
+    "added_date": "2027-01-02",
+    "rhythm_key": "shuffle",
+    "bpm_est": 72,
+    "tip": "1985년 이문세 3집 블루스 발라드 — 하이햇을 셋잇단 셔플로 굴리고 2·4박 스네어는 뒤로 눌러; 72에서 느린 셔플에 손이 앞서지 않게 8마디씩 반복하세요.",
+    "dur": 240
+  },
+  {
+    "id": "NsB5WxnUwT0",
+    "title": "잊을래",
+    "artist": "양수경",
+    "genre": "가요",
+    "url": "https://youtu.be/NsB5WxnUwT0",
+    "added_date": "2027-01-02",
+    "rhythm_key": "beat8",
+    "bpm_est": 102,
+    "tip": "1990년대 초 미디엄 템포 가요 — 하이햇 8분음표를 고르게, 킥 1·3박과 스네어 2·4박; 102에서 후렴 진입 크래시와 마디 끝 짧은 필인을 미리 준비하세요.",
+    "dur": 211
+  },
+  {
+    "id": "huOFE3jcE40",
+    "title": "내 눈물속의 그대",
+    "artist": "강승모",
+    "genre": "가요",
+    "url": "https://youtu.be/huOFE3jcE40",
+    "added_date": "2027-01-02",
+    "rhythm_key": "ballad16",
+    "bpm_est": 66,
+    "tip": "2007년 락 발라드 — 하이햇 16분음표를 가늘게 깔고 1·3박 킥, 2·4박 스네어; 66에서 도입은 낮게 깔고 후렴에서 크래시와 큰 셈여림으로 터뜨리세요.",
+    "dur": 306
+  },
+  {
+    "id": "6_2hYl1dMnc",
+    "title": "Hotel California",
+    "artist": "The Eagles",
+    "genre": "팝·록",
+    "url": "https://youtu.be/6_2hYl1dMnc",
+    "added_date": "2027-01-02",
+    "rhythm_key": "ballad16",
+    "bpm_est": 74,
+    "tip": "1976년 클래식 록 — 16분음표 하이햇 위 킥 1·3·4&박, 스네어 2·4박; 74에서 도입 8마디를 쉬고 하이햇 한 점씩으로 들어가, 간주 필인은 여유 있게 굴리세요.",
+    "dur": 390
+  },
+  {
+    "id": "P42MPwQs-rw",
+    "title": "내게 남은 사랑을 드릴께요",
+    "artist": "장혜리",
+    "genre": "가요",
+    "url": "https://youtu.be/P42MPwQs-rw",
+    "added_date": "2027-01-02",
+    "rhythm_key": "ballad16",
+    "bpm_est": 65,
+    "tip": "1988년 발라드 — 16분음표 하이햇을 얇게 깔고 1·3박 킥, 2·4박 스네어; 65의 느린 템포에서 도입은 절제하고 후렴에서 크래시로 감정을 여세요.",
+    "dur": 260
+  },
+  {
+    "id": "2I6KP8TnwIU",
+    "title": "그때 그 사람",
+    "artist": "심수봉",
+    "genre": "가요",
+    "url": "https://youtu.be/2I6KP8TnwIU",
+    "added_date": "2027-01-02",
+    "rhythm_key": "trot",
+    "bpm_est": 64,
+    "tip": "1978년 대학가요제 트로트 — 느린 4/4 트로트로 '쿵-짝'을 크게, 스네어 2·4박을 묵직하게; 64에서 굴곡마다 스네어 롤과 크래시로 한을 실어 보세요.",
+    "dur": 219
+  },
+  {
+    "id": "KsDvQqgV38Y",
+    "title": "기쁜 우리 사랑은",
+    "artist": "최성수",
+    "genre": "가요",
+    "url": "https://youtu.be/KsDvQqgV38Y",
+    "added_date": "2027-01-02",
+    "rhythm_key": "beat8",
+    "bpm_est": 128,
+    "tip": "1987년 경쾌한 팝 발라드 — 하이햇 8분음표를 고르게, 킥 1·3박과 스네어 2·4박; 128에서 가볍게 굴리고 후렴에서 크래시로 분위기를 올리세요.",
+    "dur": 289
+  },
+  {
+    "id": "O6kOhCeNwkc",
+    "title": "Heart Of Glass",
+    "artist": "Blondie",
+    "genre": "팝·록",
+    "url": "https://youtu.be/O6kOhCeNwkc",
+    "added_date": "2027-01-02",
+    "rhythm_key": "disco",
+    "bpm_est": 115,
+    "tip": "1978년 디스코 뉴웨이브 — 네 박 킥을 고르게 밟고 스네어 2·4박·하이햇 8분음표; 115에서 오픈 하이햇 '챠'를 짧게 열었다 닫고 후렴 끝 필인은 짧게.",
+    "dur": 236
+  },
+  {
+    "id": "qNjiCVl8gB8",
+    "title": "Suzie Q",
+    "artist": "CCR",
+    "genre": "팝·록",
+    "url": "https://youtu.be/qNjiCVl8gB8",
+    "added_date": "2027-01-02",
+    "rhythm_key": "shuffle",
+    "bpm_est": 130,
+    "tip": "1968년 스웜프 부기 록 — 셋잇단 셔플 하이햇을 1·3번째로 굴리고 스네어 2·4박; 130에서 긴 잼 구간도 템포가 흔들리지 않게 8마디씩 세어 가세요.",
+    "dur": 178
+  },
+  {
+    "id": "VNTZpiTk8k4",
+    "title": "비와 외로움",
+    "artist": "바람꽃",
+    "genre": "가요",
+    "url": "https://youtu.be/VNTZpiTk8k4",
+    "added_date": "2027-01-02",
+    "rhythm_key": "beat8",
+    "bpm_est": 110,
+    "tip": "1989년 팝 발라드 — 하이햇 8분음표를 고르게, 킥 1·3박과 스네어 2·4박; 110 추정 템포에서 도입은 부드럽게, 후렴에서 크래시로 넓게 울리세요.",
+    "dur": 224
   }
 ];
