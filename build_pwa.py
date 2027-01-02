@@ -451,13 +451,13 @@ TRANSCRIBED = {
         "pages": 4,
         "prefix": "scores/DuxWgyuDMcw",
     },
-    # #36 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩82 · In II 1~4 피아노 인트로(3마디 드럼 휴지 + 4마디 픽업) · A II 5~20·45~60 · C II 후렴 29~44·61~76·85~92 · BR II 기타 솔로 77~84 · 100마디 rit. Fine)
+    # #36 · v2.0 유튜브 인쇄 차트 24시스템 직접 판독 재채보(4/4 · ♩82 · In 1~4 피아노 인트로(3마디 휴지+4마디 픽업) · A 5~12 · B 13~20 · C(프리코러스) 21~24 · (Ride) C 25~88(A′·B′·C′·BR·C″·C(3) 경유) · Out 89~96 · 96마디 rit./Fine · 2027-01-02 B·B′·BR 1박 크래시 마디 플로어탐 제거)
     "p4_ejKpszs8": {
         "title": "Don't Look Back In Anger",
         "artist": "Oasis",
-        "pdf": "documents/drum-standard/채보_DontLookBackInAnger_p4_ejKpszs8_v1.0.pdf",
-        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 5쪽 · 100마디 · 9섹션 · 4마디 1줄 · ♩ = 82 · 4/4 · 마디별 가사 큐)",
-        "pages": 5,
+        "pdf": "documents/drum-standard/채보_DontLookBackInAnger_p4_ejKpszs8_v2.0.pdf",
+        "version": "v2.0 · 2027-01-02 · 유튜브 인쇄 차트 1:1 대조 재채보(B·B′·BR 1박 크래시 마디 플로어탐 제거) · 전곡 완곡판 (A4 6쪽 · 96마디 · 24섹션 · 4마디 1줄 · ♩ = 82 · 4/4 · 마디별 가사 큐)",
+        "pages": 6,
         "prefix": "scores/p4_ejKpszs8",
     },
     # #37 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩115 · In II 1~8 하이햇 2·4박만 · A II 9~24 메인 그루브 · 브레이크다운 25~32·89~96 · 후렴 41~56·73~88·97~112 · 112마디 Fine)
@@ -507,12 +507,12 @@ TRANSCRIBED = {
         "pages": 5,
         "prefix": "scores/TSZeMHSU8a0",
     },
-    # #42 · 영상 인쇄 악보 오버레이 대조(4/4 · ♩72 · In II 1~14 드럼 휴지(영상 앞 12마디는 스토리 장면) · B II 17~32 · C II 33~45 · B′ II 46~57 · Out II (Ride) 58~65 · 65마디 Fine)
+    # #42 · v2.0 유튜브 인쇄 악보 1:1 재대조 수정판(4/4 · ♩72 · In 1~16(1~14 휴지 · 15 크래시+킥 진입 · 16 S+FT 필인) · B 17~24 · BR 25~41 · C(Half Open) 42~45 · B′ 46~57 · Out(Ride) 58~64 · 64마디 Fine · 2027-01-02)
     "PS7m1N0pMGY": {
         "title": "나는 반딧불",
         "artist": "황가람",
-        "pdf": "documents/drum-standard/채보_나는반딧불_PS7m1N0pMGY_v1.0.pdf",
-        "version": "v1.0 · 2026-12-31 · 유튜브 인쇄 악보 1:1 대조 · 전곡 완곡판 (A4 4쪽 · 65마디 · 5섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 마디별 가사 큐)",
+        "pdf": "documents/drum-standard/채보_나는반딧불_PS7m1N0pMGY_v2.0.pdf",
+        "version": "v2.0 · 2027-01-02 · 유튜브 인쇄 악보 1:1 재대조 수정판(1~14 휴지 · 15 진입 · BR 25~41 · 64 Fine) · 전곡 완곡판 (A4 4쪽 · 64마디 · 6섹션 · 4마디 1줄 · ♩ = 72 · 4/4 · 마디별 가사 큐)",
         "pages": 4,
         "prefix": "scores/PS7m1N0pMGY",
     },
