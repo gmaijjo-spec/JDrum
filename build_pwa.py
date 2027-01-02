@@ -875,6 +875,46 @@ TRANSCRIBED = {
         "pages": 3,
         "prefix": "scores/oPOqE0Gm4JU",
     },
+    "fTCgmXtNMps": {
+        "title": "그날",
+        "artist": "김연숙",
+        "pdf": "documents/drum-standard/채보_그날_fTCgmXtNMps_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 3쪽 · 47마디 · 12섹션 · 4마디 1줄 · 12/8 ♩ = 72 · 마디별 가사 큐)",
+        "pages": 3,
+        "prefix": "scores/fTCgmXtNMps",
+    },
+    "htjzbxs_KSk": {
+        "title": "종이학",
+        "artist": "전영록",
+        "pdf": "documents/drum-standard/채보_종이학_htjzbxs_KSk_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 5쪽 · 92마디 · 22섹션 · 4마디 1줄 · ♩ = 131 · 4/4 · 마디별 가사 큐)",
+        "pages": 5,
+        "prefix": "scores/htjzbxs_KSk",
+    },
+    "UvSijshk6o4": {
+        "title": "미련 때문에",
+        "artist": "최진희",
+        "pdf": "documents/drum-standard/채보_미련때문에_UvSijshk6o4_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 6쪽 · 107마디 · 27섹션 · 4마디 1줄 · ♩ = 137 · 4/4 · 마디별 가사 큐)",
+        "pages": 6,
+        "prefix": "scores/UvSijshk6o4",
+    },
+    "filaf1Z9RgU": {
+        "title": "같이 있게 해주세요",
+        "artist": "동그라미",
+        "pdf": "documents/drum-standard/채보_같이있게해주세요_filaf1Z9RgU_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 4쪽 · 59마디 · 15섹션 · 4마디 1줄 · ♩ = 82 · 4/4 · 마디별 가사 큐)",
+        "pages": 4,
+        "prefix": "scores/filaf1Z9RgU",
+    },
+    "rdMZuwYukUE": {
+        "title": "어디서 무엇이 되어 다시 만나랴",
+        "artist": "유심초",
+        "pdf": "documents/drum-standard/채보_어디서무엇이되어다시만나랴_rdMZuwYukUE_v1.0.pdf",
+        "version": "v1.0 · 2027-01-02 · 유튜브 인쇄 악보 대조 채보 · 전곡 완곡판 (A4 6쪽 · 100마디 · 25섹션 · 4마디 1줄 · ♩ = 126 · 4/4 · 마디별 가사 큐)",
+        "pages": 6,
+        "prefix": "scores/rdMZuwYukUE",
+    },
     "nanZWkHN9uI": {
         "title": "나는 당신께 사랑을 원하지 않았어요",
         "artist": "홍서범",
@@ -1023,7 +1063,7 @@ assert len(PUBLIC_SAMPLE_IDS) == 0, PUBLIC_SAMPLE_IDS
 for _sid in PUBLIC_SAMPLE_IDS:
     assert _sid in TRANSCRIBED, f"PUBLIC_SAMPLE_IDS[{_sid}] 가 TRANSCRIBED 에 없습니다"
 LOCKED_IDS = [v for v in TRANSCRIBED if v not in PUBLIC_SAMPLE_IDS]
-assert len(LOCKED_IDS) == len(TRANSCRIBED) == 99, len(LOCKED_IDS)
+assert len(LOCKED_IDS) == len(TRANSCRIBED) == 104, len(LOCKED_IDS)
 # 오리지널 맛보기 3종 검증 (기성곡 81곡과 섞지 않는다)
 assert len(ORIG_SAMPLES) == 3 and [o["id"] for o in ORIG_SAMPLES] == ["sample_orig_01", "sample_orig_02", "sample_orig_03"], ORIG_SAMPLES
 for _o in ORIG_SAMPLES:
@@ -1640,7 +1680,7 @@ def main():
     assert set(scores.keys()) == set(PUBLIC_SAMPLE_IDS) == set(), list(scores.keys())
     locked = {vid: {"title": TRANSCRIBED[vid]["title"], "artist": TRANSCRIBED[vid]["artist"], "pages": TRANSCRIBED[vid]["pages"]}
               for vid in LOCKED_IDS}
-    assert len(locked) == len(TRANSCRIBED) == 99, len(locked)
+    assert len(locked) == len(TRANSCRIBED) == 104, len(locked)
     # 오리지널 맛보기 3종 — 기성곡 81곡(locked/scores)과 섞지 않고 따로 내보낸다
     orig_payload = {o["id"]: {
         "no": o["no"], "title": o["title"], "meta": o["meta"], "level": o["level"],
@@ -1738,7 +1778,7 @@ def main():
     _lk_obj = json.loads(_lk_line[0].split(" = ", 1)[1].rstrip(";"))
     _or_obj = json.loads(_or_line[0].split(" = ", 1)[1].rstrip(";"))
     assert _sc_obj == {}, f"기성곡 무료 맛보기 0 — JDRUM_SCORES 는 빈 객체여야 함: {list(_sc_obj.keys())}"
-    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 99, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
+    assert set(_lk_obj.keys()) == set(LOCKED_IDS) and len(_lk_obj) == len(TRANSCRIBED) == 104, f"JDRUM_LOCKED {len(_lk_obj)}곡 != {len(LOCKED_IDS)}"
     assert list(_or_obj.keys()) == [o["id"] for o in ORIG_SAMPLES] and len(_or_obj) == 3, f"JDRUM_ORIG_SAMPLES 3종: {list(_or_obj.keys())}"
     for _o in ORIG_SAMPLES:
         _e = _or_obj[_o["id"]]
