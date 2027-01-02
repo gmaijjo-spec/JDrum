@@ -553,7 +553,7 @@
   </footer>
 </div>
 
-<!-- ───────── 미채보 곡 PDF 요청(복사) 하단 시트 (회색 PDF 버튼 → 요청 문구 복사) ───────── -->
+<!-- ───────── 미채보 곡 PDF 요청 하단 시트 (회색 PDF 버튼 → 원클릭 자동 접수 + 요청 문구 복사) ───────── -->
 <div class="scrim" id="pdfScrim" hidden></div>
 <section class="sheet" id="pdfSheet" role="dialog" aria-modal="true" aria-labelledby="pdfSheetTitle" hidden>
   <div class="grab" aria-hidden="true"></div>
@@ -562,8 +562,9 @@
   <p class="sheetmeta" id="pdfSheetMeta"></p>
   <p class="sheetmsg" id="pdfSheetMsg" role="button" tabindex="0" aria-label="요청 문구 다시 복사하기"></p>
   <p class="hint" id="pdfSheetStat" aria-live="polite"></p>
+  <button class="btn primary sheetprompt" id="pdfSubmit" type="button">⚡ 자동 채보 요청하기</button>
   <div class="sheetacts">
-    <button class="btn primary" id="pdfCopy" type="button">복사하기</button>
+    <button class="btn" id="pdfCopy" type="button">복사하기</button>
     <a class="btn" id="pdfYt" href="https://youtu.be/" target="_blank" rel="noopener">유튜브에서 열기</a>
   </div>
   <!-- GitHub Actions 자동 채보 (토큰을 이 기기에 저장한 사람에게만 보임) -->
@@ -587,7 +588,7 @@
     </div>
     <p class="hint">토큰은 이 브라우저(localStorage)에만 저장되고, GitHub Actions 요청 외에는 어디에도 보내지 않아요. 언제든 지울 수 있어요.</p>
   </div>
-  <p class="hint">곡명·채널·유튜브 주소가 복사됩니다. 채팅이나 메모에 붙여 넣어 채보를 요청하세요.</p>
+  <p class="hint">⚡ 자동 채보 요청하기를 누르면 채보 대기열에 바로 접수돼요. 접수가 안 될 때는 복사하기로 곡명·채널·유튜브 주소를 복사해 채팅이나 메모에 붙여 넣어 요청하세요.</p>
   <button class="btn close" id="pdfClose" type="button">닫기</button>
 </section>
 

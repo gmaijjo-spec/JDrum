@@ -2471,6 +2471,61 @@
     copyTextAsync(pdfReqText, function () { pdfReqStatus('복사됨'); },
       function () { pdfReqStatus('아래 문구를 눌러 복사하세요'); });
   }
+  /* ─────────── 원클릭 자동 채보 요청 (Supabase 대기열 score_requests) ───────────
+     · JDrum Supabase 프로젝트에 공개(publishable) 키로 RPC jd_submit_score_request만 호출한다.
+       (공개 키로는 요청 표를 읽을 수 없고, pending 접수만 가능하다.)
+     · '⚡ 자동 채보 요청하기' → 접수되면 '✅ 채보 대기열에 접수됐어요!', 이미 있으면 '이미 대기열에 올라와 있어요'.
+     · 네트워크 오류면 요청 문구를 클립보드에 복사해 두고 복사하기 안내를 보여 준다. */
+  var SB_URL = 'https://nsmyphrgrxmpgsedvwvm.supabase.co';
+  var SB_ANON = 'sb_publishable_nQ0_4riY6ubIsRP_dW-IUA_yYajSK0M';
+  var PDF_SUBMIT_QUEUED = '✅ 채보 대기열에 접수됐어요! (자동으로 순서대로 채보해요)';
+  var PDF_SUBMIT_DUP = '이미 대기열에 올라와 있어요';
+  var PDF_SUBMIT_FALLBACK = '지금은 자동 접수가 안 돼요 — 복사하기를 눌러 요청 문구를 채팅·메모에 붙여 넣어 주세요.';
+  var pdfSubBusy = false;
+  function pdfSubmitBtn() { return $('pdfSubmit'); }
+  function pdfSubmitSetBusy(on) {
+    pdfSubBusy = on;
+    var b = pdfSubmitBtn();
+    if (!b) return;
+    b.disabled = on;
+    if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy');
+  }
+  function pdfSubmitFailFallback() {
+    pdfSubmitSetBusy(false);
+    if (pdfReqText) copyTextAsync(pdfReqText, function () {}, function () {});
+    pdfReqStatus(PDF_SUBMIT_FALLBACK);
+  }
+  function pdfSubmitRequest() {
+    if (pdfSubBusy || !autoVid) return;
+    pdfSubmitSetBusy(true);
+    pdfReqStatus('접수 중…');
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 10000) : null;
+    var opts = {
+      method: 'POST',
+      headers: { 'apikey': SB_ANON, 'Authorization': 'Bearer ' + SB_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_video_id: autoVid, p_title: autoTitle || '', p_channel: autoArtist || '', p_note: '' })
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(SB_URL + '/rest/v1/rpc/jd_submit_score_request', opts)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (timer) clearTimeout(timer);
+        pdfSubmitSetBusy(false);
+        var st = data && data.status;
+        if (data && data.ok && st === 'queued') { pdfReqStatus(PDF_SUBMIT_QUEUED); return; }
+        if (data && data.ok && st === 'already_queued') { pdfReqStatus(PDF_SUBMIT_DUP); return; }
+        if (data && data.message) { pdfReqStatus(data.message + ' — 복사하기를 눌러 요청 문구를 채팅·메모에 붙여 넣어 주세요.'); return; }
+        pdfReqStatus(PDF_SUBMIT_FALLBACK);
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        pdfSubmitFailFallback();
+      });
+  }
   function openPdfReqSheet(btn) {
     var vid = btn.getAttribute('data-vid') || '';
     var title = btn.getAttribute('data-t') || '';
@@ -2488,10 +2543,12 @@
     yt.setAttribute('rel', 'noopener');
     yt.setAttribute('aria-label', (title || '곡') + ' 유튜브에서 열기');
     $('pdfSheetStat').textContent = '';
+    pdfSubBusy = false;
+    if ($('pdfSubmit')) { $('pdfSubmit').disabled = false; $('pdfSubmit').removeAttribute('aria-busy'); }
     $('pdfScrim').hidden = false;
     $('pdfSheet').hidden = false;
     document.body.classList.add('sheetopen');
-    try { $('pdfCopy').focus({ preventScroll: true }); } catch (e) {}
+    try { $('pdfSubmit').focus({ preventScroll: true }); } catch (e) {}
     autoRefreshUI();
     // 버튼을 누른 그 자리에서 바로 복사 시도
     pdfReqCopy();
@@ -3087,9 +3144,10 @@
       if (!$('scoreViewer').hidden) closeScoreViewer();
     });
 
-    // PDF 요청(복사) 하단 시트
+    // PDF 요청(원클릭 자동 접수 + 복사) 하단 시트
     $('pdfClose').addEventListener('click', closePdfReqSheet);
     $('pdfScrim').addEventListener('click', closePdfReqSheet);
+    if ($('pdfSubmit')) $('pdfSubmit').addEventListener('click', pdfSubmitRequest);
     $('pdfCopy').addEventListener('click', pdfReqCopy);
     $('pdfSheetMsg').addEventListener('click', pdfReqCopy);
     // GitHub Actions 자동 채보 (토큰을 저장한 기기 전용)

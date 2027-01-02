@@ -44,7 +44,18 @@ def main():
         browser = p.chromium.launch(env={**os.environ, "LD_LIBRARY_PATH": "/workspace/.cache/sysroot/usr/lib/x86_64-linux-gnu"})
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, locale="ko-KR", permissions=["clipboard-read", "clipboard-write"])
         pg = ctx.new_page()
-        pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        def _on_console(m):
+            if m.type != "error":
+                return
+            try:
+                loc = (m.location or {}).get("url", "")
+            except Exception:
+                loc = ""
+            # 원클릭 채보 접수 테스트에서 가로챈 Supabase 요청의 의도된 오류 로그는 제외
+            if "nsmyphrgrxmpgsedvwvm.supabase.co" in loc:
+                return
+            errors.append(m.text)
+        pg.on("console", _on_console)
         pg.on("pageerror", lambda e: errors.append(str(e)))
 
         resp = pg.goto(URL, wait_until="networkidle")
@@ -579,6 +590,69 @@ def main():
         pg.keyboard.press("Escape")
         pg.wait_for_timeout(200)
         check("PDF 요청 시트 Esc 닫기", pg.evaluate("document.getElementById('pdfSheet').hidden") is True)
+
+        # 3-3b) 원클릭 자동 채보 요청 (Supabase 대기열 score_requests) — RPC를 가로채 검증
+        SUBMIT_MSG_Q = "✅ 채보 대기열에 접수됐어요! (자동으로 순서대로 채보해요)"
+        SUBMIT_MSG_DUP = "이미 대기열에 올라와 있어요"
+        SUBMIT_MSG_ERR = "지금은 자동 접수가 안 돼요 — 복사하기를 눌러 요청 문구를 채팅·메모에 붙여 넣어 주세요."
+        SB_URL_EXP = "https://nsmyphrgrxmpgsedvwvm.supabase.co/rest/v1/rpc/jd_submit_score_request"
+        SB_KEY_EXP = "sb_publishable_nQ0_4riY6ubIsRP_dW-IUA_yYajSK0M"
+        pg.evaluate("document.querySelector('#pageList .row[data-id=\"8pxr-qce13U\"] .chip.pdf.req').click()")
+        pg.wait_for_timeout(500)
+        sub_ui = pg.evaluate("""() => { const b=document.getElementById('pdfSubmit'); const r=b.getBoundingClientRect(); return {txt:b.textContent.trim(), cls:b.className, hidden:b.hidden, dis:b.disabled, w:Math.round(r.width), h:Math.round(r.height), inSheet:!!b.closest('#pdfSheet'), copyCls:document.getElementById('pdfCopy').className, copyTxt:document.getElementById('pdfCopy').textContent.trim(), closeTxt:document.getElementById('pdfClose').textContent.trim()}; }""")
+        check("PDF 시트 ⚡ 자동 채보 요청하기 주요 버튼 · 복사하기는 보조 버튼", sub_ui["txt"] == "⚡ 자동 채보 요청하기" and "primary" in sub_ui["cls"] and "sheetprompt" in sub_ui["cls"] and not sub_ui["hidden"] and not sub_ui["dis"] and sub_ui["inSheet"] and sub_ui["h"] >= 44 and sub_ui["w"] >= 280 and sub_ui["copyTxt"] == "복사하기" and "primary" not in sub_ui["copyCls"] and sub_ui["closeTxt"] == "닫기", sub_ui)
+        sub_calls = []
+        sub_state = {"mode": "queued"}
+        CORS_OK = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "POST, OPTIONS"}
+        def _sub_handler(route):
+            req = route.request
+            if req.method == "OPTIONS":
+                route.fulfill(status=204, headers=CORS_OK)
+                return
+            try:
+                body = json.loads(req.post_data or "{}")
+            except Exception:
+                body = {}
+            sub_calls.append({"url": req.url, "method": req.method, "headers": req.headers, "body": body})
+            if sub_state["mode"] == "queued":
+                route.fulfill(status=200, headers=CORS_OK, content_type="application/json", body=json.dumps({"ok": True, "status": "queued", "request_id": "00000000-0000-0000-0000-000000000000"}))
+            elif sub_state["mode"] == "dup":
+                route.fulfill(status=200, headers=CORS_OK, content_type="application/json", body=json.dumps({"ok": True, "status": "already_queued", "request_id": "00000000-0000-0000-0000-000000000000"}))
+            elif sub_state["mode"] == "http500":
+                route.fulfill(status=500, headers=CORS_OK, content_type="application/json", body='{"message":"boom"}')
+            else:
+                route.abort()
+        pg.route("**/rest/v1/rpc/jd_submit_score_request", _sub_handler)
+        # (1) 신규 접수 → 성공 문구 · 버튼 다시 활성화
+        pg.evaluate("document.getElementById('pdfSubmit').click()")
+        pg.wait_for_timeout(600)
+        sub1 = pg.evaluate("() => ({stat: document.getElementById('pdfSheetStat').textContent, dis: document.getElementById('pdfSubmit').disabled, busy: document.getElementById('pdfSubmit').getAttribute('aria-busy')})")
+        check("⚡ 자동 채보 요청하기 → 대기열 접수 성공 문구", sub1["stat"] == SUBMIT_MSG_Q and sub1["dis"] is False and sub1["busy"] is None, sub1)
+        c0 = sub_calls[0] if sub_calls else {}
+        check("자동 접수 RPC 호출 — POST 주소·공개 키·요청 본문", len(sub_calls) == 1 and c0.get("method") == "POST" and c0.get("url") == SB_URL_EXP and c0.get("headers", {}).get("apikey") == SB_KEY_EXP and c0.get("headers", {}).get("authorization") == "Bearer " + SB_KEY_EXP and c0.get("body") == {"p_video_id": "8pxr-qce13U", "p_title": "바람아 멈추어다오", "p_channel": "이지연", "p_note": ""}, c0)
+        # (2) 이미 대기 중 → 중복 안내
+        sub_state["mode"] = "dup"
+        pg.evaluate("document.getElementById('pdfSubmit').click()")
+        pg.wait_for_timeout(500)
+        check("이미 대기 중인 곡 → '이미 대기열에 올라와 있어요'", pg.inner_text("#pdfSheetStat") == SUBMIT_MSG_DUP and len(sub_calls) == 2, pg.inner_text("#pdfSheetStat"))
+        # (3) 서버 오류(HTTP 500) → 복사 폴백 안내 + 클립보드에 요청 문구
+        pg.evaluate("navigator.clipboard.writeText('other-text')")
+        sub_state["mode"] = "http500"
+        pg.evaluate("document.getElementById('pdfSubmit').click()")
+        pg.wait_for_timeout(600)
+        sub3 = pg.evaluate("() => ({stat: document.getElementById('pdfSheetStat').textContent, dis: document.getElementById('pdfSubmit').disabled})")
+        clip3 = pg.evaluate("navigator.clipboard.readText().catch(e => 'ERR:' + e)")
+        check("자동 접수 서버 오류 → 복사하기 폴백 안내 · 클립보드 복사", sub3["stat"] == SUBMIT_MSG_ERR and sub3["dis"] is False and clip3 == REQ_EXP, {"sub3": sub3, "clip": clip3})
+        # (4) 네트워크 끊김(route.abort) → 같은 폴백 안내
+        sub_state["mode"] = "abort"
+        pg.evaluate("document.getElementById('pdfSubmit').click()")
+        pg.wait_for_timeout(700)
+        sub4 = pg.evaluate("() => ({stat: document.getElementById('pdfSheetStat').textContent, dis: document.getElementById('pdfSubmit').disabled})")
+        check("자동 접수 네트워크 오류 → 복사하기 폴백 안내", sub4["stat"] == SUBMIT_MSG_ERR and sub4["dis"] is False, sub4)
+        pg.unroute("**/rest/v1/rpc/jd_submit_score_request")
+        pg.evaluate("document.getElementById('pdfClose').click()")
+        pg.wait_for_timeout(200)
+
         pg.fill("#qAll", "")
         pg.wait_for_timeout(300)
 

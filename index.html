@@ -349,6 +349,7 @@ button.bt:active{opacity:.6}
 .sheetacts .btn{gap:6px}
 .sheetacts .btn .glyph{width:18px;height:18px}
 .sheetprompt{width:100%;margin-top:8px}
+.sheetprompt[disabled]{opacity:.6}
 .btn{
   appearance:none;-webkit-appearance:none;border:0;min-height:48px;padding:0 12px;border-radius:12px;
   background:var(--fill);color:var(--text);font:700 14px/1.25 Pretendard,system-ui,sans-serif;
@@ -9336,7 +9337,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
   </footer>
 </div>
 
-<!-- ───────── 미채보 곡 PDF 요청(복사) 하단 시트 (회색 PDF 버튼 → 요청 문구 복사) ───────── -->
+<!-- ───────── 미채보 곡 PDF 요청 하단 시트 (회색 PDF 버튼 → 원클릭 자동 접수 + 요청 문구 복사) ───────── -->
 <div class="scrim" id="pdfScrim" hidden></div>
 <section class="sheet" id="pdfSheet" role="dialog" aria-modal="true" aria-labelledby="pdfSheetTitle" hidden>
   <div class="grab" aria-hidden="true"></div>
@@ -9345,8 +9346,9 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
   <p class="sheetmeta" id="pdfSheetMeta"></p>
   <p class="sheetmsg" id="pdfSheetMsg" role="button" tabindex="0" aria-label="요청 문구 다시 복사하기"></p>
   <p class="hint" id="pdfSheetStat" aria-live="polite"></p>
+  <button class="btn primary sheetprompt" id="pdfSubmit" type="button">⚡ 자동 채보 요청하기</button>
   <div class="sheetacts">
-    <button class="btn primary" id="pdfCopy" type="button">복사하기</button>
+    <button class="btn" id="pdfCopy" type="button">복사하기</button>
     <a class="btn" id="pdfYt" href="https://youtu.be/" target="_blank" rel="noopener">유튜브에서 열기</a>
   </div>
   <!-- GitHub Actions 자동 채보 (토큰을 이 기기에 저장한 사람에게만 보임) -->
@@ -9370,7 +9372,7 @@ a.yttitle{display:block;color:var(--text);text-decoration:underline;text-decorat
     </div>
     <p class="hint">토큰은 이 브라우저(localStorage)에만 저장되고, GitHub Actions 요청 외에는 어디에도 보내지 않아요. 언제든 지울 수 있어요.</p>
   </div>
-  <p class="hint">곡명·채널·유튜브 주소가 복사됩니다. 채팅이나 메모에 붙여 넣어 채보를 요청하세요.</p>
+  <p class="hint">⚡ 자동 채보 요청하기를 누르면 채보 대기열에 바로 접수돼요. 접수가 안 될 때는 복사하기로 곡명·채널·유튜브 주소를 복사해 채팅이나 메모에 붙여 넣어 요청하세요.</p>
   <button class="btn close" id="pdfClose" type="button">닫기</button>
 </section>
 
@@ -11865,6 +11867,61 @@ window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "d
     copyTextAsync(pdfReqText, function () { pdfReqStatus('복사됨'); },
       function () { pdfReqStatus('아래 문구를 눌러 복사하세요'); });
   }
+  /* ─────────── 원클릭 자동 채보 요청 (Supabase 대기열 score_requests) ───────────
+     · JDrum Supabase 프로젝트에 공개(publishable) 키로 RPC jd_submit_score_request만 호출한다.
+       (공개 키로는 요청 표를 읽을 수 없고, pending 접수만 가능하다.)
+     · '⚡ 자동 채보 요청하기' → 접수되면 '✅ 채보 대기열에 접수됐어요!', 이미 있으면 '이미 대기열에 올라와 있어요'.
+     · 네트워크 오류면 요청 문구를 클립보드에 복사해 두고 복사하기 안내를 보여 준다. */
+  var SB_URL = 'https://nsmyphrgrxmpgsedvwvm.supabase.co';
+  var SB_ANON = 'sb_publishable_nQ0_4riY6ubIsRP_dW-IUA_yYajSK0M';
+  var PDF_SUBMIT_QUEUED = '✅ 채보 대기열에 접수됐어요! (자동으로 순서대로 채보해요)';
+  var PDF_SUBMIT_DUP = '이미 대기열에 올라와 있어요';
+  var PDF_SUBMIT_FALLBACK = '지금은 자동 접수가 안 돼요 — 복사하기를 눌러 요청 문구를 채팅·메모에 붙여 넣어 주세요.';
+  var pdfSubBusy = false;
+  function pdfSubmitBtn() { return $('pdfSubmit'); }
+  function pdfSubmitSetBusy(on) {
+    pdfSubBusy = on;
+    var b = pdfSubmitBtn();
+    if (!b) return;
+    b.disabled = on;
+    if (on) b.setAttribute('aria-busy', 'true'); else b.removeAttribute('aria-busy');
+  }
+  function pdfSubmitFailFallback() {
+    pdfSubmitSetBusy(false);
+    if (pdfReqText) copyTextAsync(pdfReqText, function () {}, function () {});
+    pdfReqStatus(PDF_SUBMIT_FALLBACK);
+  }
+  function pdfSubmitRequest() {
+    if (pdfSubBusy || !autoVid) return;
+    pdfSubmitSetBusy(true);
+    pdfReqStatus('접수 중…');
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 10000) : null;
+    var opts = {
+      method: 'POST',
+      headers: { 'apikey': SB_ANON, 'Authorization': 'Bearer ' + SB_ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_video_id: autoVid, p_title: autoTitle || '', p_channel: autoArtist || '', p_note: '' })
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(SB_URL + '/rest/v1/rpc/jd_submit_score_request', opts)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (timer) clearTimeout(timer);
+        pdfSubmitSetBusy(false);
+        var st = data && data.status;
+        if (data && data.ok && st === 'queued') { pdfReqStatus(PDF_SUBMIT_QUEUED); return; }
+        if (data && data.ok && st === 'already_queued') { pdfReqStatus(PDF_SUBMIT_DUP); return; }
+        if (data && data.message) { pdfReqStatus(data.message + ' — 복사하기를 눌러 요청 문구를 채팅·메모에 붙여 넣어 주세요.'); return; }
+        pdfReqStatus(PDF_SUBMIT_FALLBACK);
+      })
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        pdfSubmitFailFallback();
+      });
+  }
   function openPdfReqSheet(btn) {
     var vid = btn.getAttribute('data-vid') || '';
     var title = btn.getAttribute('data-t') || '';
@@ -11882,10 +11939,12 @@ window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "d
     yt.setAttribute('rel', 'noopener');
     yt.setAttribute('aria-label', (title || '곡') + ' 유튜브에서 열기');
     $('pdfSheetStat').textContent = '';
+    pdfSubBusy = false;
+    if ($('pdfSubmit')) { $('pdfSubmit').disabled = false; $('pdfSubmit').removeAttribute('aria-busy'); }
     $('pdfScrim').hidden = false;
     $('pdfSheet').hidden = false;
     document.body.classList.add('sheetopen');
-    try { $('pdfCopy').focus({ preventScroll: true }); } catch (e) {}
+    try { $('pdfSubmit').focus({ preventScroll: true }); } catch (e) {}
     autoRefreshUI();
     // 버튼을 누른 그 자리에서 바로 복사 시도
     pdfReqCopy();
@@ -12481,9 +12540,10 @@ window.JDRUM_DRIVE_PDF = {"4odee6N7Ze0": "1m5uOvy1P24Wu8gQXiMG68xGPvzJfUjmQ", "d
       if (!$('scoreViewer').hidden) closeScoreViewer();
     });
 
-    // PDF 요청(복사) 하단 시트
+    // PDF 요청(원클릭 자동 접수 + 복사) 하단 시트
     $('pdfClose').addEventListener('click', closePdfReqSheet);
     $('pdfScrim').addEventListener('click', closePdfReqSheet);
+    if ($('pdfSubmit')) $('pdfSubmit').addEventListener('click', pdfSubmitRequest);
     $('pdfCopy').addEventListener('click', pdfReqCopy);
     $('pdfSheetMsg').addEventListener('click', pdfReqCopy);
     // GitHub Actions 자동 채보 (토큰을 저장한 기기 전용)
